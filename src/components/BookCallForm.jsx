@@ -23,14 +23,13 @@ const referralSources = [
   'Other',
 ];
 
-const STORAGE_KEY = 'whitesea_crm_submissions';
-
 export default function BookCallForm() {
   const [referralSource, setReferralSource] = useState('LinkedIn');
   const [savedRequest, setSavedRequest] = useState(null);
   const [submitError, setSubmitError] = useState('');
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const handleSubmit = (event) => {
+  const handleSubmit = async (event) => {
     event.preventDefault();
     const formData = new FormData(event.currentTarget);
     const values = Object.fromEntries(formData.entries());
@@ -38,54 +37,41 @@ export default function BookCallForm() {
       values.referralSource === 'Other'
         ? values.customReferralSource
         : values.referralSource;
-    const now = new Date();
-    const submittedAt = [
-      `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`,
-      `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`,
-    ].join(' ');
     const request = {
-      id: `sub_${Date.now()}`,
       fullName: values.fullName,
       email: values.email,
       phone: values.phone,
       businessName: values.businessName,
       service: values.service,
       source,
-      submittedAt,
-      status: 'New',
+      website: values.website,
     };
 
-    let requests = [];
-    try {
-      const storedRequests = window.localStorage.getItem(STORAGE_KEY);
-      if (storedRequests) {
-        const parsedRequests = JSON.parse(storedRequests);
-        if (!Array.isArray(parsedRequests)) {
-          setSubmitError('Saved form data could not be read. Please clear this site’s saved data and try again.');
-          return;
-        }
-        requests = parsedRequests;
-      }
-    } catch (error) {
-      if (error instanceof SyntaxError || error instanceof DOMException) {
-        setSubmitError('This browser could not access saved form data. Check browser storage settings and try again.');
-        return;
-      }
-      throw error;
-    }
-
-    try {
-      window.localStorage.setItem(STORAGE_KEY, JSON.stringify([request, ...requests]));
-    } catch (error) {
-      if (error instanceof DOMException) {
-        setSubmitError('Your request could not be saved in this browser. Check available storage and try again.');
-        return;
-      }
-      throw error;
-    }
-
+    setIsSubmitting(true);
     setSubmitError('');
-    setSavedRequest(request);
+
+    try {
+      const response = await fetch('/api/book-call', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(request),
+      });
+      const result = await response.json();
+
+      if (!response.ok) {
+        throw new Error(result.error || 'Your request could not be sent.');
+      }
+
+      setSavedRequest(request);
+    } catch (error) {
+      setSubmitError(
+        error instanceof Error
+          ? error.message
+          : 'Your request could not be sent. Please try again.',
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -116,10 +102,9 @@ export default function BookCallForm() {
 
           {savedRequest ? (
             <div className="book-call-success" role="status">
-              <h3>Request saved on this device</h3>
+              <h3>Request sent</h3>
               <p>
-                Thank you, {savedRequest.fullName}. Your details are saved in this browser only;
-                they have not been sent to White Sea Labs.
+                Thank you, {savedRequest.fullName}. Your consultation request has been sent to White Sea Labs.
               </p>
               <button
                 type="button"
@@ -221,13 +206,22 @@ export default function BookCallForm() {
             )}
 
             <p className="book-call-privacy">
-              Your details are saved in this browser only and are not sent to White Sea Labs.
+              Your details are sent securely to White Sea Labs by email.
             </p>
 
             {submitError && <p className="book-call-error" role="alert">{submitError}</p>}
 
-            <button type="submit" className="book-call-submit">
-              Save request <span aria-hidden="true">→</span>
+            <input
+              type="text"
+              name="website"
+              tabIndex="-1"
+              autoComplete="off"
+              aria-hidden="true"
+              className="book-call-honeypot"
+            />
+
+            <button type="submit" className="book-call-submit" disabled={isSubmitting}>
+              {isSubmitting ? 'Sending request...' : 'Send request'} <span aria-hidden="true">→</span>
             </button>
           </form>
           )}

@@ -199,6 +199,22 @@
   background: #333;
 }
 
+.book-call-submit:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+.book-call-honeypot {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
 .book-call-email-fallback {
   margin-top: 16px;
   line-height: 1.6;
