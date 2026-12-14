@@ -7,10 +7,38 @@
 
 export const MEDIA = {
   hero: {
-    video: {
-      src: '/assets/videos/hero/hero-video-01.mp4',
-      poster: '/assets/images/site/01.webp',
-    },
+    videos: [
+      {
+        id: 'web-applications',
+        src: '/assets/videos/hero/hero-video-01.mp4',
+        title: 'Web applications',
+      },
+      {
+        id: 'mobile-applications',
+        src: '/assets/videos/hero/hero-video-02.mp4',
+        title: 'Mobile applications',
+      },
+      {
+        id: 'ai-systems',
+        src: '/assets/videos/hero/hero-video-03.mp4',
+        title: 'AI systems & automation',
+      },
+      {
+        id: 'seo-aeo',
+        src: '/assets/videos/hero/hero-video-04.mp4',
+        title: 'SEO & answer engine optimization',
+      },
+      {
+        id: 'search-growth',
+        src: '/assets/videos/hero/hero-video-05.mp4',
+        title: 'Search & digital growth',
+      },
+      {
+        id: 'product-design',
+        src: '/assets/videos/hero/creative-desktop.webm',
+        title: 'UI/UX & product design',
+      },
+    ],
   },
 
   gallery: [

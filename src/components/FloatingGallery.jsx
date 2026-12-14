@@ -2,6 +2,8 @@
 
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { MEDIA } from '../config/media';
+import { useInView } from '../hooks/useInView';
+import { useShouldAutoplay } from '../hooks/useShouldAutoplay';
 import './FloatingGallery.css';
 
 export default function FloatingGallery() {
@@ -9,6 +11,12 @@ export default function FloatingGallery() {
   const total = items.length;
   const [activeIndex, setActiveIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
+  const [ref, isVisible] = useInView({
+    threshold: 0,
+    rootMargin: '100px 0px',
+    once: false,
+  });
+  const shouldAutoplay = useShouldAutoplay();
   const touchStartX = useRef(null);
 
   const goNext = useCallback(() => {
@@ -20,10 +28,25 @@ export default function FloatingGallery() {
   }, [total]);
 
   useEffect(() => {
-    if (isPaused || total <= 1) return;
-    const timer = setInterval(goNext, 4000);
-    return () => clearInterval(timer);
-  }, [isPaused, total, goNext]);
+    if (isPaused || !isVisible || !shouldAutoplay || total <= 1) return;
+
+    let timer = null;
+    const syncTimer = () => {
+      if (timer !== null) window.clearInterval(timer);
+      timer = null;
+
+      if (document.visibilityState === 'visible') {
+        timer = window.setInterval(goNext, 4000);
+      }
+    };
+
+    syncTimer();
+    document.addEventListener('visibilitychange', syncTimer);
+    return () => {
+      if (timer !== null) window.clearInterval(timer);
+      document.removeEventListener('visibilitychange', syncTimer);
+    };
+  }, [isPaused, isVisible, shouldAutoplay, total, goNext]);
 
   const handleTouchStart = (e) => {
     touchStartX.current = e.touches[0].clientX;
@@ -48,6 +71,7 @@ export default function FloatingGallery() {
 
   return (
     <section
+      ref={ref}
       className="floating-gallery-section"
       aria-label="Digital project work and creative teams"
       onMouseEnter={() => setIsPaused(true)}
@@ -60,11 +84,13 @@ export default function FloatingGallery() {
           const posClass = getPositionClass(idx);
           const isLeft = posClass === 'is-left';
           const isRight = posClass === 'is-right';
+          const isHidden = posClass === 'is-hidden';
 
           return (
             <div
               key={item.id}
               className={`gallery-card ${posClass}`}
+              aria-hidden={isHidden || undefined}
               style={{ '--card-accent': item.accent }}
               onClick={() => {
                 if (isLeft) goPrev();
@@ -72,13 +98,15 @@ export default function FloatingGallery() {
               }}
             >
               <div className="gallery-image-wrap">
-                <img
-                  src={item.src}
-                  alt={item.alt}
-                  className="gallery-img"
-                  loading={idx === activeIndex ? 'eager' : 'lazy'}
-                  decoding="async"
-                />
+                {!isHidden && (
+                  <img
+                    src={item.src}
+                    alt={item.alt}
+                    className="gallery-img"
+                    loading={idx === activeIndex ? 'eager' : 'lazy'}
+                    decoding="async"
+                  />
+                )}
                 <div className="gallery-editorial-overlay">
                   <span className="gallery-editorial-tag">{item.category}</span>
                   <h3 className="gallery-editorial-title">{item.title}</h3>

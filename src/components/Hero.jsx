@@ -1,46 +1,33 @@
 "use client";
 
-import React from 'react';
+import React, { useState } from 'react';
 import { MEDIA } from '../config/media';
-import { SITE_DATA } from '../config/siteData';
-import { useShouldLoadVideo } from '../hooks/useShouldLoadVideo';
 import './Hero.css';
 
 export default function Hero() {
-  const video = MEDIA.hero.video;
-  const shouldLoadVideo = useShouldLoadVideo();
+  const videos = MEDIA.hero.videos;
+  const [activeIndex, setActiveIndex] = useState(0);
+  const activeVideo = videos[activeIndex];
 
   return (
     <section id="hero" className="hero-section">
       <div className="hero-video-layer" aria-hidden="true">
-        <img className="hero-poster" src={video.poster} alt="" fetchPriority="high" />
-        {shouldLoadVideo && (
-          <video
-            className="hero-video"
-            src={video.src}
-            autoPlay
-            muted
-            loop
-            playsInline
-            preload="none"
-          />
-        )}
+        <video
+          key={activeVideo.id}
+          className="hero-video"
+          src={activeVideo.src}
+          autoPlay
+          muted
+          playsInline
+          preload="auto"
+          onEnded={() => setActiveIndex((index) => (index + 1) % videos.length)}
+        />
         <div className="hero-overlay" />
       </div>
 
-      {/* Centered Hero Copy */}
       <div className="hero-content container">
-        <p className="hero-eyebrow">WEB, MOBILE, AI & SEARCH SERVICES</p>
+        <p className="hero-eyebrow" aria-live="polite">{activeVideo.title}</p>
         <h1 className="hero-title">Digital solutions built around your business</h1>
-        <div className="hero-cta-group">
-          <a
-            href={SITE_DATA.contact.form}
-            className="btn-primary hero-btn"
-          >
-            BOOK A CONSULTATION
-          </a>
-          <p className="hero-subtext">Bring your goals. We’ll help shape the next step.</p>
-        </div>
       </div>
     </section>
   );

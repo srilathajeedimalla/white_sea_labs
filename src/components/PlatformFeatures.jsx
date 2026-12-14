@@ -3,7 +3,7 @@
 import React, { useCallback, useEffect, useLayoutEffect, useRef } from 'react';
 import { MEDIA } from '../config/media';
 import { useInView } from '../hooks/useInView';
-import { useShouldLoadVideo } from '../hooks/useShouldLoadVideo';
+import { useShouldAutoplay } from '../hooks/useShouldAutoplay';
 import './PlatformFeatures.css';
 
 function getCardStep(track) {
@@ -21,7 +21,7 @@ export default function PlatformFeatures() {
   const items = MEDIA.features;
   const cloneCount = Math.min(items.length, 5);
   const [ref, isVisible] = useInView();
-  const shouldLoadVideo = useShouldLoadVideo();
+  const shouldAutoplay = useShouldAutoplay();
   const trackRef = useRef(null);
   const hasInteractedRef = useRef(false);
   const loopCheckTimerRef = useRef(null);
@@ -152,7 +152,7 @@ export default function PlatformFeatures() {
               className="feature-card"
               aria-hidden={isClone || undefined}
             >
-              {feat.mediaType === 'video' && !isClone && isVisible && shouldLoadVideo ? (
+              {feat.mediaType === 'video' && !isClone && isVisible && shouldAutoplay ? (
                 <video
                   className="feature-bg-img"
                   src={feat.videoSrc}

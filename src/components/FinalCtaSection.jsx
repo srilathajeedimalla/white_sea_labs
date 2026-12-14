@@ -3,13 +3,13 @@
 
 import React from 'react';
 import { useInView } from '../hooks/useInView';
-import { useShouldLoadVideo } from '../hooks/useShouldLoadVideo';
+import { useShouldAutoplay } from '../hooks/useShouldAutoplay';
 import { SITE_DATA } from '../config/siteData';
 import './FinalCtaSection.css';
 
 export default function FinalCtaSection() {
   const [ref, isVisible] = useInView();
-  const shouldLoadVideo = useShouldLoadVideo();
+  const shouldAutoplay = useShouldAutoplay();
 
   return (
     <section
@@ -17,7 +17,7 @@ export default function FinalCtaSection() {
       ref={ref}
       className="cta-section"
     >
-      {isVisible && shouldLoadVideo ? (
+      {isVisible && shouldAutoplay ? (
         <video
           className="cta-background-video"
           poster="/assets/images/site/52.webp"

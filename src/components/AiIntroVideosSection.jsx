@@ -3,13 +3,19 @@
 import React from 'react';
 import { MEDIA } from '../config/media';
 import { useInView } from '../hooks/useInView';
-import { useShouldLoadVideo } from '../hooks/useShouldLoadVideo';
+import { useShouldAutoplay } from '../hooks/useShouldAutoplay';
 import './AiIntroVideosSection.css';
 
-function VideoCard({ src, webmSrc, poster, label, title, description, isVisible, shouldLoadVideo }) {
+function VideoCard({ src, webmSrc, poster, label, title, description, shouldAutoplay }) {
+  const [ref, isVisible] = useInView({
+    threshold: 0,
+    rootMargin: '100px 0px',
+    once: false,
+  });
+
   return (
-    <article className="ai-intro-video-card">
-      {isVisible && shouldLoadVideo ? (
+    <article ref={ref} className="ai-intro-video-card">
+      {isVisible && shouldAutoplay ? (
         <video className="ai-intro-video" autoPlay muted loop playsInline preload="none">
           <source src={webmSrc} type="video/webm" />
           <source src={src} type="video/mp4" />
@@ -29,7 +35,7 @@ function VideoCard({ src, webmSrc, poster, label, title, description, isVisible,
 
 export default function AiIntroVideosSection() {
   const [ref, isVisible] = useInView();
-  const shouldLoadVideo = useShouldLoadVideo();
+  const shouldAutoplay = useShouldAutoplay();
 
   return (
     <section id="ai-services" ref={ref} className="ai-intro-section">
@@ -51,8 +57,7 @@ export default function AiIntroVideosSection() {
             label="AI AGENTS"
             title="Assistants with a purpose"
             description="Task-focused agents designed around your knowledge, tools, and workflows."
-            isVisible={isVisible}
-            shouldLoadVideo={shouldLoadVideo}
+            shouldAutoplay={shouldAutoplay}
           />
           <VideoCard
             src={MEDIA.aiServices.rightVideoSrc}
@@ -61,8 +66,7 @@ export default function AiIntroVideosSection() {
             label="DIGITAL DELIVERY"
             title="From idea to usable software"
             description="Web and mobile development shaped around your users and how your business works."
-            isVisible={isVisible}
-            shouldLoadVideo={shouldLoadVideo}
+            shouldAutoplay={shouldAutoplay}
           />
         </div>
         <div className={`ai-intro-bottom-content reveal ${isVisible ? 'is-visible' : ''}`}>

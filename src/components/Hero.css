@@ -8,16 +8,16 @@
   background: radial-gradient(circle at 30% 20%, #2a241e 0%, #111111 55%, #000000 100%);
   color: var(--color-white);
   overflow: hidden;
-  padding: 70px 0 180px;
+  padding: 70px 0;
 }
 
 .hero-video-layer {
   position: absolute;
   inset: 0;
   z-index: 0;
+  pointer-events: none;
 }
 
-.hero-poster,
 .hero-video {
   position: absolute;
   inset: 0;
@@ -63,22 +63,10 @@
   margin-bottom: 36px;
 }
 
-.hero-cta-group {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 14px;
-}
-
-.hero-subtext {
-  font-size: 0.875rem;
-  color: rgba(255, 255, 255, 0.78);
-}
-
 @media (max-width: 768px) {
   .hero-section {
     min-height: 78vh;
     min-height: 78svh;
-    padding: 64px 0 120px;
+    padding: 64px 0;
   }
 }

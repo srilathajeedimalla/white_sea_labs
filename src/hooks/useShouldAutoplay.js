@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 
-export function useShouldLoadVideo() {
-  const [shouldLoadVideo, setShouldLoadVideo] = useState(false);
+export function useShouldAutoplay() {
+  const [shouldAutoplay, setShouldAutoplay] = useState(false);
 
   useEffect(() => {
     const connection = navigator.connection;
@@ -11,8 +11,12 @@ export function useShouldLoadVideo() {
       const slowConnection =
         connection?.saveData ||
         ['slow-2g', '2g', '3g'].includes(connection?.effectiveType);
+      const unknownMobileConnection =
+        !connection?.effectiveType && window.matchMedia('(max-width: 768px)').matches;
 
-      setShouldLoadVideo(!slowConnection && !motionPreference.matches);
+      setShouldAutoplay(
+        !slowConnection && !unknownMobileConnection && !motionPreference.matches,
+      );
     };
 
     updatePreference();
@@ -25,5 +29,5 @@ export function useShouldLoadVideo() {
     };
   }, []);
 
-  return shouldLoadVideo;
+  return shouldAutoplay;
 }
