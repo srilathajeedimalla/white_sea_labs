@@ -1,3 +1,5 @@
+"use client";
+
 import React, { useEffect, useRef, useState } from 'react';
 import { SITE_DATA } from '../config/siteData';
 import './Header.css';

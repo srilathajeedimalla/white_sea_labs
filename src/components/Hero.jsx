@@ -1,53 +1,30 @@
-import React, { useEffect, useRef, useState } from 'react';
+"use client";
+
+import React from 'react';
 import { MEDIA } from '../config/media';
 import { SITE_DATA } from '../config/siteData';
+import { useShouldLoadVideo } from '../hooks/useShouldLoadVideo';
 import './Hero.css';
 
 export default function Hero() {
-  const videos = MEDIA.hero.videos;
-  const [activeIndex, setActiveIndex] = useState(0);
-  const videoRefs = useRef([]);
-
-  useEffect(() => {
-    if (videos.length <= 1) return;
-    const timer = setInterval(() => {
-      setActiveIndex((prev) => (prev + 1) % videos.length);
-    }, MEDIA.hero.rotationIntervalMs);
-    return () => clearInterval(timer);
-  }, [videos.length]);
-
-  useEffect(() => {
-    const activeVideo = videoRefs.current[activeIndex];
-    if (!activeVideo) return;
-
-    activeVideo.play().catch(() => {});
-    return () => activeVideo.pause();
-  }, [activeIndex]);
+  const video = MEDIA.hero.video;
+  const shouldLoadVideo = useShouldLoadVideo();
 
   return (
     <section id="hero" className="hero-section">
-      {/* Background Video Stack */}
       <div className="hero-video-layer" aria-hidden="true">
-        {videos.map((video, idx) => (
-          <div
-            key={video.id}
-            className={`hero-video-slide ${idx === activeIndex ? 'is-active' : ''}`}
-          >
-            <video
-              ref={(element) => {
-                videoRefs.current[idx] = element;
-              }}
-              className="hero-video"
-              src={video.src}
-              poster={video.poster}
-              autoPlay={idx === activeIndex}
-              muted
-              loop
-              playsInline
-              preload={idx === activeIndex ? 'auto' : 'none'}
-            />
-          </div>
-        ))}
+        <img className="hero-poster" src={video.poster} alt="" fetchPriority="high" />
+        {shouldLoadVideo && (
+          <video
+            className="hero-video"
+            src={video.src}
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="none"
+          />
+        )}
         <div className="hero-overlay" />
       </div>
 

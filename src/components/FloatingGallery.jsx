@@ -1,3 +1,5 @@
+"use client";
+
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { MEDIA } from '../config/media';
 import './FloatingGallery.css';
@@ -70,7 +72,13 @@ export default function FloatingGallery() {
               }}
             >
               <div className="gallery-image-wrap">
-                <img src={item.src} alt={item.alt} className="gallery-img" loading="eager" />
+                <img
+                  src={item.src}
+                  alt={item.alt}
+                  className="gallery-img"
+                  loading={idx === activeIndex ? 'eager' : 'lazy'}
+                  decoding="async"
+                />
                 <div className="gallery-editorial-overlay">
                   <span className="gallery-editorial-tag">{item.category}</span>
                   <h3 className="gallery-editorial-title">{item.title}</h3>

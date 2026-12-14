@@ -1,3 +1,5 @@
+"use client";
+
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { MEDIA } from '../config/media';
 import { useInView } from '../hooks/useInView';
@@ -93,7 +95,13 @@ export default function GrowBusinessSection() {
                 else if (isRight) goNext();
               }}
             >
-              <img src={cat.src} alt={cat.alt} className="grow-slide-img" />
+              <img
+                src={cat.src}
+                alt={cat.alt}
+                className="grow-slide-img"
+                loading="lazy"
+                decoding="async"
+              />
               <div className="grow-slide-caption">
                 <h3>{cat.title}</h3>
                 <p>{cat.subtitle}</p>

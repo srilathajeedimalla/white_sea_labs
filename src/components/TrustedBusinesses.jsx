@@ -1,3 +1,5 @@
+"use client";
+
 import React from 'react';
 import { MEDIA } from '../config/media';
 import { useInView } from '../hooks/useInView';
@@ -13,7 +15,7 @@ export default function TrustedBusinesses() {
           <div className="trusted-avatars" aria-hidden="true">
             {MEDIA.trustedBusinesses.map((biz, idx) => (
               <div key={biz.id} className="trusted-avatar" style={{ zIndex: 10 - idx }}>
-                <img src={biz.src} alt="" />
+                <img src={biz.src} alt="" loading="lazy" decoding="async" />
               </div>
             ))}
           </div>

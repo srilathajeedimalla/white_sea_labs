@@ -1,11 +1,15 @@
 
+"use client";
+
 import React from 'react';
 import { useInView } from '../hooks/useInView';
+import { useShouldLoadVideo } from '../hooks/useShouldLoadVideo';
 import { SITE_DATA } from '../config/siteData';
 import './FinalCtaSection.css';
 
 export default function FinalCtaSection() {
   const [ref, isVisible] = useInView();
+  const shouldLoadVideo = useShouldLoadVideo();
 
   return (
     <section
@@ -13,26 +17,30 @@ export default function FinalCtaSection() {
       ref={ref}
       className="cta-section"
     >
-      {/* BACKGROUND VIDEO */}
-
-      <video
-        className="cta-background-video"
-        autoPlay
-        muted
-        loop
-        playsInline
-        preload="metadata"
-        aria-hidden="true"
-      >
-        <source
-          src="/assets/videos/cta/cta-background.mp4"
-          type="video/mp4"
+      {isVisible && shouldLoadVideo ? (
+        <video
+          className="cta-background-video"
+          poster="/assets/images/site/52.webp"
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="none"
+          aria-hidden="true"
+        >
+          <source src="/assets/videos/cta/cta-background.mp4" type="video/mp4" />
+        </video>
+      ) : (
+        <img
+          className="cta-background-poster"
+          src="/assets/images/site/52.webp"
+          alt=""
+          loading="lazy"
+          decoding="async"
         />
-      </video>
+      )}
 
-      {/* VIDEO OVERLAY */}
-
-      <div className="cta-video-overlay"></div>
+      <div className="cta-video-overlay" />
 
       {/* CENTER CONTENT */}
 

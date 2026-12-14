@@ -100,6 +100,8 @@ export default function Footer() {
               className="reference-footer-logo-image"
               src="/assets/images/brand/white-sea-labs-mark.png"
               alt=""
+              loading="lazy"
+              decoding="async"
             />
 
             <span>WHITE SEA LABS</span>
@@ -173,6 +175,8 @@ export default function Footer() {
             className="footer-accreditation-logo"
             src="/assets/images/brand/white-sea-labs-mark.png"
             alt=""
+            loading="lazy"
+            decoding="async"
           />
           <p>
             WHITE SEA LABS

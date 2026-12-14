@@ -20,7 +20,8 @@
 
 /* BACKGROUND VIDEO */
 
-.cta-background-video {
+.cta-background-video,
+.cta-background-poster {
   position: absolute;
   z-index: -2;
   top: 50%;
@@ -183,7 +184,8 @@
     font-size: 13px;
   }
 
-  .cta-background-video {
+  .cta-background-video,
+  .cta-background-poster {
     object-position: center;
   }
 }

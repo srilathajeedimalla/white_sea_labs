@@ -1,3 +1,5 @@
+"use client";
+
 import React, { useEffect, useState } from 'react';
 import { SITE_DATA } from '../config/siteData';
 import { useInView } from '../hooks/useInView';
