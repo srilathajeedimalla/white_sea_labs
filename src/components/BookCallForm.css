@@ -158,6 +158,28 @@
   line-height: 1.55;
 }
 
+.book-call-error {
+  color: #a32121;
+  font-size: 0.8rem;
+  line-height: 1.5;
+}
+
+.book-call-success {
+  display: grid;
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.book-call-success h3 {
+  font-size: 1.1rem;
+}
+
+.book-call-success p {
+  color: #555;
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
 .book-call-submit {
   min-height: 48px;
   padding: 12px 18px;

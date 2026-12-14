@@ -23,8 +23,12 @@ const referralSources = [
   'Other',
 ];
 
+const STORAGE_KEY = 'whitesea_crm_submissions';
+
 export default function BookCallForm() {
   const [referralSource, setReferralSource] = useState('LinkedIn');
+  const [savedRequest, setSavedRequest] = useState(null);
+  const [submitError, setSubmitError] = useState('');
 
   const handleSubmit = (event) => {
     event.preventDefault();
@@ -34,18 +38,54 @@ export default function BookCallForm() {
       values.referralSource === 'Other'
         ? values.customReferralSource
         : values.referralSource;
-    const body = [
-      `Full name: ${values.fullName}`,
-      `Email: ${values.email}`,
-      `Phone: ${values.phone}`,
-      `Company / Business: ${values.businessName}`,
-      `Service: ${values.service}`,
-      `Where they heard about us: ${source}`,
-    ].join('\n');
-    const subject = encodeURIComponent('Engineering discovery call request');
-    const message = encodeURIComponent(body);
+    const now = new Date();
+    const submittedAt = [
+      `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`,
+      `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`,
+    ].join(' ');
+    const request = {
+      id: `sub_${Date.now()}`,
+      fullName: values.fullName,
+      email: values.email,
+      phone: values.phone,
+      businessName: values.businessName,
+      service: values.service,
+      source,
+      submittedAt,
+      status: 'New',
+    };
 
-    window.location.href = `mailto:${SITE_DATA.contact.email}?subject=${subject}&body=${message}`;
+    let requests = [];
+    try {
+      const storedRequests = window.localStorage.getItem(STORAGE_KEY);
+      if (storedRequests) {
+        const parsedRequests = JSON.parse(storedRequests);
+        if (!Array.isArray(parsedRequests)) {
+          setSubmitError('Saved form data could not be read. Please clear this site’s saved data and try again.');
+          return;
+        }
+        requests = parsedRequests;
+      }
+    } catch (error) {
+      if (error instanceof SyntaxError || error instanceof DOMException) {
+        setSubmitError('This browser could not access saved form data. Check browser storage settings and try again.');
+        return;
+      }
+      throw error;
+    }
+
+    try {
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify([request, ...requests]));
+    } catch (error) {
+      if (error instanceof DOMException) {
+        setSubmitError('Your request could not be saved in this browser. Check available storage and try again.');
+        return;
+      }
+      throw error;
+    }
+
+    setSubmitError('');
+    setSavedRequest(request);
   };
 
   return (
@@ -74,6 +114,25 @@ export default function BookCallForm() {
           <h2>Tell us about your project</h2>
           <p className="book-call-required-note">All fields are required.</p>
 
+          {savedRequest ? (
+            <div className="book-call-success" role="status">
+              <h3>Request saved on this device</h3>
+              <p>
+                Thank you, {savedRequest.fullName}. Your details are saved in this browser only;
+                they have not been sent to White Sea Labs.
+              </p>
+              <button
+                type="button"
+                className="book-call-submit"
+                onClick={() => {
+                  setSavedRequest(null);
+                  setReferralSource('LinkedIn');
+                }}
+              >
+                Submit another request
+              </button>
+            </div>
+          ) : (
           <form className="book-call-form" onSubmit={handleSubmit}>
             <label>
               Full name
@@ -162,17 +221,19 @@ export default function BookCallForm() {
             )}
 
             <p className="book-call-privacy">
-              Submitting opens your email app with these details addressed to White Sea Labs.
-              Review and send the message to request your call.
+              Your details are saved in this browser only and are not sent to White Sea Labs.
             </p>
 
+            {submitError && <p className="book-call-error" role="alert">{submitError}</p>}
+
             <button type="submit" className="book-call-submit">
-              Continue to email <span aria-hidden="true">→</span>
+              Save request <span aria-hidden="true">→</span>
             </button>
           </form>
+          )}
 
           <p className="book-call-email-fallback">
-            If your email app does not open, contact{' '}
+            To contact White Sea Labs directly, email{' '}
             <a href={`mailto:${SITE_DATA.contact.email}`}>{SITE_DATA.contact.email}</a>.
           </p>
         </section>
