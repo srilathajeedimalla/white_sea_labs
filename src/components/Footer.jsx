@@ -77,7 +77,7 @@ const footerLinks = {
   'Start a Project': '#support-accordion',
   'What We Do': '#grow-business',
   'AI Services': '#ai-services',
-  'Book a Consultation': SITE_DATA.contact.whatsapp,
+  'Book a Consultation': SITE_DATA.contact.form,
   Instagram: SITE_DATA.contact.social.instagram,
   LinkedIn: SITE_DATA.contact.social.linkedin,
   [SITE_DATA.contact.email]: `mailto:${SITE_DATA.contact.email}`,

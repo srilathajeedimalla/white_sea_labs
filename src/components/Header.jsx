@@ -93,10 +93,8 @@ export default function Header() {
             OUR APPROACH
           </a>
           <a
-            href={SITE_DATA.contact.whatsapp}
+            href={SITE_DATA.contact.form}
             className="header-cta-btn"
-            target="_blank"
-            rel="noopener noreferrer"
             onClick={() => setActiveMenu(null)}
           >
             BOOK A CONSULTATION
@@ -203,7 +201,11 @@ export default function Header() {
       )}
 
       {/* Mobile Navigation Drawer */}
-      <div className={`mobile-drawer ${mobileOpen ? 'is-open' : ''}`}>
+      <div
+        className={`mobile-drawer ${mobileOpen ? 'is-open' : ''}`}
+        aria-hidden={!mobileOpen}
+        inert={!mobileOpen}
+      >
         <nav className="mobile-nav" aria-label="Mobile navigation">
           {SITE_DATA.navLinks.map((item) => (
             <a
@@ -216,17 +218,12 @@ export default function Header() {
             </a>
           ))}
           <div className="mobile-drawer-footer">
-            <a href="#how-to-build-accordion" className="mobile-cart" onClick={() => setMobileOpen(false)}>
-              OUR APPROACH
-            </a>
             <a
-              href={SITE_DATA.contact.whatsapp}
+              href={SITE_DATA.contact.form}
               className="btn-primary mobile-cta"
-              target="_blank"
-              rel="noopener noreferrer"
               onClick={() => setMobileOpen(false)}
             >
-              BOOK A CONSULTATION
+              Book a call
             </a>
           </div>
         </nav>

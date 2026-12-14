@@ -1,0 +1,182 @@
+"use client";
+
+import React, { useState } from 'react';
+import { SITE_DATA } from '../config/siteData';
+import './BookCallForm.css';
+
+const services = [
+  'Web Application Development',
+  'Mobile App Engineering (iOS & Android)',
+  'AI & Workflow Automation',
+  'Custom SaaS & Cloud Infrastructure',
+  'UI/UX & Product Design',
+  'Cybersecurity & Technical Audit',
+  'Other Custom Solution',
+];
+
+const referralSources = [
+  'LinkedIn',
+  'Google Search',
+  'Instagram',
+  'Friend / Referral',
+  'Twitter / X',
+  'Other',
+];
+
+export default function BookCallForm() {
+  const [referralSource, setReferralSource] = useState('LinkedIn');
+
+  const handleSubmit = (event) => {
+    event.preventDefault();
+    const formData = new FormData(event.currentTarget);
+    const values = Object.fromEntries(formData.entries());
+    const source =
+      values.referralSource === 'Other'
+        ? values.customReferralSource
+        : values.referralSource;
+    const body = [
+      `Full name: ${values.fullName}`,
+      `Email: ${values.email}`,
+      `Phone: ${values.phone}`,
+      `Company / Business: ${values.businessName}`,
+      `Service: ${values.service}`,
+      `Where they heard about us: ${source}`,
+    ].join('\n');
+    const subject = encodeURIComponent('Engineering discovery call request');
+    const message = encodeURIComponent(body);
+
+    window.location.href = `mailto:${SITE_DATA.contact.email}?subject=${subject}&body=${message}`;
+  };
+
+  return (
+    <main className="book-call-page">
+      <a className="book-call-back-link" href="/">
+        <span aria-hidden="true">←</span> White Sea Labs
+      </a>
+
+      <div className="book-call-layout">
+        <section className="book-call-intro" aria-labelledby="book-call-title">
+          <p className="book-call-eyebrow">START THE CONVERSATION</p>
+          <h1 id="book-call-title">Schedule an engineering discovery call</h1>
+          <p className="book-call-description">
+            Share a little about your project and request a 30-minute conversation with our team.
+          </p>
+
+          <h2>What to expect</h2>
+          <ul className="book-call-benefits">
+            <li>Discuss your goals, workflows, and technical requirements.</li>
+            <li>Identify a practical direction for your product or automation.</li>
+            <li>Get clear next steps and a considered project scope.</li>
+          </ul>
+        </section>
+
+        <section className="book-call-form-panel" aria-label="Discovery call request form">
+          <h2>Tell us about your project</h2>
+          <p className="book-call-required-note">All fields are required.</p>
+
+          <form className="book-call-form" onSubmit={handleSubmit}>
+            <label>
+              Full name
+              <input
+                type="text"
+                name="fullName"
+                autoComplete="name"
+                placeholder="Alex Morgan"
+                maxLength={120}
+                required
+              />
+            </label>
+
+            <label>
+              Email
+              <input
+                type="email"
+                name="email"
+                autoComplete="email"
+                placeholder="alex@example.com"
+                maxLength={254}
+                required
+              />
+            </label>
+
+            <label>
+              Phone number
+              <input
+                type="tel"
+                name="phone"
+                autoComplete="tel"
+                placeholder="+1 (555) 000-0000"
+                maxLength={40}
+                required
+              />
+            </label>
+
+            <label>
+              Company / Business name
+              <input
+                type="text"
+                name="businessName"
+                autoComplete="organization"
+                placeholder="Acme Business Corp"
+                maxLength={160}
+                required
+              />
+            </label>
+
+            <label>
+              Which service do you want?
+              <select name="service" defaultValue="" required>
+                <option value="" disabled>Select a service...</option>
+                {services.map((service) => (
+                  <option key={service} value={service}>{service}</option>
+                ))}
+              </select>
+            </label>
+
+            <label>
+              Where did you hear about us?
+              <select
+                name="referralSource"
+                value={referralSource}
+                onChange={(event) => setReferralSource(event.target.value)}
+                required
+              >
+                {referralSources.map((source) => (
+                  <option key={source} value={source}>
+                    {source === 'Other' ? 'Other (Specify manually)' : source}
+                  </option>
+                ))}
+              </select>
+            </label>
+
+            {referralSource === 'Other' && (
+              <label>
+                Please specify
+                <input
+                  type="text"
+                  name="customReferralSource"
+                  maxLength={120}
+                  required
+                />
+              </label>
+            )}
+
+            <p className="book-call-privacy">
+              Submitting opens your email app with these details addressed to White Sea Labs.
+              Review and send the message to request your call.
+            </p>
+
+            <button type="submit" className="book-call-submit">
+              Continue to email <span aria-hidden="true">→</span>
+            </button>
+          </form>
+
+          <p className="book-call-email-fallback">
+            If your email app does not open, contact{' '}
+            <a href={`mailto:${SITE_DATA.contact.email}`}>{SITE_DATA.contact.email}</a>.
+          </p>
+        </section>
+      </div>
+    </main>
+  );
+}

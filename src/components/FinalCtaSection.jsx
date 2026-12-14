@@ -59,10 +59,8 @@ export default function FinalCtaSection() {
           </p>
 
           <a
-            href={SITE_DATA.contact.whatsapp}
+            href={SITE_DATA.contact.form}
             className="cta-btn"
-            target="_blank"
-            rel="noopener noreferrer"
           >
             BOOK A CONSULTATION
           </a>

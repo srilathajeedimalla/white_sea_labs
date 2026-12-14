@@ -1,38 +1,42 @@
-.whatsapp-floating-button {
+.contact-floating-button {
   position: fixed;
   right: calc(clamp(12px, 2vw, 24px) + env(safe-area-inset-right, 0px));
   bottom: calc(clamp(12px, 2vw, 24px) + env(safe-area-inset-bottom, 0px));
   z-index: 1200;
-  width: clamp(52px, 4.2vw, 60px);
-  height: clamp(52px, 4.2vw, 60px);
+  width: 56px;
+  height: 56px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  border: 1px solid rgba(255, 255, 255, 0.24);
   border-radius: 50%;
-  background: #25d366;
-  color: #fff;
+  background: var(--color-black);
+  color: var(--color-white);
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.24);
   transition: transform 180ms ease, box-shadow 180ms ease;
 }
 
-.whatsapp-floating-button svg {
-  width: clamp(28px, 2.4vw, 34px);
-  height: clamp(28px, 2.4vw, 34px);
-  fill: currentColor;
+.contact-floating-button svg {
+  width: 27px;
+  height: 27px;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
-.whatsapp-floating-button:hover {
+.contact-floating-button:hover {
   transform: translateY(-3px);
   box-shadow: 0 12px 28px rgba(0, 0, 0, 0.3);
 }
 
-.whatsapp-floating-button:focus-visible {
-  outline: 3px solid #111;
+.contact-floating-button:focus-visible {
+  outline: 3px solid var(--color-cream);
   outline-offset: 3px;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .whatsapp-floating-button {
+  .contact-floating-button {
     transition: none;
   }
 }

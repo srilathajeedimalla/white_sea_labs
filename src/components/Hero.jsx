@@ -34,10 +34,8 @@ export default function Hero() {
         <h1 className="hero-title">Digital solutions built around your business</h1>
         <div className="hero-cta-group">
           <a
-            href={SITE_DATA.contact.whatsapp}
+            href={SITE_DATA.contact.form}
             className="btn-primary hero-btn"
-            target="_blank"
-            rel="noopener noreferrer"
           >
             BOOK A CONSULTATION
           </a>

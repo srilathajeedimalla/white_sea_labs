@@ -29,9 +29,7 @@ export default function AIBuilderSection() {
         <div className={`domain-hero-search-wrapper reveal ${isVisible ? 'is-visible' : ''}`}>
           <a
             className="btn-primary domain-hero-cta"
-            href={SITE_DATA.contact.whatsapp}
-            target="_blank"
-            rel="noopener noreferrer"
+            href={SITE_DATA.contact.form}
           >
             Book a consultation
           </a>
