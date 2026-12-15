@@ -11,31 +11,24 @@ export default function CtaVideoSection() {
   const [sectionRef, isVisible] = useInView({ threshold: 0.1, once: false });
   const videoRef = useRef(null);
   const shouldAutoplay = useShouldAutoplay({ allowUnknownMobile: true });
-  const [isPlaying, setIsPlaying] = useState(false);
-  const [isPausedByUser, setIsPausedByUser] = useState(false);
-  const [manualPlay, setManualPlay] = useState(false);
   const [playbackFailed, setPlaybackFailed] = useState(false);
 
   useEffect(() => {
     const video = videoRef.current;
     if (!video) return undefined;
 
-    if (!isVisible || isPausedByUser || (!shouldAutoplay && !manualPlay)) {
+    if (!isVisible || !shouldAutoplay) {
       video.pause();
-      setIsPlaying(false);
       return undefined;
     }
 
     let cancelled = false;
     video.play().then(() => {
       if (!cancelled) {
-        setIsPlaying(true);
         setPlaybackFailed(false);
       }
     }).catch((error) => {
       if (cancelled || error.name === 'AbortError') return;
-      setIsPlaying(false);
-      setIsPausedByUser(true);
       setPlaybackFailed(true);
     });
 
@@ -43,20 +36,7 @@ export default function CtaVideoSection() {
       cancelled = true;
       video.pause();
     };
-  }, [isVisible, isPausedByUser, manualPlay, shouldAutoplay]);
-
-  const toggleVideo = () => {
-    if (isPlaying) {
-      setIsPausedByUser(true);
-      setManualPlay(false);
-      setIsPlaying(false);
-      return;
-    }
-
-    setPlaybackFailed(false);
-    setIsPausedByUser(false);
-    setManualPlay(true);
-  };
+  }, [isVisible, shouldAutoplay]);
 
   return (
     <section
@@ -73,14 +53,9 @@ export default function CtaVideoSection() {
         playsInline
         preload="none"
         aria-hidden="true"
-        onError={() => {
-          setIsPlaying(false);
-          setIsPausedByUser(true);
-          setPlaybackFailed(true);
-        }}
+        onError={() => setPlaybackFailed(true)}
       >
         <source src={MEDIA.ctaVideo.src} type="video/mp4" />
-        Your browser does not support background video.
       </video>
       <div className="cta-video-overlay" aria-hidden="true" />
 
@@ -94,19 +69,11 @@ export default function CtaVideoSection() {
           Book a call <span aria-hidden="true">↗</span>
         </a>
       </div>
-
-      <button
-        type="button"
-        className="cta-video-toggle"
-        aria-label={
-          playbackFailed
-            ? 'Try playing the background video again'
-            : `${isPlaying ? 'Pause' : 'Play'} background video`
-        }
-        onClick={toggleVideo}
-      >
-        {playbackFailed ? 'Try video' : isPlaying ? 'Pause video' : 'Play video'}
-      </button>
+      {playbackFailed && (
+        <p className="cta-video-status" role="status">
+          Background video unavailable; the poster image remains visible.
+        </p>
+      )}
     </section>
   );
 }

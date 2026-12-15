@@ -88,25 +88,20 @@
   color: #fff;
 }
 
-.cta-video-toggle {
+.cta-video-status {
   position: absolute;
   z-index: 1;
-  right: clamp(16px, 4vw, 48px);
-  bottom: clamp(16px, 4vw, 40px);
-  min-height: 44px;
-  padding: 0 14px;
-  border: 1px solid rgba(255, 255, 255, 0.55);
-  border-radius: 999px;
-  background: rgba(0, 0, 0, 0.4);
-  color: #fff;
-  font: inherit;
-  font-size: 0.75rem;
-  cursor: pointer;
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }
 
-.cta-video-toggle:focus-visible,
 .cta-video-link:focus-visible {
   outline: 2px solid var(--color-cream);
   outline-offset: 4px;
