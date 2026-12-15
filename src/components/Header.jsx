@@ -29,7 +29,10 @@ export default function Header() {
       }
     };
     const handleEsc = (e) => {
-      if (e.key === 'Escape') setActiveMenu(null);
+      if (e.key === 'Escape') {
+        setActiveMenu(null);
+        setMobileOpen(false);
+      }
     };
     document.addEventListener('mousedown', handleClickOutside);
     document.addEventListener('keydown', handleEsc);
@@ -38,6 +41,16 @@ export default function Header() {
       document.removeEventListener('keydown', handleEsc);
     };
   }, []);
+
+  useEffect(() => {
+    if (!mobileOpen) return undefined;
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = previousOverflow;
+    };
+  }, [mobileOpen]);
 
   const activeNavItem = SITE_DATA.navLinks.find((item) => item.label === activeMenu);
 
@@ -48,7 +61,7 @@ export default function Header() {
   return (
     <header
       ref={headerRef}
-      className={`site-header ${isScrolledPastHero || activeMenu ? 'is-scrolled' : 'is-transparent'}`}
+      className={`site-header ${isScrolledPastHero || activeMenu || mobileOpen ? 'is-scrolled' : 'is-transparent'}`}
     >
       <div className="header-inner">
         {/* Left: Brand Logo */}
@@ -66,7 +79,6 @@ export default function Header() {
           <span className="brand-name">{SITE_DATA.brand.name}</span>
         </a>
 
-        {/* Center: 3 Navigation Elements */}
         <nav className="desktop-nav" aria-label="Main navigation">
           {SITE_DATA.navLinks.map((item) => {
             const isOpen = activeMenu === item.label;
@@ -76,6 +88,7 @@ export default function Header() {
                 type="button"
                 className={`nav-trigger ${isOpen ? 'is-open' : ''}`}
                 aria-expanded={isOpen}
+                aria-controls="site-mega-menu"
                 onClick={() => handleToggleMenu(item.label)}
               >
                 <span>{item.label}</span>
@@ -87,17 +100,16 @@ export default function Header() {
           })}
         </nav>
 
-        {/* Right: approach link and consultation action */}
         <div className="header-actions">
-          <a href="#platform-features" className="login-link" onClick={() => setActiveMenu(null)}>
-            OUR APPROACH
-          </a>
           <a
             href={SITE_DATA.contact.form}
             className="header-cta-btn"
             onClick={() => setActiveMenu(null)}
           >
             BOOK A CONSULTATION
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M3 8h9M8 3l5 5-5 5" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
           </a>
 
           <button
@@ -105,6 +117,7 @@ export default function Header() {
             className="mobile-menu-btn"
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={mobileOpen}
+            aria-controls="mobile-nav-drawer"
             onClick={() => setMobileOpen((prev) => !prev)}
           >
             <span className={`hamburger-line ${mobileOpen ? 'open' : ''}`} />
@@ -116,7 +129,7 @@ export default function Header() {
       {/* Mega-Menu Dropdown Panel */}
       {activeNavItem && (
         <div className="mega-menu-backdrop" onClick={() => setActiveMenu(null)}>
-          <div className="mega-menu-panel" onClick={(e) => e.stopPropagation()}>
+          <div id="site-mega-menu" className="mega-menu-panel" onClick={(e) => e.stopPropagation()}>
             <div className="mega-menu-columns">
               {activeNavItem.columns.map((col) => (
                 <div key={col.heading} className="mega-col">
@@ -202,11 +215,13 @@ export default function Header() {
 
       {/* Mobile Navigation Drawer */}
       <div
+        id="mobile-nav-drawer"
         className={`mobile-drawer ${mobileOpen ? 'is-open' : ''}`}
         aria-hidden={!mobileOpen}
         inert={!mobileOpen}
       >
         <nav className="mobile-nav" aria-label="Mobile navigation">
+          <p className="mobile-nav-eyebrow">Explore White Sea Labs</p>
           {SITE_DATA.navLinks.map((item) => (
             <a
               key={item.label}
@@ -214,7 +229,8 @@ export default function Header() {
               className="mobile-nav-link"
               onClick={() => setMobileOpen(false)}
             >
-              {item.label}
+              <span>{item.label}</span>
+              <span className="mobile-nav-arrow" aria-hidden="true">↗</span>
             </a>
           ))}
           <div className="mobile-drawer-footer">

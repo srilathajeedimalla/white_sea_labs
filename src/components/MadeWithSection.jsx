@@ -162,25 +162,27 @@ export default function MadeWithSection() {
             const verticalPosition = 1 - (2 * (index + 0.5)) / cards.length;
             const latitude = Math.asin(verticalPosition);
             const longitude = (index * 137.508 * Math.PI) / 180;
-            const sphereX = Math.cos(latitude) * Math.sin(longitude);
-            const sphereY = Math.sin(latitude);
-            const sphereZ = Math.cos(latitude) * Math.cos(longitude);
-            const initialOpacity = Math.max(0, Math.min(1, (sphereZ - 0.04) * 2.4));
+            const sphereX = Number((Math.cos(latitude) * Math.sin(longitude)).toFixed(5));
+            const sphereY = Number(Math.sin(latitude).toFixed(5));
+            const sphereZ = Number((Math.cos(latitude) * Math.cos(longitude)).toFixed(5));
+            const initialOpacity = Number(
+              Math.max(0, Math.min(1, (sphereZ - 0.04) * 2.4)).toFixed(5),
+            );
 
             return (
               <article
                 key={item.id}
                 className="floating-showcase-card"
-                data-sphere-x={sphereX}
-                data-sphere-y={sphereY}
-                data-sphere-z={sphereZ}
+                data-sphere-x={sphereX.toFixed(5)}
+                data-sphere-y={sphereY.toFixed(5)}
+                data-sphere-z={sphereZ.toFixed(5)}
                 style={{
-                  left: `${50 + sphereX * 49}%`,
-                  top: `${50 - sphereY * 47}%`,
+                  left: `${(50 + sphereX * 49).toFixed(5)}%`,
+                  top: `${(50 - sphereY * 47).toFixed(5)}%`,
                   opacity: initialOpacity,
                   zIndex: Math.round((sphereZ + 1) * 100),
                   '--card-width': `${[250, 290, 270, 230, 310][index % 5]}px`,
-                  '--image-scale': String(0.72 + Math.max(0, sphereZ) * 0.38),
+                  '--image-scale': (0.72 + Math.max(0, sphereZ) * 0.38).toFixed(5),
                 }}
               >
                 <img
