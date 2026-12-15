@@ -9,6 +9,23 @@
   touch-action: pan-y;
 }
 
+.madewith-section.is-cursor-control-active {
+  cursor: grab;
+}
+
+.madewith-section.is-cursor-control-active:active {
+  cursor: grabbing;
+}
+
+.madewith-interaction-help {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
 .madewith-stage {
   position: relative;
   width: 100%;
@@ -21,31 +38,22 @@
 }
 
 .madewith-cards {
-  --orbit-radius: clamp(290px, 42vw, 650px);
   position: absolute;
   inset: 0;
-  transform: rotateX(var(--orbit-tilt, 0deg)) rotateY(var(--orbit-rotation, 0deg));
-  transform-style: preserve-3d;
-  will-change: transform;
 }
 
 .floating-showcase-card {
   position: absolute;
   top: 50%;
   left: 50%;
-  width: min(var(--card-width), 25vw);
+  width: min(var(--card-width), 20vw);
   aspect-ratio: 16 / 10;
   overflow: hidden;
   border: 1px solid rgba(255, 255, 255, .16);
   border-radius: 2px;
   background: #151515;
   box-shadow: 0 24px 60px rgba(0, 0, 0, .65);
-  transform:
-    translate(-50%, -50%)
-    rotateY(var(--orbit-angle))
-    translateZ(var(--orbit-radius));
-  transform-style: preserve-3d;
-  backface-visibility: hidden;
+  transform: translate(-50%, -50%) translate(var(--image-x, 0px), var(--image-y, 0px)) scale(var(--image-scale, .72));
   transition: filter .35s ease, box-shadow .35s ease;
   will-change: transform, opacity;
 }
@@ -75,8 +83,8 @@
   z-index: 2;
   top: 50%;
   left: 50%;
-  width: min(88%, 720px);
-  padding: 46px 24px;
+  width: min(76%, 620px);
+  padding: 28px 20px;
   transform: translate(-50%, -50%);
   background: radial-gradient(ellipse, rgba(0, 0, 0, .88) 0%, rgba(0, 0, 0, .52) 54%, transparent 76%);
   text-align: center;
@@ -123,12 +131,8 @@
     height: max(680px, 82svh);
   }
 
-  .madewith-cards {
-    --orbit-radius: 42vw;
-  }
-
   .floating-showcase-card {
-    width: min(var(--card-width), 32vw);
+    width: min(var(--card-width), 26vw);
   }
 
   .madewith-center-content h2 {
@@ -146,17 +150,13 @@
     perspective: 1000px;
   }
 
-  .madewith-cards {
-    --orbit-radius: 62vw;
-  }
-
   .floating-showcase-card {
-    width: min(var(--card-width), 48vw);
+    width: min(var(--card-width), 36vw);
   }
 
   .madewith-center-content {
-    width: 96%;
-    padding: 38px 12px;
+    width: 92%;
+    padding: 24px 12px;
   }
 
   .madewith-eyebrow {
