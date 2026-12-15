@@ -43,7 +43,6 @@ export const MEDIA = {
 
   ctaVideo: {
     src: '/assets/videos/cta/cta-background.mp4',
-    poster: '/assets/images/site/38.webp',
   },
 
   gallery: [

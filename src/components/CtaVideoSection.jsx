@@ -47,7 +47,6 @@ export default function CtaVideoSection() {
       <video
         ref={videoRef}
         className="cta-video-background"
-        poster={MEDIA.ctaVideo.poster}
         muted
         loop
         playsInline
@@ -71,7 +70,7 @@ export default function CtaVideoSection() {
       </div>
       {playbackFailed && (
         <p className="cta-video-status" role="status">
-          Background video unavailable; the poster image remains visible.
+          Background video is unavailable.
         </p>
       )}
     </section>
