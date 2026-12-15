@@ -10,6 +10,7 @@ import AIBuilderSection from './components/AIBuilderSection';
 import TrustedBusinesses from './components/TrustedBusinesses';
 import MadeWithSection from './components/MadeWithSection';
 import HowToBuildSection from './components/HowToBuildSection';
+import CtaVideoSection from './components/CtaVideoSection';
 import Footer from './components/Footer';
 import ContactButton from './components/ContactButton';
 
@@ -28,6 +29,7 @@ export default function App() {
         <TrustedBusinesses />
         <MadeWithSection />
         <HowToBuildSection />
+        <CtaVideoSection />
       </main>
       <Footer />
       <ContactButton />

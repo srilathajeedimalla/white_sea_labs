@@ -1,0 +1,134 @@
+.cta-video-section {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  min-height: clamp(400px, 44vw, 620px);
+  place-items: center;
+  overflow: hidden;
+  padding: clamp(72px, 10vw, 140px) 24px;
+  background: #080808;
+  color: #fff;
+  text-align: center;
+}
+
+.cta-video-background,
+.cta-video-overlay {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.cta-video-background {
+  object-fit: cover;
+  object-position: center;
+}
+
+.cta-video-overlay {
+  background: linear-gradient(
+    90deg,
+    rgba(0, 0, 0, 0.66),
+    rgba(0, 0, 0, 0.42) 48%,
+    rgba(0, 0, 0, 0.68)
+  );
+}
+
+.cta-video-content {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 840px);
+}
+
+.cta-video-eyebrow {
+  margin-bottom: 18px;
+  color: var(--color-cream);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.cta-video-content h2 {
+  font-family: var(--font-serif);
+  font-size: clamp(2.5rem, 6vw, 5rem);
+  font-weight: 400;
+  letter-spacing: -0.035em;
+  line-height: 1.02;
+}
+
+.cta-video-description {
+  max-width: 540px;
+  margin: 20px auto 0;
+  color: rgba(255, 255, 255, 0.84);
+  font-size: clamp(0.9375rem, 1.4vw, 1.0625rem);
+  line-height: 1.6;
+}
+
+.cta-video-link {
+  display: inline-flex;
+  min-height: 48px;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 30px;
+  padding: 0 22px;
+  border: 1px solid #fff;
+  border-radius: 999px;
+  background: #fff;
+  color: #080808;
+  font-size: 0.875rem;
+  font-weight: 600;
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.cta-video-link:hover {
+  transform: translateY(-2px);
+  background: transparent;
+  color: #fff;
+}
+
+.cta-video-toggle {
+  position: absolute;
+  z-index: 1;
+  right: clamp(16px, 4vw, 48px);
+  bottom: clamp(16px, 4vw, 40px);
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.4);
+  color: #fff;
+  font: inherit;
+  font-size: 0.75rem;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.cta-video-toggle:focus-visible,
+.cta-video-link:focus-visible {
+  outline: 2px solid var(--color-cream);
+  outline-offset: 4px;
+}
+
+@media (max-width: 640px) {
+  .cta-video-section {
+    min-height: 440px;
+    padding: 64px 22px 88px;
+  }
+
+  .cta-video-content h2 {
+    font-size: clamp(2.5rem, 11vw, 3.5rem);
+  }
+
+  .cta-video-description {
+    max-width: 34ch;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cta-video-link {
+    transition: none;
+  }
+}

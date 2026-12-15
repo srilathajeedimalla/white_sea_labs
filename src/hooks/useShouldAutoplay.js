@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 
-export function useShouldAutoplay() {
+export function useShouldAutoplay({ allowUnknownMobile = false } = {}) {
   const [shouldAutoplay, setShouldAutoplay] = useState(false);
 
   useEffect(() => {
@@ -12,7 +12,9 @@ export function useShouldAutoplay() {
         connection?.saveData ||
         ['slow-2g', '2g', '3g'].includes(connection?.effectiveType);
       const unknownMobileConnection =
-        !connection?.effectiveType && window.matchMedia('(max-width: 768px)').matches;
+        !allowUnknownMobile &&
+        !connection?.effectiveType &&
+        window.matchMedia('(max-width: 768px)').matches;
 
       setShouldAutoplay(
         !slowConnection && !unknownMobileConnection && !motionPreference.matches,
@@ -27,7 +29,7 @@ export function useShouldAutoplay() {
       connection?.removeEventListener('change', updatePreference);
       motionPreference.removeEventListener('change', updatePreference);
     };
-  }, []);
+  }, [allowUnknownMobile]);
 
   return shouldAutoplay;
 }

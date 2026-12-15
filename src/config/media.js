@@ -41,6 +41,11 @@ export const MEDIA = {
     ],
   },
 
+  ctaVideo: {
+    src: '/assets/videos/cta/cta-background.mp4',
+    poster: '/assets/images/site/38.webp',
+  },
+
   gallery: [
     {
       id: 'gallery-01',
@@ -167,8 +172,8 @@ export const MEDIA = {
       id: 'mobile-experiences',
       title: 'Mobile Experiences',
       description: 'Design and develop mobile products around real-world use.',
-      src: '/assets/images/site/02.webp',
-      alt: 'Smartphones displaying mobile interfaces',
+      src: '/assets/images/site/37.webp',
+      alt: 'A smartphone displaying a collection of mobile app interfaces',
     },
     {
       id: 'experience-review',
@@ -181,22 +186,22 @@ export const MEDIA = {
       id: 'analytics-measurement',
       title: 'Analytics & Measurement',
       description: 'Use meaningful measures to understand performance and guide improvements.',
-      src: '/assets/images/site/13.webp',
-      alt: 'Analytics dashboards and charts displayed on a laptop',
+      src: '/assets/images/site/30.webp',
+      alt: 'An analytics dashboard with charts displayed on a laptop',
     },
     {
       id: 'workflow-design',
       title: 'Workflow Design',
       description: 'Map recurring tasks and handoffs before deciding what to automate.',
-      src: '/assets/images/features/feature-01.jpg',
-      alt: 'A conference table set up for project planning',
+      src: '/assets/images/site/06.webp',
+      alt: 'A team mapping ideas and tasks around a project table',
     },
     {
       id: 'search-ready-content',
       title: 'Search-Ready Content',
       description: 'Structure useful content around real questions and clear answers.',
-      src: '/assets/images/site/21.webp',
-      alt: 'Printed magazines and publications on a display rack',
+      src: '/assets/images/site/26.webp',
+      alt: 'Website pages displayed on a laptop screen',
     },
   ],
 

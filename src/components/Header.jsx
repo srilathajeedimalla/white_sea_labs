@@ -106,7 +106,8 @@ export default function Header() {
             className="header-cta-btn"
             onClick={() => setActiveMenu(null)}
           >
-            BOOK A CONSULTATION
+            <span className="header-cta-desktop">BOOK A CONSULTATION</span>
+            <span className="header-cta-mobile">BOOK A CALL</span>
             <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
               <path d="M3 8h9M8 3l5 5-5 5" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
@@ -233,15 +234,6 @@ export default function Header() {
               <span className="mobile-nav-arrow" aria-hidden="true">↗</span>
             </a>
           ))}
-          <div className="mobile-drawer-footer">
-            <a
-              href={SITE_DATA.contact.form}
-              className="btn-primary mobile-cta"
-              onClick={() => setMobileOpen(false)}
-            >
-              Book a call
-            </a>
-          </div>
         </nav>
       </div>
     </header>
