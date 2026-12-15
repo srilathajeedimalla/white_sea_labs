@@ -115,13 +115,16 @@ export default function HowToBuildSection() {
 
                     <div className="accordion-faq-list">
                       {SITE_DATA.faqs.map((item) => (
-                        <div
+                        <details
                           className="accordion-faq-item"
                           key={item.question}
                         >
-                          <h3>{item.question}</h3>
+                          <summary>
+                            <span>{item.question}</span>
+                            <span className="accordion-faq-icon" aria-hidden="true" />
+                          </summary>
                           <p>{item.answer}</p>
-                        </div>
+                        </details>
                       ))}
                     </div>
                   </div>
