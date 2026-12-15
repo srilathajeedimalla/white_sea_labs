@@ -89,7 +89,7 @@ export default function Header() {
 
         {/* Right: approach link and consultation action */}
         <div className="header-actions">
-          <a href="#how-to-build-accordion" className="login-link" onClick={() => setActiveMenu(null)}>
+          <a href="#platform-features" className="login-link" onClick={() => setActiveMenu(null)}>
             OUR APPROACH
           </a>
           <a

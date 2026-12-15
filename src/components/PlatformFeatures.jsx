@@ -119,10 +119,10 @@ export default function PlatformFeatures() {
     >
       <div className="container">
         <div className={`platform-header reveal ${isVisible ? 'is-visible' : ''}`}>
-          <h2 className="platform-title">A considered approach to every build</h2>
+          <h2 className="platform-title">Our approach</h2>
           <p className="platform-subtitle">
-            From discovery and technical foundations to integrations, delivery, and search,
-            each engagement is shaped around your goals.
+            A considered approach to every build. From discovery and technical foundations to
+            integrations, delivery, and search, each engagement is shaped around your goals.
           </p>
         </div>
 

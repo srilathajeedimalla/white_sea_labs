@@ -35,7 +35,7 @@ export default function AIBuilderSection() {
           </a>
           <p className="domain-transfer-text">
             See what to expect{' '}
-            <a href="#how-to-build-accordion">
+            <a href="#platform-features">
               from our process
             </a>
           </p>

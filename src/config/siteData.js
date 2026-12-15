@@ -37,7 +37,6 @@ export const SITE_DATA = {
           heading: 'SEARCH & GROWTH',
           links: [
             { label: 'SEO & AEO', href: '#grow-business' },
-            { label: 'How We Work', href: '#how-to-build-accordion' },
           ],
         },
       ],
@@ -61,21 +60,21 @@ export const SITE_DATA = {
     },
     {
       label: 'OUR APPROACH',
-      href: '#how-to-build-accordion',
+      href: '#platform-features',
       columns: [
         {
           heading: 'DELIVERY',
           links: [
-            { label: 'Discovery & Scope', href: '#how-to-build-accordion' },
-            { label: 'Design & Development', href: '#how-to-build-accordion' },
-            { label: 'Launch & Improvement', href: '#how-to-build-accordion' },
+            { label: 'Discovery & Scope', href: '#platform-features' },
+            { label: 'Design & Development', href: '#platform-features' },
+            { label: 'Launch & Improvement', href: '#platform-features' },
           ],
         },
         {
-          heading: 'START A PROJECT',
+          heading: 'GET STARTED',
           links: [
             { label: 'Frequently Asked Questions', href: '#faq-accordion' },
-            { label: 'Start a Project', href: '#support-accordion' },
+            { label: 'Book a Consultation', href: '/book-a-call' },
           ],
         },
       ],
@@ -83,12 +82,12 @@ export const SITE_DATA = {
         {
           title: 'A clear process',
           description: 'From the first conversation to a considered launch.',
-          href: '#how-to-build-accordion',
+          href: '#platform-features',
         },
         {
           title: 'A practical next step',
           description: 'Start with the goal, then shape the right scope.',
-          href: '#support-accordion',
+          href: '/book-a-call',
         },
       ],
     },
@@ -100,7 +99,7 @@ export const SITE_DATA = {
           heading: 'WHITE SEA LABS',
           links: [
             { label: 'What We Do', href: '#grow-business' },
-            { label: 'Our Approach', href: '#how-to-build-accordion' },
+            { label: 'Our Approach', href: '#platform-features' },
           ],
         },
         {
@@ -214,9 +213,9 @@ export const SITE_DATA = {
     {
       title: 'Our Approach',
       links: [
-        { label: 'How We Work', href: '#how-to-build-accordion' },
+        { label: 'Our Approach', href: '#platform-features' },
         { label: 'FAQs', href: '#faq-accordion' },
-        { label: 'Start a Project', href: '#support-accordion' },
+        { label: 'Book a Consultation', href: '/book-a-call' },
       ],
     },
     {

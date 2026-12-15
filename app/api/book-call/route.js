@@ -11,13 +11,16 @@ export async function POST(request) {
     'fullName',
     'email',
     'phone',
-    'businessName',
     'service',
     'source',
   ];
   const missingField = requiredFields.find(
     (field) => typeof payload[field] !== 'string' || !payload[field].trim(),
   );
+  const businessName =
+    typeof payload.businessName === 'string' && payload.businessName.trim()
+      ? payload.businessName.trim()
+      : 'Not provided';
 
   if (missingField) {
     return Response.json(
@@ -72,7 +75,7 @@ export async function POST(request) {
           `Full name: ${payload.fullName}`,
           `Email: ${payload.email}`,
           `Phone: ${payload.phone}`,
-          `Company / Business: ${payload.businessName}`,
+          `Company / Business: ${businessName}`,
           `Service: ${payload.service}`,
           `Referral source: ${payload.source}`,
         ].join('\n'),

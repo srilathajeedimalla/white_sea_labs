@@ -84,24 +84,6 @@ export const MEDIA = {
     },
   ],
 
-  madeWithGallery: [
-    '/assets/images/site/11.webp',
-    '/assets/images/site/12.webp',
-    '/assets/images/site/13.webp',
-    '/assets/images/site/14.webp',
-    '/assets/images/site/15.webp',
-    '/assets/images/site/16.webp',
-    '/assets/images/site/17.webp',
-    '/assets/images/site/18.webp',
-    '/assets/images/site/19.webp',
-    '/assets/images/site/20.webp',
-    '/assets/images/site/21.webp',
-    '/assets/images/site/22.webp',
-    '/assets/images/site/23.webp',
-    '/assets/images/site/24.webp',
-    '/assets/images/site/25.webp',
-  ],
-
   businessCategories: [
     {
       id: 'web-applications',
@@ -221,11 +203,7 @@ export const MEDIA = {
   ],
 
   aiServices: {
-    leftVideoSrc: '/assets/videos/ai/02-ai-prompt-typing.mp4',
-    leftWebmSrc: '/assets/videos/ai/02-ai-prompt-typing.webm',
     leftPosterSrc: '/assets/images/site/41.webp',
-    rightVideoSrc: '/assets/videos/ai/03-website-template-montage.mp4',
-    rightWebmSrc: '/assets/videos/ai/03-website-template-montage.webm',
     rightPosterSrc: '/assets/images/site/42.webp',
   },
 

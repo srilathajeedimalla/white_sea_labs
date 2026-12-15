@@ -1,197 +1,86 @@
-/* =========================================
-   BLACK ACCORDION SECTION
-   WHITE SEA LABS
-========================================= */
-
-.bottom-accordion-section {
+.faq-section {
   width: 100%;
-  position: relative;
+  padding: clamp(64px, 8vw, 104px) clamp(20px, 4vw, 56px);
   background: #000;
   color: #fff;
-  padding: 0 clamp(22px, 3vw, 48px) 100px;
-  overflow: hidden;
 }
 
-.bottom-accordion-container {
-  width: 100%;
-  max-width: 1800px;
+.faq-container {
+  width: min(100%, 1200px);
   margin: 0 auto;
-  border-top: 1px solid rgba(255, 255, 255, 0.28);
 }
 
-/* ACCORDION ITEM */
-
-.bottom-accordion-item {
-  width: 100%;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.28);
-}
-
-/* CLICKABLE HEADING */
-
-.bottom-accordion-trigger {
-  width: 100%;
-  min-height: 130px;
-  padding: 28px 0;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 24px;
-
-  background: transparent;
-  border: none;
-  color: #fff;
-  text-align: left;
-  cursor: pointer;
-
-  font-family: inherit;
-  font-size: clamp(28px, 3vw, 43px);
-  font-weight: 400;
-  letter-spacing: -1.8px;
-
-  transition: color 0.3s ease;
-}
-
-.bottom-accordion-trigger:hover {
-  color: #c9c9c9;
-}
-
-/* PLUS AND MINUS ICON */
-
-.bottom-accordion-icon {
-  flex-shrink: 0;
-  font-size: 30px;
-  font-weight: 300;
-  line-height: 1;
-  letter-spacing: 0;
-
-  transition: transform 0.3s ease;
-}
-
-.bottom-accordion-item.is-open .bottom-accordion-icon {
-  transform: rotate(180deg);
-}
-
-/* EXPANDED CONTENT */
-
-.bottom-accordion-content {
-  padding: 0 0 48px;
-  animation: accordionReveal 0.35s ease both;
-}
-
-.bottom-accordion-content[hidden] {
-  display: none;
-}
-
-@keyframes accordionReveal {
-  from {
-    opacity: 0;
-    transform: translateY(-8px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.accordion-inner-content {
-  max-width: 1050px;
-  padding: 5px 0 15px;
-}
-
-.accordion-intro {
-  max-width: 720px;
-  margin-bottom: 32px;
-  color: #aaa;
-  font-size: 16px;
-  line-height: 1.8;
-}
-
-/* HOW TO BUILD STEPS */
-
-.accordion-steps {
+.faq-header {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 30px 50px;
+  grid-template-columns: minmax(0, 1fr) minmax(240px, 0.7fr);
+  align-items: end;
+  gap: clamp(24px, 5vw, 72px);
+  margin-bottom: clamp(36px, 5vw, 60px);
 }
 
-.accordion-step {
-  display: flex;
-  gap: 20px;
-  padding: 22px 0;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+.faq-header h2 {
+  max-width: 700px;
+  font-size: clamp(2rem, 4.5vw, 3.5rem);
+  font-weight: 400;
+  letter-spacing: -0.04em;
+  line-height: 1.08;
 }
 
-.accordion-step-number {
-  color: #999;
-  font-size: 13px;
-  flex-shrink: 0;
-}
-
-.accordion-step h3 {
-  margin: 0 0 10px;
-  color: #fff;
-  font-size: 19px;
-  font-weight: 500;
-}
-
-.accordion-step p {
-  margin: 0;
+.faq-header p {
+  max-width: 460px;
   color: #aaa;
-  font-size: 14px;
+  font-size: clamp(0.9375rem, 1.2vw, 1rem);
   line-height: 1.7;
 }
 
-/* FAQ CONTENT */
-
-.accordion-faq-list {
-  width: min(100%, 900px);
+.faq-list {
+  width: min(100%, 940px);
   margin-inline: auto;
+  border-top: 1px solid rgba(255, 255, 255, 0.24);
 }
 
-.accordion-faq-item {
+.faq-item {
   padding: 0;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.18);
 }
 
-.accordion-faq-item summary {
+.faq-item summary {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 20px;
   min-height: 72px;
-  padding: 18px 0;
-  color: #fff;
-  font-size: clamp(16px, 1.5vw, 19px);
+  padding: clamp(20px, 2.7vw, 28px) 0;
+  font-size: clamp(1rem, 1.5vw, 1.1875rem);
   font-weight: 500;
   line-height: 1.45;
   cursor: pointer;
   list-style: none;
 }
 
-.accordion-faq-item summary::-webkit-details-marker {
+.faq-item summary::-webkit-details-marker {
   display: none;
 }
 
-.accordion-faq-item summary:focus-visible {
+.faq-item summary:focus-visible {
   outline: 2px solid currentColor;
   outline-offset: 4px;
 }
 
-.accordion-faq-item summary > span:first-child {
+.faq-item summary > span:first-child {
   min-width: 0;
   overflow-wrap: anywhere;
 }
 
-.accordion-faq-icon {
+.faq-icon {
   position: relative;
   flex: 0 0 16px;
   width: 16px;
   height: 16px;
 }
 
-.accordion-faq-icon::before,
-.accordion-faq-icon::after {
+.faq-icon::before,
+.faq-icon::after {
   position: absolute;
   top: 50%;
   left: 50%;
@@ -203,100 +92,27 @@
   transition: transform 0.2s ease, opacity 0.2s ease;
 }
 
-.accordion-faq-icon::after {
+.faq-icon::after {
   transform: translate(-50%, -50%) rotate(90deg);
 }
 
-.accordion-faq-item[open] .accordion-faq-icon::after {
+.faq-item[open] .faq-icon::after {
   opacity: 0;
-  transform: translate(-50%, -50%) rotate(0);
+  transform: translate(-50%, -50%);
 }
 
-.accordion-faq-item p {
-  margin: 0;
-  padding: 0 36px 22px 0;
+.faq-item p {
+  padding: 0 36px 24px 0;
+  max-width: 820px;
   color: #aaa;
-  font-size: clamp(14px, 1.2vw, 15px);
-  line-height: 1.7;
+  font-size: clamp(0.875rem, 1.2vw, 0.9375rem);
+  line-height: 1.75;
   overflow-wrap: anywhere;
 }
 
-/* SUPPORT LINKS */
-
-.accordion-support-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 32px;
-}
-
-.accordion-support-actions a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  color: #fff;
-  text-decoration: none;
-  font-size: 16px;
-  padding-bottom: 7px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.6);
-  transition: opacity 0.3s ease;
-}
-
-.accordion-support-actions a:hover {
-  opacity: 0.65;
-}
-
-/* TABLET */
-
-@media (max-width: 900px) {
-  .bottom-accordion-trigger {
-    min-height: 110px;
-    font-size: 34px;
-  }
-
-  .accordion-steps {
-    grid-template-columns: 1fr;
-    gap: 10px;
-  }
-}
-
-/* MOBILE */
-
-@media (max-width: 600px) {
-  .bottom-accordion-section {
-    padding: 0 20px 65px;
-  }
-
-  .bottom-accordion-trigger {
-    min-height: 95px;
-    padding: 24px 0;
-    font-size: 25px;
-    letter-spacing: -1px;
-    gap: 12px;
-  }
-
-  .bottom-accordion-icon {
-    font-size: 25px;
-  }
-
-  .bottom-accordion-content {
-    padding-bottom: 30px;
-  }
-
-  .accordion-intro {
-    font-size: 14px;
-  }
-
-  .accordion-step h3 {
-    font-size: 17px;
-  }
-
-  .accordion-step p {
-    font-size: 13px;
-  }
-
-  .accordion-support-actions {
-    flex-direction: column;
-    gap: 20px;
-    align-items: flex-start;
+@media (max-width: 700px) {
+  .faq-header {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
   }
 }

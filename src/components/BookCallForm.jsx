@@ -18,7 +18,6 @@ const referralSources = [
   'LinkedIn',
   'Google Search',
   'Instagram',
-  'Friend / Referral',
   'Twitter / X',
   'Other',
 ];
@@ -98,7 +97,9 @@ export default function BookCallForm() {
 
         <section className="book-call-form-panel" aria-label="Discovery call request form">
           <h2>Tell us about your project</h2>
-          <p className="book-call-required-note">All fields are required.</p>
+          <p className="book-call-required-note">
+            Company / business name is optional. All other fields are required.
+          </p>
 
           {savedRequest ? (
             <div className="book-call-success" role="status">
@@ -156,14 +157,13 @@ export default function BookCallForm() {
             </label>
 
             <label>
-              Company / Business name
+              Company / Business name (optional)
               <input
                 type="text"
                 name="businessName"
                 autoComplete="organization"
                 placeholder="Acme Business Corp"
                 maxLength={160}
-                required
               />
             </label>
 
