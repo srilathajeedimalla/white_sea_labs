@@ -119,6 +119,7 @@
 }
 
 .book-call-form {
+  position: relative;
   display: grid;
   gap: 16px;
   margin-top: 24px;
@@ -212,6 +213,8 @@
 
 .book-call-honeypot {
   position: absolute;
+  top: 0;
+  left: 0;
   width: 1px;
   height: 1px;
   padding: 0;

@@ -6,7 +6,6 @@ const footerLinks = [
   { label: 'Services', href: '#grow-business' },
   { label: 'Our approach', href: '#platform-features' },
   { label: 'FAQs', href: '#faq-accordion' },
-  { label: 'AI services', href: '#ai-services' },
 ];
 
 export default function Footer() {

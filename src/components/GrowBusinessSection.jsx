@@ -9,7 +9,6 @@ export default function GrowBusinessSection() {
   const categories = MEDIA.businessCategories;
   const total = categories.length;
   const [activeIndex, setActiveIndex] = useState(0);
-  const [isPlaying, setIsPlaying] = useState(false);
   const [ref, isVisible] = useInView();
   const touchStartX = useRef(null);
 
@@ -22,10 +21,10 @@ export default function GrowBusinessSection() {
   }, [total]);
 
   useEffect(() => {
-    if (!isPlaying) return;
-    const timer = setInterval(goNext, 4500);
+    if (!isVisible || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const timer = setInterval(goNext, 4000);
     return () => clearInterval(timer);
-  }, [isPlaying, goNext]);
+  }, [isVisible, goNext]);
 
   const handleTouchStart = (e) => {
     touchStartX.current = e.touches[0].clientX;
@@ -115,27 +114,6 @@ export default function GrowBusinessSection() {
             </div>
           );
         })}
-      </div>
-
-      {/* Bottom-right Play/Pause control below the images */}
-      <div className="grow-controls-bar">
-        <button
-          type="button"
-          className="grow-autoplay-btn"
-          aria-label={isPlaying ? 'Pause carousel autoplay' : 'Play carousel autoplay'}
-          onClick={() => setIsPlaying((prev) => !prev)}
-        >
-          {isPlaying ? (
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
-              <rect x="6" y="4" width="4" height="16" />
-              <rect x="14" y="4" width="4" height="16" />
-            </svg>
-          ) : (
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
-              <polygon points="6,4 20,12 6,20" />
-            </svg>
-          )}
-        </button>
       </div>
     </section>
   );
