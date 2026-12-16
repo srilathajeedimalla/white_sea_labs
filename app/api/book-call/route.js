@@ -46,7 +46,7 @@ export async function POST(request) {
 
   const apiKey = process.env.RESEND_API_KEY;
   const recipient =
-    process.env.BOOKING_NOTIFICATION_EMAIL || 'srilathajeedimalla@gmail.com';
+    process.env.BOOKING_NOTIFICATION_EMAIL || 'support@whitesealabs.com';
   const from = process.env.BOOKING_FROM_EMAIL || 'White Sea Labs <onboarding@resend.dev>';
 
   if (!apiKey) {
