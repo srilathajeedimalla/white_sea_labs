@@ -2,7 +2,7 @@ export const SITE_DATA = {
   brand: {
     name: 'WHITE SEA LABS',
     tagline: 'Digital work, built around your goals.',
-    copyright: '© 2025 White Sea Labs. All rights reserved.',
+    copyright: '© 2026 White Sea Labs. All rights reserved.',
   },
 
   contact: {
@@ -40,23 +40,6 @@ export const SITE_DATA = {
           ],
         },
       ],
-      cards: [
-        {
-          title: 'Web & mobile',
-          description: 'Digital products built around real user needs.',
-          href: '#grow-business',
-        },
-        {
-          title: 'AI & automation',
-          description: 'Practical systems that fit your workflows.',
-          href: '#ai-services',
-        },
-        {
-          title: 'Search visibility',
-          description: 'Clear foundations for search and answer engines.',
-          href: '#grow-business',
-        },
-      ],
     },
     {
       label: 'OUR APPROACH',
@@ -78,18 +61,6 @@ export const SITE_DATA = {
           ],
         },
       ],
-      cards: [
-        {
-          title: 'A clear process',
-          description: 'From the first conversation to a considered launch.',
-          href: '#platform-features',
-        },
-        {
-          title: 'A practical next step',
-          description: 'Start with the goal, then shape the right scope.',
-          href: '/book-a-call',
-        },
-      ],
     },
     {
       label: 'ABOUT',
@@ -108,18 +79,6 @@ export const SITE_DATA = {
             { label: 'FAQs', href: '#faq-accordion' },
             { label: 'Book a Consultation', href: '/book-a-call' },
           ],
-        },
-      ],
-      cards: [
-        {
-          title: 'Digital services, considered',
-          description: 'Web, mobile, AI, automation, and search.',
-          href: '#grow-business',
-        },
-        {
-          title: 'Let’s talk about your project',
-          description: 'Explore a sensible starting point for your goals.',
-          href: '/book-a-call',
         },
       ],
     },
@@ -159,34 +118,24 @@ export const SITE_DATA = {
 
   faqs: [
     {
+      question: 'What is White Sea Labs?',
+      answer:
+        'White Sea Labs is a digital product studio building web applications, mobile apps, AI solutions, automation, and search experiences around the way your business works.',
+    },
+    {
       question: 'What services does White Sea Labs offer?',
       answer:
         'Our services include web application development, mobile app development, AI agents, AI automations, and SEO and AEO optimization.',
     },
     {
-      question: 'How does a project begin?',
+      question: 'Can you help with an existing product or website?',
       answer:
-        'We start by understanding your goals, users, and constraints, then shape a practical scope and next steps.',
-    },
-    {
-      question: 'Can you build both web and mobile products?',
-      answer:
-        'Yes. We work on web applications and mobile apps, with the approach shaped around the product and its users.',
+        'We can discuss the current experience and identify whether development, automation, or search optimization is the right fit.',
     },
     {
       question: 'Can AI be connected to our existing workflows?',
       answer:
         'For AI agent and automation work, we first map the tasks, tools, and boundaries involved, then define an appropriate solution.',
-    },
-    {
-      question: 'What do SEO and AEO optimization cover?',
-      answer:
-        'The work is scoped to your site and goals, and can include improving how content and technical structure are understood by search and answer engines.',
-    },
-    {
-      question: 'Can you help with an existing product or website?',
-      answer:
-        'We can discuss the current experience and identify whether development, automation, or search optimization is the right fit.',
     },
   ],
 
@@ -194,36 +143,26 @@ export const SITE_DATA = {
     {
       title: 'Services',
       links: [
-        { label: 'Web Applications', href: '#grow-business' },
-        { label: 'Mobile Apps', href: '#grow-business' },
-        { label: 'AI Agents', href: '#grow-business' },
-        { label: 'AI Automations', href: '#grow-business' },
-        { label: 'SEO & AEO', href: '#grow-business' },
+        { label: 'Web Application Development', href: '#grow-business' },
+        { label: 'Mobile App Development', href: '#grow-business' },
+        { label: 'AI & Workflow Automation', href: '#grow-business' },
+        { label: 'Cloud Architecture & DevOps', href: '#grow-business' },
       ],
     },
     {
-      title: 'Capabilities',
+      title: 'Company',
       links: [
-        { label: 'Product Discovery', href: '#platform-features' },
-        { label: 'Digital Experiences', href: '#platform-features' },
-        { label: 'Workflow Design', href: '#platform-features' },
-        { label: 'Search Foundations', href: '#platform-features' },
-      ],
-    },
-    {
-      title: 'Our Approach',
-      links: [
+        { label: 'About White Sea Labs', href: '#trusted' },
         { label: 'Our Approach', href: '#platform-features' },
-        { label: 'FAQs', href: '#faq-accordion' },
-        { label: 'Book a Consultation', href: '/book-a-call' },
+        { label: 'Frequently Asked Questions', href: '#faq-accordion' },
       ],
     },
     {
-      title: 'White Sea Labs',
+      title: 'Resources & Engagement',
       links: [
-        { label: 'What We Do', href: '#grow-business' },
-        { label: 'AI Services', href: '#ai-services' },
-        { label: 'Book a Consultation', href: '/book-a-call' },
+        { label: 'Book an Engineering Call', href: '/book-a-call' },
+        { label: 'Engineering Services', href: '#grow-business' },
+        { label: 'Client Confidentiality & NDA', href: 'https://whitesealabs.com/why-us' },
       ],
     },
   ],

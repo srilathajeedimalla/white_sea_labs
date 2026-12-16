@@ -21,7 +21,7 @@ export default function PlatformFeatures() {
   const items = MEDIA.features;
   const cloneCount = Math.min(items.length, 5);
   const [ref, isVisible] = useInView();
-  const shouldAutoplay = useShouldAutoplay();
+  const shouldAutoplay = useShouldAutoplay({ allowUnknownMobile: true });
   const trackRef = useRef(null);
   const hasInteractedRef = useRef(false);
   const loopCheckTimerRef = useRef(null);
@@ -96,6 +96,19 @@ export default function PlatformFeatures() {
     };
   }, [handleLoopScroll]);
 
+  useEffect(() => {
+    const track = trackRef.current;
+    if (!isVisible || !shouldAutoplay || !track) return undefined;
+
+    const autoplayTimer = window.setInterval(() => {
+      if (!track.matches(':hover') && !track.contains(document.activeElement)) {
+        scrollByCard(1);
+      }
+    }, 4000);
+
+    return () => window.clearInterval(autoplayTimer);
+  }, [isVisible, shouldAutoplay, scrollByCard]);
+
   const scheduleLoopCheck = useCallback(() => {
     if (loopCheckTimerRef.current !== null) {
       window.clearTimeout(loopCheckTimerRef.current);
@@ -119,7 +132,7 @@ export default function PlatformFeatures() {
     >
       <div className="container">
         <div className={`platform-header reveal ${isVisible ? 'is-visible' : ''}`}>
-          <h2 className="platform-title">Our approach</h2>
+          <h2 className="platform-title">OUR APPROACH</h2>
           <p className="platform-subtitle">
             A considered approach to every build. From discovery and technical foundations to
             integrations, delivery, and search, each engagement is shaped around your goals.

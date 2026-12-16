@@ -1,5 +1,6 @@
 import React from 'react';
 import Header from './components/Header';
+import IntroAnimation from './components/IntroAnimation';
 import Hero from './components/Hero';
 import FloatingGallery from './components/FloatingGallery';
 import StatisticsSection from './components/StatisticsSection';
@@ -17,6 +18,7 @@ import ContactButton from './components/ContactButton';
 export default function App() {
   return (
     <>
+      <IntroAnimation />
       <Header cartCount={0} />
       <main>
         <Hero />

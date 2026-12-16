@@ -9,14 +9,6 @@
   touch-action: pan-y;
 }
 
-.madewith-section.is-cursor-control-active {
-  cursor: grab;
-}
-
-.madewith-section.is-cursor-control-active:active {
-  cursor: grabbing;
-}
-
 .madewith-interaction-help {
   position: absolute;
   width: 1px;

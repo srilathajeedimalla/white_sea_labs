@@ -57,7 +57,7 @@ export default function GrowBusinessSection() {
     >
       <div className="container">
         <div className={`grow-header reveal ${isVisible ? 'is-visible' : ''}`}>
-          <h2 className="grow-title">Our Services</h2>
+          <h2 className="grow-title">OUR SERVICES</h2>
           <p className="grow-subtitle">Digital services for your next stage choose the expertise that fits the work ahead.</p>
         </div>
 

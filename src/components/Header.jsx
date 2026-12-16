@@ -7,14 +7,12 @@ import './Header.css';
 export default function Header() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [activeMenu, setActiveMenu] = useState(null);
-  const [isScrolledPastHero, setIsScrolledPastHero] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
   const headerRef = useRef(null);
 
   useEffect(() => {
     const handleScroll = () => {
-      const heroEl = document.getElementById('hero');
-      const threshold = heroEl ? heroEl.offsetHeight - 80 : window.innerHeight * 0.75;
-      setIsScrolledPastHero(window.scrollY > threshold);
+      setIsScrolled(window.scrollY > 24);
     };
 
     handleScroll();
@@ -61,7 +59,13 @@ export default function Header() {
   return (
     <header
       ref={headerRef}
-      className={`site-header ${isScrolledPastHero || activeMenu || mobileOpen ? 'is-scrolled' : 'is-transparent'}`}
+      className={`site-header ${isScrolled || activeMenu || mobileOpen ? 'is-scrolled' : 'is-transparent'}`}
+      onMouseLeave={(event) => {
+        const nextTarget = event.relatedTarget;
+        if (!(nextTarget instanceof Node) || !headerRef.current?.contains(nextTarget)) {
+          setActiveMenu(null);
+        }
+      }}
     >
       <div className="header-inner">
         {/* Left: Brand Logo */}
@@ -89,6 +93,8 @@ export default function Header() {
                 className={`nav-trigger ${isOpen ? 'is-open' : ''}`}
                 aria-expanded={isOpen}
                 aria-controls="site-mega-menu"
+                onMouseEnter={() => setActiveMenu(item.label)}
+                onFocus={() => setActiveMenu(item.label)}
                 onClick={() => handleToggleMenu(item.label)}
               >
                 <span>{item.label}</span>
@@ -129,8 +135,8 @@ export default function Header() {
 
       {/* Mega-Menu Dropdown Panel */}
       {activeNavItem && (
-        <div className="mega-menu-backdrop" onClick={() => setActiveMenu(null)}>
-          <div id="site-mega-menu" className="mega-menu-panel" onClick={(e) => e.stopPropagation()}>
+        <div className="mega-menu-backdrop">
+          <div id="site-mega-menu" className="mega-menu-panel">
             <div className="mega-menu-columns">
               {activeNavItem.columns.map((col) => (
                 <div key={col.heading} className="mega-col">
@@ -189,27 +195,6 @@ export default function Header() {
               ))}
             </div>
 
-            {activeNavItem.cards && (
-              <div className="mega-menu-cards">
-                {activeNavItem.cards.map((card) => (
-                  <a
-                    key={card.title}
-                    href={card.href}
-                    className="mega-feature-card"
-                    onClick={() => setActiveMenu(null)}
-                  >
-                    <div className="mega-card-title">{card.title}</div>
-                    <div className="mega-card-desc">{card.description}</div>
-                    {card.hasPromptPreview && (
-                      <div className="mega-ai-pill">
-                        <span className="mega-ai-dot" />
-                        <span>What site sec|</span>
-                      </div>
-                    )}
-                  </a>
-                ))}
-              </div>
-            )}
           </div>
         </div>
       )}

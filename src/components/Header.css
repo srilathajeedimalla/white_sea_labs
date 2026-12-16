@@ -10,6 +10,10 @@
   pointer-events: none;
 }
 
+.site-header.is-scrolled {
+  --header-height: 56px;
+}
+
 .header-inner {
   width: min(calc(100% - 48px), 1420px);
   margin: 14px auto 0;
@@ -26,13 +30,37 @@
   -webkit-backdrop-filter: blur(14px);
   box-shadow: 0 12px 34px rgba(0, 0, 0, 0.16);
   pointer-events: auto;
-  transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+  transition:
+    width 0.3s ease,
+    height 0.3s ease,
+    margin 0.3s ease,
+    padding 0.3s ease,
+    background-color 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
 }
 
 .site-header.is-scrolled .header-inner {
+  width: min(calc(100% - 96px), 1260px);
+  height: var(--header-height);
+  margin-top: 8px;
+  padding-left: 16px;
   background-color: rgba(0, 0, 0, 0.94);
   border-color: rgba(255, 255, 255, 0.12);
   box-shadow: 0 14px 38px rgba(0, 0, 0, 0.3);
+}
+
+.site-header.is-scrolled .brand-icon {
+  width: 28px;
+  height: 28px;
+}
+
+.site-header.is-scrolled .nav-trigger {
+  min-height: 34px;
+}
+
+.site-header.is-scrolled .header-cta-btn {
+  min-height: 40px;
 }
 
 .brand-logo {
@@ -59,10 +87,6 @@
   display: flex;
   align-items: center;
   gap: 2px;
-  padding: 4px;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.045);
 }
 
 .nav-trigger {
@@ -77,16 +101,15 @@
   text-transform: uppercase;
   color: var(--color-white);
   padding: 0 14px;
-  border-radius: 999px;
-  transition: color 0.2s ease, background-color 0.2s ease;
+  transition: color 0.2s ease;
 }
 
 .nav-trigger:hover {
-  background-color: rgba(255, 255, 255, 0.08);
+  color: var(--color-cream);
 }
 
 .nav-trigger.is-open {
-  background-color: rgba(255, 255, 255, 0.13);
+  color: var(--color-cream);
 }
 
 .chevron {
@@ -145,30 +168,28 @@
   top: calc(var(--header-height) + 28px);
   left: 0;
   right: 0;
-  bottom: 0;
-  background-color: rgba(0, 0, 0, 0.45);
   display: flex;
   justify-content: center;
   align-items: flex-start;
   padding: 12px 24px;
   z-index: 998;
-  pointer-events: auto;
+  pointer-events: none;
 }
 
 .mega-menu-panel {
   width: 100%;
-  max-width: 1060px;
+  max-width: 860px;
   background-color: rgba(8, 9, 10, 0.96);
   border: 1px solid rgba(255, 255, 255, 0.14);
   border-radius: 18px;
-  padding: 36px 40px;
+  padding: 30px 36px;
   display: grid;
-  grid-template-columns: 1fr 280px;
-  gap: 40px;
+  grid-template-columns: 1fr;
   box-shadow: 0 32px 80px rgba(0, 0, 0, 0.75);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
   animation: megaFade 0.2s var(--transition-smooth);
+  pointer-events: auto;
 }
 
 @keyframes megaFade {
@@ -232,60 +253,6 @@
 
 .mega-footer-link:hover {
   text-decoration: underline;
-}
-
-.mega-menu-cards {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-  border-left: 1px solid rgba(255, 255, 255, 0.1);
-  padding-left: 32px;
-}
-
-.mega-feature-card {
-  background-color: #161616;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 12px;
-  padding: 18px 20px;
-  transition: background-color 0.2s ease, border-color 0.2s ease;
-}
-
-.mega-feature-card:hover {
-  background-color: #1e1e1e;
-  border-color: rgba(255, 255, 255, 0.22);
-}
-
-.mega-card-title {
-  font-size: 0.9375rem;
-  font-weight: 600;
-  color: var(--color-white);
-  margin-bottom: 4px;
-}
-
-.mega-card-desc {
-  font-size: 0.8125rem;
-  color: var(--color-muted-grey);
-  line-height: 1.45;
-}
-
-.mega-ai-pill {
-  margin-top: 16px;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  background-color: #242424;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  border-radius: 999px;
-  padding: 8px 14px;
-  font-size: 0.8125rem;
-  color: rgba(255, 255, 255, 0.85);
-}
-
-.mega-ai-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background-color: var(--color-white);
 }
 
 /* Mobile Menu */
@@ -411,6 +378,10 @@
     height: calc(var(--header-height) + 20px);
   }
 
+  .site-header.is-scrolled {
+    --header-height: 52px;
+  }
+
   .header-inner {
     width: calc(100% - 20px);
     margin-top: 10px;
@@ -427,6 +398,11 @@
   .brand-icon {
     width: 28px;
     height: 28px;
+  }
+
+  .site-header.is-scrolled .header-inner {
+    width: calc(100% - 32px);
+    margin-top: 6px;
   }
 
   .desktop-nav {
@@ -460,6 +436,14 @@
     flex: 0 0 44px;
     width: 44px;
     height: 44px;
+  }
+
+  .site-header.is-scrolled .header-cta-btn {
+    min-height: 40px;
+  }
+
+  .site-header.is-scrolled .mobile-menu-btn {
+    height: 40px;
   }
 
   .header-cta-btn svg {

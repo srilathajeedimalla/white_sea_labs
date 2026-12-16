@@ -11,7 +11,6 @@ export default function MadeWithSection() {
   const animateRef = useRef(null);
   const targetRef = useRef({ rotation: 0, tilt: 0 });
   const pointerRef = useRef(null);
-  const [cursorControlActive, setCursorControlActive] = useState(false);
   const [sectionRef, isVisible] = useInView({
     threshold: 0,
     rootMargin: '120px 0px',
@@ -100,8 +99,6 @@ export default function MadeWithSection() {
   }, [isVisible]);
 
   const handlePointerMove = (event) => {
-    if (event.pointerType !== 'touch' && !cursorControlActive) return;
-
     if (pointerRef.current) {
       targetRef.current.rotation += (event.clientX - pointerRef.current.x) * 0.35;
       targetRef.current.tilt = Math.max(
@@ -118,34 +115,41 @@ export default function MadeWithSection() {
     pointerRef.current = null;
   };
 
-  const toggleCursorControl = () => {
-    pointerRef.current = null;
-    setCursorControlActive((active) => !active);
-  };
-
-  const handleDoubleClick = (event) => {
-    toggleCursorControl();
-    pointerRef.current = { x: event.clientX, y: event.clientY };
-  };
-
   const handleKeyDown = (event) => {
-    if (event.key === 'Enter' || event.key === ' ') {
-      event.preventDefault();
-      toggleCursorControl();
+    const rotationStep = 12;
+    const tiltStep = 10;
+
+    switch (event.key) {
+      case 'ArrowLeft':
+        targetRef.current.rotation -= rotationStep;
+        break;
+      case 'ArrowRight':
+        targetRef.current.rotation += rotationStep;
+        break;
+      case 'ArrowUp':
+        targetRef.current.tilt = Math.min(75, targetRef.current.tilt + tiltStep);
+        break;
+      case 'ArrowDown':
+        targetRef.current.tilt = Math.max(-75, targetRef.current.tilt - tiltStep);
+        break;
+      default:
+        return;
     }
+
+    event.preventDefault();
+    animateRef.current?.();
   };
 
   return (
     <section
       id="showcase"
       ref={sectionRef}
-      className={`madewith-section${cursorControlActive ? ' is-cursor-control-active' : ''}`}
+      className="madewith-section"
       aria-labelledby="showcase-title"
       aria-describedby="showcase-interaction-help"
-      aria-keyshortcuts="Enter Space"
+      aria-keyshortcuts="ArrowLeft ArrowRight ArrowUp ArrowDown"
       tabIndex={0}
       onKeyDown={handleKeyDown}
-      onDoubleClick={handleDoubleClick}
       onPointerMove={handlePointerMove}
       onPointerLeave={handlePointerLeave}
       onPointerUp={(event) => {
@@ -153,8 +157,7 @@ export default function MadeWithSection() {
       }}
     >
       <span id="showcase-interaction-help" className="madewith-interaction-help">
-        Double-click or press Enter or Space to toggle cursor-controlled image rotation.
-        Touch movement rotates the images on mobile.
+        Move the pointer or swipe to rotate the images. Use the arrow keys when this section is focused.
       </span>
       <div className="madewith-stage">
         <div className="madewith-cards" ref={stageRef}>

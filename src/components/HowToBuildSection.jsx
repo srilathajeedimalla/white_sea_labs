@@ -12,9 +12,7 @@ export default function HowToBuildSection() {
       <div className="faq-container">
         <header className="faq-header">
           <h2 id="faq-title">Frequently asked questions</h2>
-          <p>
-            Everything you need to know about building and growing with White Sea Labs.
-          </p>
+          
         </header>
 
         <div className="faq-list">

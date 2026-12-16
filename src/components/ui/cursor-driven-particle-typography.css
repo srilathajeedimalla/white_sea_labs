@@ -1,0 +1,47 @@
+.cursor-driven-particle-typography {
+  position: relative;
+  display: grid;
+  width: 100%;
+  min-height: 56px;
+  place-items: center;
+  overflow: hidden;
+  touch-action: pan-y;
+}
+
+.cursor-driven-particle-typography__fallback {
+  color: inherit;
+  font-family: inherit;
+  font-size: clamp(0.72rem, 1.8vw, 0.95rem);
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  line-height: 1.4;
+  text-align: center;
+  transition: opacity 240ms ease;
+}
+
+.cursor-driven-particle-typography__canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 260ms ease;
+}
+
+.cursor-driven-particle-typography.is-ready
+  .cursor-driven-particle-typography__fallback {
+  opacity: 0;
+}
+
+.cursor-driven-particle-typography.is-ready
+  .cursor-driven-particle-typography__canvas {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cursor-driven-particle-typography__canvas,
+  .cursor-driven-particle-typography__fallback {
+    transition: none;
+  }
+}
