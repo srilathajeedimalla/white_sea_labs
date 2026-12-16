@@ -7,6 +7,10 @@ export async function POST(request) {
     return Response.json({ error: 'Invalid request body.' }, { status: 400 });
   }
 
+  if (!payload || typeof payload !== 'object' || Array.isArray(payload)) {
+    return Response.json({ error: 'Invalid request body.' }, { status: 400 });
+  }
+
   const requiredFields = [
     'fullName',
     'email',
@@ -42,7 +46,7 @@ export async function POST(request) {
 
   const apiKey = process.env.RESEND_API_KEY;
   const recipient =
-    process.env.BOOKING_NOTIFICATION_EMAIL || 'support@whitesealabs.com';
+    process.env.BOOKING_NOTIFICATION_EMAIL || 'srilathajeedimalla@gmail.com';
   const from = process.env.BOOKING_FROM_EMAIL || 'White Sea Labs <onboarding@resend.dev>';
 
   if (!apiKey) {
@@ -50,7 +54,7 @@ export async function POST(request) {
       'Resend email delivery is not configured: set RESEND_API_KEY.',
     );
     return Response.json(
-      { error: 'The form is temporarily unavailable. Please email support@whitesealabs.com.' },
+      { error: 'The form is temporarily unavailable. Please try again later.' },
       { status: 503 },
     );
   }
