@@ -3,9 +3,7 @@ import { SITE_DATA } from '../config/siteData';
 import './Footer.css';
 
 const footerLinks = [
-  { label: 'Terms & Conditions', href: 'https://whitesealabs.com/why-us' },
   { label: 'Privacy Policy', href: '/privacy-policy' },
-  { label: '100% IP Transfer', href: 'https://whitesealabs.com/why-us' },
 ];
 
 export default function Footer() {
