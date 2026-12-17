@@ -104,6 +104,10 @@
   transition: color 0.2s ease;
 }
 
+.nav-direct-link {
+  text-decoration: none;
+}
+
 .nav-trigger:hover {
   color: var(--color-cream);
 }
@@ -292,16 +296,16 @@
 .mobile-drawer {
   display: none;
   position: fixed;
-  top: calc(var(--header-height) + 24px);
+  top: calc(var(--header-height) + 16px);
   left: 0;
   right: 0;
   bottom: 12px;
   background-color: rgba(3, 4, 5, 0.98);
   color: var(--color-white);
   z-index: 999;
-  padding: clamp(24px, 7vw, 48px) clamp(24px, 8vw, 64px);
+  padding: clamp(16px, 5vw, 28px) clamp(20px, 7vw, 40px);
   border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 24px;
+  border-radius: 18px;
   overflow-y: auto;
   overscroll-behavior: contain;
   backdrop-filter: blur(20px);
@@ -330,7 +334,7 @@
 }
 
 .mobile-nav-eyebrow {
-  margin-bottom: clamp(24px, 6vh, 48px);
+  margin-bottom: 16px;
   color: var(--color-muted-grey);
   font-size: 0.6875rem;
   font-weight: 600;
@@ -340,15 +344,15 @@
 
 .mobile-nav-link {
   display: flex;
-  min-height: 76px;
+  min-height: 56px;
   align-items: center;
   justify-content: space-between;
-  font-size: clamp(1.75rem, 8vw, 2.5rem);
+  font-size: clamp(1.25rem, 5vw, 1.75rem);
   font-weight: 400;
   letter-spacing: -0.04em;
   color: var(--color-white);
   border-bottom: 1px solid var(--color-border-dark);
-  padding: 12px 0;
+  padding: 8px 0;
   transition: color 0.2s ease;
 }
 
@@ -367,6 +371,33 @@
 .mobile-nav-link:hover .mobile-nav-arrow {
   color: currentColor;
   transform: translate(3px, -3px);
+}
+
+@media (min-width: 961px) and (max-width: 1120px) {
+  .header-inner,
+  .site-header.is-scrolled .header-inner {
+    width: calc(100% - 32px);
+    gap: 12px;
+    padding-right: 10px;
+    padding-left: 14px;
+  }
+
+  .nav-trigger {
+    gap: 5px;
+    padding: 0 9px;
+    font-size: 0.625rem;
+    letter-spacing: 0.07em;
+  }
+
+  .header-actions {
+    gap: 8px;
+  }
+
+  .header-cta-btn {
+    gap: 8px;
+    padding: 0 14px;
+    font-size: 0.6875rem;
+  }
 }
 
 @media (max-width: 960px) {
@@ -456,7 +487,7 @@
     left: 10px;
     display: block;
     max-height: none;
-    padding-bottom: max(32px, env(safe-area-inset-bottom));
+    padding-bottom: max(20px, env(safe-area-inset-bottom));
   }
 }
 

@@ -85,6 +85,19 @@ export default function Header() {
 
         <nav className="desktop-nav" aria-label="Main navigation">
           {SITE_DATA.navLinks.map((item) => {
+            if (item.directLink) {
+              return (
+                <a
+                  key={item.label}
+                  className="nav-trigger nav-direct-link"
+                  href={item.href}
+                  onClick={() => setActiveMenu(null)}
+                >
+                  {item.label}
+                </a>
+              );
+            }
+
             const isOpen = activeMenu === item.label;
             return (
               <button

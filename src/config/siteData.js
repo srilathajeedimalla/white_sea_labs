@@ -63,6 +63,11 @@ export const SITE_DATA = {
       ],
     },
     {
+      label: 'TESTIMONIALS',
+      href: '#ai-services',
+      directLink: true,
+    },
+    {
       label: 'ABOUT',
       href: '#trusted',
       columns: [
