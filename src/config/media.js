@@ -10,39 +10,39 @@ export const MEDIA = {
     videos: [
       {
         id: 'web-applications',
-        src: '/assets/videos/hero/hero-video-01.mp4',
+        src: '/assets/videos/hero/hero-video-01-vp9.webm',
         title: 'Web applications',
       },
       {
         id: 'mobile-applications',
-        src: '/assets/videos/hero/hero-video-02.mp4',
+        src: '/assets/videos/hero/hero-video-02-vp9.webm',
         title: 'Mobile applications',
       },
       {
         id: 'ai-systems',
-        src: '/assets/videos/hero/hero-video-03.mp4',
+        src: '/assets/videos/hero/hero-video-03-vp9.webm',
         title: 'AI systems & automation',
       },
       {
         id: 'seo-aeo',
-        src: '/assets/videos/hero/hero-video-04.mp4',
+        src: '/assets/videos/hero/hero-video-04-vp9.webm',
         title: 'SEO & answer engine optimization',
       },
       {
         id: 'search-growth',
-        src: '/assets/videos/hero/hero-video-05.mp4',
+        src: '/assets/videos/hero/hero-video-05-vp9.webm',
         title: 'Search & digital growth',
       },
       {
         id: 'product-design',
-        src: '/assets/videos/hero/creative-desktop.webm',
+        src: '/assets/videos/hero/creative-desktop-vp9.webm',
         title: 'UI/UX & product design',
       },
     ],
   },
 
   ctaVideo: {
-    src: '/assets/videos/cta/cta-background.mp4',
+    src: '/assets/videos/cta/cta-background-vp9.webm',
   },
 
   gallery: [
@@ -123,11 +123,11 @@ export const MEDIA = {
     },
     {
       id: 'seo-aeo',
-      label: 'SEO & AEO',
+      label: 'SEO, AEO & GEO',
       src: '/assets/images/site/30.webp',
       alt: 'Abstract warm-toned digital light',
-      title: 'SEO & AEO Optimization',
-      subtitle: 'Improve how search and answer engines understand and surface your website.',
+      title: 'SEO, AEO & GEO Optimization',
+      subtitle: 'Improve how search engines, answer engines, and generative AI surface your website.',
     },
   ],
 

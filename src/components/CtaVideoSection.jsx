@@ -54,7 +54,7 @@ export default function CtaVideoSection() {
         aria-hidden="true"
         onError={() => setPlaybackFailed(true)}
       >
-        <source src={MEDIA.ctaVideo.src} type="video/mp4" />
+        <source src={MEDIA.ctaVideo.src} type="video/webm" />
       </video>
       <div className="cta-video-overlay" aria-hidden="true" />
 

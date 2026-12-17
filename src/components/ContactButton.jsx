@@ -10,9 +10,7 @@ export default function ContactButton() {
       aria-label="Contact White Sea Labs"
     >
       <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-        <circle cx="12" cy="8" r="3.25" />
-        <path d="M5.5 19c.5-3.1 2.8-5 6.5-5s6 1.9 6.5 5" />
-        <path d="M19 4.5v5M16.5 7h5" />
+        <path d="M21 16.7v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.4 19.4 0 0 1-6-6A19.8 19.8 0 0 1 1.1 4a2 2 0 0 1 2-2.2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L7 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2Z" />
       </svg>
     </a>
   );

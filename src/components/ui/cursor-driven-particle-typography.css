@@ -19,6 +19,14 @@
   transition: opacity 240ms ease;
 }
 
+.cursor-driven-particle-typography__fallback-image {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: opacity 260ms ease;
+}
+
 .cursor-driven-particle-typography__canvas {
   position: absolute;
   inset: 0;
@@ -35,13 +43,19 @@
 }
 
 .cursor-driven-particle-typography.is-ready
+  .cursor-driven-particle-typography__fallback-image {
+  opacity: 0;
+}
+
+.cursor-driven-particle-typography.is-ready
   .cursor-driven-particle-typography__canvas {
   opacity: 1;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .cursor-driven-particle-typography__canvas,
-  .cursor-driven-particle-typography__fallback {
+  .cursor-driven-particle-typography__fallback,
+  .cursor-driven-particle-typography__fallback-image {
     transition: none;
   }
 }

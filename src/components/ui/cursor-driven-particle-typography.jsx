@@ -67,7 +67,9 @@ class Particle {
 
 export function CursorDrivenParticleTypography({
   className = '',
-  text,
+  text = '',
+  imageSrc,
+  imageAlt = '',
   fontSize = 120,
   fontFamily = 'Sora, sans-serif',
   particleSize = 1.5,
@@ -100,6 +102,7 @@ export function CursorDrivenParticleTypography({
     let mouseX = -1000;
     let mouseY = -1000;
     let particles = [];
+    const image = imageSrc ? new window.Image() : null;
 
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -132,36 +135,52 @@ export function CursorDrivenParticleTypography({
       context.clearRect(0, 0, containerWidth, containerHeight);
 
       const textColor = color || window.getComputedStyle(container).color || '#ffffff';
-      let effectiveFontSize = Math.min(fontSize, containerHeight * 0.72);
-      context.font = `600 ${effectiveFontSize}px ${fontFamily}`;
-      const availableWidth = containerWidth * 0.94;
-      const measuredWidth = context.measureText(text).width;
-
-      if (measuredWidth > availableWidth) {
-        effectiveFontSize *= availableWidth / measuredWidth;
+      if (image) {
+        if (!image.complete || !image.naturalWidth) return;
+        const scale = Math.min(
+          containerWidth / image.naturalWidth,
+          containerHeight / image.naturalHeight,
+        );
+        const width = image.naturalWidth * scale;
+        const height = image.naturalHeight * scale;
+        context.drawImage(image, (containerWidth - width) / 2, (containerHeight - height) / 2, width, height);
+      } else {
+        let effectiveFontSize = Math.min(fontSize, containerHeight * 0.72);
         context.font = `600 ${effectiveFontSize}px ${fontFamily}`;
+        const availableWidth = containerWidth * 0.94;
+        const measuredWidth = context.measureText(text).width;
+
+        if (measuredWidth > availableWidth) {
+          effectiveFontSize *= availableWidth / measuredWidth;
+          context.font = `600 ${effectiveFontSize}px ${fontFamily}`;
+        }
+
+        context.fillStyle = textColor;
+        context.textAlign = 'center';
+        context.textBaseline = 'middle';
+        context.fillText(text, containerWidth / 2, containerHeight / 2);
       }
 
-      context.fillStyle = textColor;
-      context.textAlign = 'center';
-      context.textBaseline = 'middle';
-      context.fillText(text, containerWidth / 2, containerHeight / 2);
-
-      const textPixels = context.getImageData(0, 0, canvas.width, canvas.height);
+      const sourcePixels = context.getImageData(0, 0, canvas.width, canvas.height);
       const step = Math.max(2, Math.floor(particleDensity * devicePixelRatio));
       const particleSpread = reducedMotion ? 0 : initialSpread;
       particles = [];
 
-      for (let y = 0; y < textPixels.height; y += step) {
-        for (let x = 0; x < textPixels.width; x += step) {
-          const alpha = textPixels.data[(y * textPixels.width + x) * 4 + 3];
-          if (alpha > 128) {
+      for (let y = 0; y < sourcePixels.height; y += step) {
+        for (let x = 0; x < sourcePixels.width; x += step) {
+          const pixelIndex = (y * sourcePixels.width + x) * 4;
+          const red = sourcePixels.data[pixelIndex];
+          const green = sourcePixels.data[pixelIndex + 1];
+          const blue = sourcePixels.data[pixelIndex + 2];
+          const alpha = sourcePixels.data[pixelIndex + 3];
+          const isImageBackground = image && red > 246 && green > 246 && blue > 246;
+          if (alpha > 128 && !isImageBackground) {
             particles.push(
               new Particle(
                 x / devicePixelRatio,
                 y / devicePixelRatio,
                 particleSize,
-                textColor,
+                image ? `rgb(${red} ${green} ${blue})` : textColor,
                 dispersionStrength,
                 returnSpeed,
                 particleSpread,
@@ -218,7 +237,12 @@ export function CursorDrivenParticleTypography({
       }
     };
 
-    if (document.fonts?.ready) {
+    if (image) {
+      image.onload = () => {
+        if (!isCancelled) scheduleInitialization();
+      };
+      image.src = imageSrc;
+    } else if (document.fonts?.ready) {
       document.fonts.ready.then(() => {
         if (!isCancelled) scheduleInitialization();
       });
@@ -237,6 +261,7 @@ export function CursorDrivenParticleTypography({
       window.clearTimeout(initializationTimer);
       window.clearTimeout(resizeTimer);
       window.cancelAnimationFrame(animationFrameId);
+      if (image) image.onload = null;
       canvas.removeEventListener('pointermove', handlePointerMove);
       canvas.removeEventListener('pointerleave', handlePointerLeave);
       canvas.removeEventListener('pointercancel', handlePointerLeave);
@@ -255,6 +280,8 @@ export function CursorDrivenParticleTypography({
     entranceDuration,
     startDelay,
     text,
+    imageAlt,
+    imageSrc,
   ]);
 
   const classNames = ['cursor-driven-particle-typography', isReady && 'is-ready', className]
@@ -266,12 +293,21 @@ export function CursorDrivenParticleTypography({
       ref={containerRef}
       className={classNames}
       role={ariaHidden ? undefined : 'img'}
-      aria-label={ariaHidden ? undefined : text}
+      aria-label={ariaHidden ? undefined : imageSrc ? imageAlt : text}
       aria-hidden={ariaHidden ? 'true' : undefined}
     >
-      <span className="cursor-driven-particle-typography__fallback" aria-hidden="true">
-        {text}
-      </span>
+      {imageSrc ? (
+        <img
+          className="cursor-driven-particle-typography__fallback-image"
+          src={imageSrc}
+          alt=""
+          aria-hidden="true"
+        />
+      ) : (
+        <span className="cursor-driven-particle-typography__fallback" aria-hidden="true">
+          {text}
+        </span>
+      )}
       <canvas ref={canvasRef} className="cursor-driven-particle-typography__canvas" aria-hidden="true" />
     </div>
   );

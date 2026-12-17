@@ -36,7 +36,7 @@ export const SITE_DATA = {
         {
           heading: 'SEARCH & GROWTH',
           links: [
-            { label: 'SEO & AEO', href: '#grow-business' },
+            { label: 'SEO, AEO & GEO', href: '#grow-business' },
           ],
         },
       ],
@@ -120,12 +120,12 @@ export const SITE_DATA = {
     {
       question: 'What is White Sea Labs?',
       answer:
-        'White Sea Labs is a digital product studio building web applications, mobile apps, AI solutions, automation, and search experiences around the way your business works.',
+        'White Sea Labs helps businesses build effective digital experiences with custom web and mobile applications, AI agents, and workflow automation. We also improve online visibility through SEO, AEO (Answer Engine Optimization), and GEO (Generative Engine Optimization), tailoring each engagement to your goals, users, and operations.',
     },
     {
       question: 'What services does White Sea Labs offer?',
       answer:
-        'Our services include web application development, mobile app development, AI agents, AI automations, and SEO and AEO optimization.',
+        'Our services include web application development, mobile app development, AI agents, AI automations, and SEO, AEO, and GEO optimization.',
     },
     {
       question: 'Can you help with an existing product or website?',

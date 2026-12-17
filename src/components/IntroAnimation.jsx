@@ -79,12 +79,18 @@ export default function IntroAnimation() {
       aria-labelledby="site-intro-title"
     >
       <div className="site-intro-brand">
-        <div className="site-intro-emblem" aria-hidden="true">
-          <img
-            src="/assets/images/brand/white-sea-labs-mark.webp"
-            alt=""
-            width="512"
-            height="512"
+        <div className="site-intro-emblem">
+          <CursorDrivenParticleTypography
+            imageSrc="/assets/images/brand/white-sea-labs-mark.webp"
+            imageAlt="White Sea Labs logo"
+            particleSize={1.5}
+            particleDensity={4}
+            dispersionStrength={18}
+            returnSpeed={0.1}
+            initialSpread={72}
+            entranceDuration={1200}
+            startDelay={0}
+            ariaHidden
           />
         </div>
         <span
