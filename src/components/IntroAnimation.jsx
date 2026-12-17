@@ -5,7 +5,7 @@ import { SITE_DATA } from '../config/siteData';
 import { CursorDrivenParticleTypography } from './ui/cursor-driven-particle-typography';
 import './IntroAnimation.css';
 
-const INTRO_DURATION = 4000;
+const INTRO_TOTAL_DURATION = 3000;
 const EXIT_DURATION = 850;
 const introBalls = [
   { left: '7%', size: 10, duration: 3.4, delay: '-2.1s', drift: '34px' },
@@ -68,7 +68,10 @@ export default function IntroAnimation() {
     };
 
     introTitleRef.current?.focus({ preventScroll: true });
-    const introTimer = window.setTimeout(finishIntro, INTRO_DURATION);
+    const introTimer = window.setTimeout(
+      finishIntro,
+      INTRO_TOTAL_DURATION - EXIT_DURATION,
+    );
 
     return () => {
       window.clearTimeout(introTimer);

@@ -40,7 +40,7 @@
 
 .testimonial-globe-stage {
   position: relative;
-  width: min(820px, 94vw);
+  width: min(1020px, 94vw);
   aspect-ratio: 1;
   flex: 0 0 auto;
   overflow: visible;
@@ -178,7 +178,7 @@
   width: min(100%, 1240px);
   max-width: 1240px;
   min-width: 0;
-  margin-top: clamp(-38px, -2.7vw, -20px);
+  margin-top: -14px;
 }
 
 .testimonial-globe-card,
@@ -330,6 +330,12 @@
   font-size: 0.76rem;
 }
 
+.testimonial-globe-card-bottom .testimonial-globe-card-disclaimer {
+  margin-top: 3px;
+  color: rgba(255, 255, 255, 0.68);
+  font-size: 0.64rem;
+}
+
 .testimonial-globe-card-bottom > span {
   flex: 0 0 auto;
   text-align: right;
@@ -347,7 +353,7 @@
 
 .testimonial-globe-pagination-dot.is-active {
   width: 20px;
-  background: var(--color-cream);
+  background: #fff;
 }
 
 .testimonial-globe-empty h3 {
@@ -416,10 +422,6 @@
 
   .testimonial-globe-column {
     max-width: 90vw;
-  }
-
-  .testimonial-globe-content {
-    margin-top: -18px;
   }
 
   .testimonial-globe-card-track {

@@ -4,6 +4,10 @@ export const metadata = {
   title: 'White Sea Labs — Web, Mobile, AI & Growth Services',
   description:
     'White Sea Labs builds web applications, mobile apps, AI agents, workflow automations, and SEO/AEO improvements around your business goals.',
+  icons: {
+    icon: '/assets/images/brand/white-sea-labs-mark.png',
+    apple: '/assets/images/brand/white-sea-labs-mark.png',
+  },
 };
 
 export default function RootLayout({ children }) {

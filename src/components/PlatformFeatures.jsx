@@ -63,7 +63,7 @@ const routeCurves = Array.from({ length: steps.length - 1 }, (_, index) => {
   };
 });
 
-function createRoutePath(endIndex = steps.length - 1) {
+function createRoutePath(endIndex = routeCurves.length) {
   return `M ${formatRoutePoint(startPoint)} ${routeCurves
     .slice(0, endIndex)
     .map(formatRouteCurve)
@@ -71,6 +71,11 @@ function createRoutePath(endIndex = steps.length - 1) {
 }
 
 const routePath = createRoutePath();
+
+function createProgressPath(index) {
+  const curve = routeCurves[index];
+  return `M ${formatRoutePoint(curve.start)} ${formatRouteCurve(curve)}`;
+}
 
 function ApproachStepIcon({ index }) {
   const shapes = [
@@ -111,7 +116,7 @@ export default function PlatformFeatures() {
   const isDraggingRef = useRef(false);
   const currentStep = steps[activeIndex];
   const progressPath = useMemo(
-    () => createRoutePath(Math.min(activeIndex + 1, steps.length - 1)),
+    () => (activeIndex < routeCurves.length ? createProgressPath(activeIndex) : ''),
     [activeIndex],
   );
 
@@ -196,7 +201,7 @@ export default function PlatformFeatures() {
     >
       <div className="container">
         <div className={`platform-header reveal ${isVisible ? 'is-visible' : ''}`}>
-          <p className="platform-eyebrow"><span />OUR APPROACH<span /></p>
+
           <h2 id="platform-title" className="platform-title">Our Approach</h2>
           <p className="platform-subtitle">
             From discovery to delivery, each stage is shaped around your users and goals.
@@ -223,16 +228,18 @@ export default function PlatformFeatures() {
               focusable="false"
             >
               <path className="approach-route-line" d={routePath} />
-              <path
-                key={activeIndex}
-                className={`approach-route-progress${reducedMotion
-                  ? ' is-static'
-                  : isVisible
-                    ? ' is-animating'
-                    : ''}`}
-                d={progressPath}
-                pathLength="1000"
-              />
+              {progressPath && (
+                <path
+                  key={activeIndex}
+                  className={`approach-route-progress${reducedMotion
+                    ? ' is-static'
+                    : isVisible
+                      ? ' is-animating'
+                      : ''}`}
+                  d={progressPath}
+                  pathLength="1000"
+                />
+              )}
             </svg>
 
             {steps.map((step, index) => {

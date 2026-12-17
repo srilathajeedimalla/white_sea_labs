@@ -229,10 +229,9 @@ export default function MadeWithSection() {
         </div>
 
         <div className="madewith-center-content">
-          <p className="madewith-eyebrow">WEB · MOBILE · AI · SEARCH</p>
           <h2 id="showcase-title">
-            Digital experiences,
-            <span> shaped around you</span>
+    
+            <span> DIGITAL EXPERIENCES WHAT WE BUILD UNTIL NOW</span>
           </h2>
           <p className="madewith-description">
             Web, mobile, AI, automation, and search experiences shaped around real user needs.
