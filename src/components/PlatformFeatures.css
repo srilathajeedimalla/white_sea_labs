@@ -1,47 +1,67 @@
 .platform-section {
-  padding: clamp(40px, 5vw, 68px) 0 clamp(44px, 5vw, 68px);
+  padding: clamp(68px, 7vw, 104px) 0 clamp(72px, 7vw, 108px);
   background-color: var(--color-white);
   color: var(--color-black);
+  scroll-margin-top: calc(var(--header-height) + 36px);
 }
 
 .platform-header {
-  max-width: 760px;
-  margin: 0 auto clamp(28px, 3.5vw, 42px);
+  max-width: 900px;
+  margin: 0 auto clamp(38px, 4vw, 56px);
   text-align: center;
 }
 
+.platform-eyebrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 0 0 14px;
+  color: #52635c;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+}
+
+.platform-eyebrow span {
+  width: 26px;
+  height: 1px;
+  background: #99a59f;
+}
+
 .platform-title {
-  margin: 0 auto 12px;
+  margin: 0 auto 16px;
   color: var(--color-black);
-  font-size: clamp(2rem, 3.6vw, 2.875rem);
-  font-weight: 500;
-  letter-spacing: -0.025em;
-  line-height: 1.08;
+  font-size: clamp(2.75rem, 5vw, 4.25rem);
+  font-weight: 600;
+  letter-spacing: -0.045em;
+  line-height: 1;
 }
 
 .platform-subtitle {
-  max-width: 700px;
+  max-width: 780px;
   margin: 0 auto;
   color: #222;
-  font-size: clamp(0.9375rem, 1.2vw, 1.0625rem);
-  line-height: 1.6;
+  font-size: clamp(1.05rem, 1.35vw, 1.2rem);
+  line-height: 1.55;
 }
 
 .approach-experience {
-  max-width: 1200px;
+  width: 100%;
+  max-width: 1440px;
   margin: 0 auto;
-  padding: clamp(16px, 2.5vw, 30px);
-  border: 1px solid rgba(0, 0, 0, 0.09);
-  border-radius: 18px;
-  background: #f8f7f5;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
 }
 
 .approach-route {
-  --approach-stop-size: 50px;
+  --approach-stop-size: 64px;
 
   position: relative;
-  height: clamp(160px, 12vw, 176px);
-  margin: 0 4px 14px;
+  height: clamp(210px, 18vw, 260px);
+  margin: 0 4px 28px;
   touch-action: pan-y;
   user-select: none;
 }
@@ -57,53 +77,38 @@
 }
 
 .approach-route-line,
-.approach-route-progress,
-.approach-route-traveler {
+.approach-route-progress {
   fill: none;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
 
 .approach-route-line {
-  stroke: #dfd3c3;
-  stroke-width: 5.5;
+  stroke: #d9cdbf;
+  stroke-width: 2.4;
   vector-effect: non-scaling-stroke;
-}
-
-.approach-route-arrow {
-  fill: none;
-  stroke: #28231f;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  stroke-width: 1.4;
-  vector-effect: non-scaling-stroke;
-}
-
-.approach-route-direction-guide {
-  fill: none;
-  stroke: transparent;
-  stroke-width: 0.1;
 }
 
 .approach-route-progress {
-  stroke: #28231f;
-  stroke-width: 3;
-  vector-effect: non-scaling-stroke;
-}
-
-.approach-route-traveler {
-  stroke: #28231f;
+  stroke: #171717;
   stroke-width: 4;
-  stroke-dasharray: 64 936;
-  stroke-dashoffset: 0;
+  stroke-dasharray: 1000;
+  stroke-dashoffset: 1000;
   vector-effect: non-scaling-stroke;
   filter: drop-shadow(0 0 1.5px #f8f7f5);
-  animation: approach-route-traveler 18s linear infinite;
 }
 
-@keyframes approach-route-traveler {
+.approach-route-progress.is-animating {
+  animation: approach-route-draw 4.8s linear forwards;
+}
+
+.approach-route-progress.is-static {
+  stroke-dashoffset: 0;
+}
+
+@keyframes approach-route-draw {
   to {
-    stroke-dashoffset: -1000;
+    stroke-dashoffset: 0;
   }
 }
 
@@ -111,17 +116,15 @@
   position: absolute;
   z-index: 2;
   display: grid;
-  width: 50px;
-  height: 50px;
+  width: 68px;
+  height: 68px;
   padding: 0;
   place-items: center;
   transform: translate(-50%, -50%);
-  border: 1px solid rgba(0, 0, 0, 0.22);
+  border: 2px solid #d5e0dc;
   border-radius: 50%;
   background: var(--color-white);
-  color: var(--color-black);
-  font-size: 0.7rem;
-  font-weight: 700;
+  color: #155841;
   transition:
     background-color 220ms ease,
     color 220ms ease,
@@ -134,92 +137,88 @@
   transform: translate(-50%, -50%) scale(1.06);
 }
 
-.approach-route-stop.is-active,
 .approach-route-stop.is-complete {
-  border-color: var(--color-black);
-  background: var(--color-black);
-  color: var(--color-white);
+  border-color: #b7cdc3;
+  background: #edf4f0;
+  color: #155841;
 }
 
 .approach-route-stop.is-active {
-  box-shadow: 0 0 0 6px rgba(0, 0, 0, 0.09);
+  border-color: #0e5b43;
+  background: #0e5b43;
+  color: var(--color-white);
+  box-shadow: 0 0 0 6px rgba(14, 91, 67, 0.12);
 }
 
 .approach-route-stop:focus-visible,
 .approach-control:focus-visible {
-  outline: 2px solid var(--color-black);
+  outline: 2px solid #0e5b43;
   outline-offset: 4px;
 }
 
-.approach-route-stop svg {
-  width: 17px;
-  height: 17px;
+.approach-route-stop-icon {
+  width: 32px;
+  height: 32px;
   fill: none;
   stroke: currentColor;
-  stroke-width: 1.8;
+  stroke-width: 1.9;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
 
-.approach-route-stop-label {
+.approach-route-stop-caption {
   position: absolute;
-  bottom: calc(100% + 10px);
+  top: calc(100% + 12px);
   left: 50%;
-  width: 136px;
-  color: #665b4f;
-  font-size: 0.72rem;
-  font-weight: 600;
-  line-height: 1.3;
-  text-align: center;
+  display: grid;
+  width: 150px;
+  gap: 6px;
   transform: translateX(-50%);
   pointer-events: none;
 }
 
+.approach-route-stop-label {
+  color: #292d2a;
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.3;
+  text-align: center;
+  white-space: nowrap;
+}
+
 .approach-route-stop.is-active .approach-route-stop-label {
-  color: #211d18;
+  color: #0e5b43;
   font-weight: 700;
 }
 
-.approach-route-stop[data-step-index="0"] .approach-route-stop-label {
-  left: 0;
-  text-align: left;
-  transform: none;
-}
-
-.approach-route-stop[data-step-index="3"] .approach-route-stop-label {
-  right: 0;
-  left: auto;
-  text-align: right;
-  transform: none;
-}
-
-.approach-cycle-note {
-  margin: -5px 0 18px;
-  color: #6a5a49;
-  font-size: 0.72rem;
-  font-weight: 600;
+.approach-route-stop-summary {
+  color: #555;
+  font-size: 0.78rem;
+  font-weight: 400;
+  line-height: 1.4;
   text-align: center;
 }
 
 .approach-content {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
-  align-items: end;
-  gap: 20px;
+  align-items: center;
+  gap: clamp(18px, 3vw, 40px);
+  padding: clamp(18px, 3vw, 36px);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 22px;
+  background: #fff;
+  box-shadow: 0 18px 48px rgba(20, 32, 27, 0.06);
 }
 
 .approach-step-card {
   position: relative;
   display: grid;
-  min-height: 220px;
-  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  min-height: 260px;
+  grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
   align-items: stretch;
-  gap: clamp(18px, 3vw, 34px);
-  overflow: hidden;
-  padding: clamp(14px, 2vw, 20px);
-  border: 1px solid rgba(0, 0, 0, 0.08);
-  border-radius: 14px;
-  background: var(--color-white);
+  gap: clamp(24px, 4vw, 56px);
+  overflow: visible;
   animation: approach-step-in 360ms var(--transition-smooth) both;
 }
 
@@ -227,11 +226,11 @@
   position: relative;
   align-self: center;
   width: 100%;
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 16 / 9;
   min-width: 0;
   min-height: 0;
   overflow: hidden;
-  border-radius: 10px;
+  border-radius: 14px;
   background: #e8ded2;
 }
 
@@ -263,16 +262,16 @@
   position: relative;
   z-index: 1;
   align-self: center;
-  max-width: 640px;
-  padding: 10px 12px 10px 0;
+  max-width: 720px;
+  padding: 0;
 }
 
 .approach-step-count {
-  margin-bottom: 8px;
-  color: #666;
-  font-size: 0.6875rem;
+  margin-bottom: 14px;
+  color: #176247;
+  font-size: 0.75rem;
   font-weight: 700;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.14em;
 }
 
 .approach-step-count span {
@@ -280,67 +279,63 @@
 }
 
 .approach-step-card h3 {
-  margin-bottom: 8px;
-  font-size: clamp(1.375rem, 2.2vw, 1.75rem);
-  font-weight: 500;
-  letter-spacing: -0.035em;
-  line-height: 1.2;
+  margin-bottom: 12px;
+  font-size: clamp(1.85rem, 3vw, 2.8rem);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1.1;
 }
 
 .approach-step-description {
-  max-width: 620px;
-  color: #4a4a4a;
-  font-size: clamp(0.875rem, 1.1vw, 0.9375rem);
-  line-height: 1.65;
+  max-width: 680px;
+  color: #555;
+  font-size: clamp(1rem, 1.25vw, 1.125rem);
+  line-height: 1.6;
 }
 
-.approach-step-watermark {
-  position: absolute;
-  top: -34px;
-  right: 12px;
-  color: rgba(0, 0, 0, 0.045);
-  font-size: clamp(7rem, 14vw, 11rem);
-  font-weight: 700;
-  letter-spacing: -0.1em;
-  line-height: 1;
-  pointer-events: none;
+.approach-step-progress {
+  width: min(220px, 70%);
+  height: 4px;
+  margin-top: 24px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #e6e9e7;
+}
+
+.approach-step-progress span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: #0e5b43;
+  transition: width 240ms ease;
 }
 
 .approach-controls {
   display: flex;
-  min-width: 185px;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 12px;
-  padding-bottom: 2px;
-}
-
-.approach-step-status {
-  color: #666;
-  font-size: 0.75rem;
-  font-weight: 600;
-  text-align: right;
+  min-width: 132px;
+  align-items: center;
+  justify-content: flex-end;
 }
 
 .approach-control-buttons {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 12px;
 }
 
 .approach-control {
   display: inline-flex;
-  min-width: 44px;
-  height: 44px;
+  width: 56px;
+  min-width: 56px;
+  height: 56px;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  padding: 0 12px;
-  border: 1px solid rgba(0, 0, 0, 0.16);
+  padding: 0;
+  border: 1px solid rgba(14, 91, 67, 0.22);
   border-radius: 999px;
   background: var(--color-white);
-  color: var(--color-black);
-  font-size: 0.75rem;
+  color: #0e5b43;
+  font-size: 0;
   font-weight: 600;
   white-space: nowrap;
   transition:
@@ -372,24 +367,76 @@
 }
 
 .approach-control-next {
-  padding-inline: 14px;
+  border-color: #0e5b43;
+  background: #0e5b43;
+  color: #fff;
 }
 
 @media (max-width: 700px) {
   .platform-section {
-    padding-block: 36px 44px;
+    padding-block: 52px 60px;
   }
 
-  .approach-experience {
-    padding: 16px;
-    border-radius: 14px;
+  .platform-header {
+    margin-bottom: 32px;
   }
 
   .approach-route {
+    --approach-stop-size: 50px;
+
+    height: 176px;
+    margin: 0 2px 20px;
+  }
+
+  .approach-route-stop {
+    width: 50px;
+    height: 50px;
+  }
+
+  .approach-route-stop-label {
+    font-size: 0.72rem;
+  }
+
+  .approach-route-stop-caption {
+    width: auto;
+  }
+
+  .approach-route-stop-summary {
+    display: none;
+  }
+
+  .approach-content {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+    padding: 18px;
+    border-radius: 16px;
+  }
+
+  .approach-step-card {
+    min-height: 0;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+
+  .approach-step-image-wrap {
+    align-self: stretch;
+    aspect-ratio: 16 / 9;
+    border-radius: 10px;
+  }
+
+  .approach-controls {
+    min-width: 0;
+    align-items: center;
+    justify-content: flex-end;
+  }
+}
+
+@media (max-width: 420px) {
+  .approach-route {
     --approach-stop-size: 40px;
 
-    height: 96px;
-    margin: 0 2px 12px;
+    height: 156px;
+    margin-inline: 0;
   }
 
   .approach-route-stop {
@@ -397,81 +444,27 @@
     height: 40px;
   }
 
+  .approach-route-stop-icon {
+    width: 24px;
+    height: 24px;
+  }
+
   .approach-route-stop-label {
-    display: none;
-  }
-
-  .approach-content {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 14px;
-  }
-
-  .approach-step-card {
-    min-height: 0;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 16px;
-    padding: 14px;
-  }
-
-  .approach-step-image-wrap {
-    align-self: stretch;
-    aspect-ratio: 16 / 9;
-  }
-
-  .approach-step-copy {
-    padding: 2px 6px 6px;
-  }
-
-  .approach-controls {
-    min-width: 0;
-    flex-direction: row;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-  }
-
-  .approach-step-status {
-    text-align: left;
-  }
-}
-
-@media (max-width: 420px) {
-  .approach-experience {
-    padding: 12px;
-  }
-
-  .approach-route {
-    --approach-stop-size: 36px;
-
-    height: 84px;
-    margin-inline: 0;
-  }
-
-  .approach-route-stop {
-    width: 36px;
-    height: 36px;
-    font-size: 0.625rem;
+    font-size: 0.64rem;
   }
 
   .approach-step-card {
     gap: 12px;
-    padding: 12px;
   }
 
   .approach-control-buttons {
-    gap: 6px;
+    gap: 8px;
   }
 
   .approach-control {
-    min-width: 40px;
-    height: 40px;
-    padding: 0 9px;
-    font-size: 0.6875rem;
-  }
-
-  .approach-control-next {
-    gap: 5px;
-    padding-inline: 10px;
+    width: 46px;
+    min-width: 46px;
+    height: 46px;
   }
 }
 
@@ -481,9 +474,13 @@
     transition: none;
   }
 
-  .approach-route-traveler {
+  .approach-route-progress {
     animation: none;
     stroke-dashoffset: 0;
+  }
+
+  .approach-step-progress span {
+    transition: none;
   }
 
   .approach-step-card {

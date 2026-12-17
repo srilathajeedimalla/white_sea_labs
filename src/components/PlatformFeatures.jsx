@@ -18,29 +18,27 @@ const APPROACH_TITLES = [
   'Engineer & Innovate',
   'Launch & Evolve',
 ];
+const APPROACH_ROUTE_LABELS = ['Discover', 'Plan', 'Build', 'Grow'];
+const APPROACH_ROUTE_SUMMARIES = [
+  'Understand your goals, challenges and vision.',
+  'Shape a clear product and technical plan.',
+  'Build and refine reliable solutions.',
+  'Launch, measure and improve.',
+];
+const ROUTE_POINTS = [
+  { x: 8, y: 54 },
+  { x: 34, y: 38 },
+  { x: 66, y: 59 },
+  { x: 92, y: 39 },
+];
 const steps = SITE_DATA.tutorialSteps.map((step, index) => ({
   ...step,
   title: APPROACH_TITLES[index] ?? step.title,
   image: MEDIA.features.find((feature) => feature.id === APPROACH_IMAGE_IDS[index]),
 }));
 
-const ROUTE_START_ANGLE = (7 * Math.PI) / 4;
-const ROUTE_SEGMENT_ANGLE = Math.PI / 2;
-
 function getRoutePoint(index) {
-  const angle = ROUTE_START_ANGLE + index * ROUTE_SEGMENT_ANGLE;
-  return {
-    x: 50 + 43 * Math.sin(angle),
-    y: 50 + 24 * Math.sin(2 * angle),
-  };
-}
-
-function getRouteTangent(index) {
-  const angle = ROUTE_START_ANGLE + index * ROUTE_SEGMENT_ANGLE;
-  return {
-    x: 43 * Math.cos(angle),
-    y: 48 * Math.cos(2 * angle),
-  };
+  return ROUTE_POINTS[index];
 }
 
 function formatRoutePoint(point) {
@@ -51,84 +49,59 @@ function formatRouteCurve(curve) {
   return `C ${formatRoutePoint(curve.control1)} ${formatRoutePoint(curve.control2)} ${formatRoutePoint(curve.end)}`;
 }
 
-function getBezierPoint(curve, progress) {
-  const inverse = 1 - progress;
-  const startWeight = inverse ** 3;
-  const firstWeight = 3 * inverse ** 2 * progress;
-  const secondWeight = 3 * inverse * progress ** 2;
-  const endWeight = progress ** 3;
-
-  return {
-    x: startWeight * curve.start.x
-      + firstWeight * curve.control1.x
-      + secondWeight * curve.control2.x
-      + endWeight * curve.end.x,
-    y: startWeight * curve.start.y
-      + firstWeight * curve.control1.y
-      + secondWeight * curve.control2.y
-      + endWeight * curve.end.y,
-  };
-}
-
-function getBezierTangent(curve, progress) {
-  const inverse = 1 - progress;
-
-  return {
-    x: 3 * inverse ** 2 * (curve.control1.x - curve.start.x)
-      + 6 * inverse * progress * (curve.control2.x - curve.control1.x)
-      + 3 * progress ** 2 * (curve.end.x - curve.control2.x),
-    y: 3 * inverse ** 2 * (curve.control1.y - curve.start.y)
-      + 6 * inverse * progress * (curve.control2.y - curve.control1.y)
-      + 3 * progress ** 2 * (curve.end.y - curve.control2.y),
-  };
-}
-
-function createDirectionGuide(curve, progress = 0.56) {
-  const point = getBezierPoint(curve, progress);
-  const tangent = getBezierTangent(curve, progress);
-  const length = Math.hypot(tangent.x, tangent.y);
-  const start = {
-    x: point.x - (tangent.x / length) * 2.5,
-    y: point.y - (tangent.y / length) * 2.5,
-  };
-
-  return `M ${formatRoutePoint(start)} L ${formatRoutePoint(point)}`;
-}
-
 const startPoint = getRoutePoint(0);
-const routeCurves = Array.from({ length: steps.length }, (_, index) => {
+const routeCurves = Array.from({ length: steps.length - 1 }, (_, index) => {
   const start = getRoutePoint(index);
   const end = getRoutePoint(index + 1);
-  const startTangent = getRouteTangent(index);
-  const endTangent = getRouteTangent(index + 1);
-  const controlScale = ROUTE_SEGMENT_ANGLE / 3;
+  const segmentWidth = end.x - start.x;
 
   return {
     start,
-    control1: {
-      x: start.x + startTangent.x * controlScale,
-      y: start.y + startTangent.y * controlScale,
-    },
-    control2: {
-      x: end.x - endTangent.x * controlScale,
-      y: end.y - endTangent.y * controlScale,
-    },
+    control1: { x: start.x + segmentWidth / 3, y: start.y },
+    control2: { x: end.x - segmentWidth / 3, y: end.y },
     end,
   };
 });
-const forwardCurves = routeCurves.slice(0, steps.length - 1);
-const directionGuides = routeCurves.map((curve) => createDirectionGuide(curve));
 
 function createRoutePath(endIndex = steps.length - 1) {
-  return `M ${formatRoutePoint(startPoint)} ${forwardCurves
+  return `M ${formatRoutePoint(startPoint)} ${routeCurves
     .slice(0, endIndex)
     .map(formatRouteCurve)
     .join(' ')}`;
 }
 
-const closedLoopPath = `M ${formatRoutePoint(startPoint)} ${routeCurves
-  .map(formatRouteCurve)
-  .join(' ')} Z`;
+const routePath = createRoutePath();
+
+function ApproachStepIcon({ index }) {
+  const shapes = [
+    <>
+      <circle cx="13" cy="13" r="8" />
+      <path d="m19 19 7 7" />
+    </>,
+    <>
+      <path d="M16 4a8 8 0 0 0-4.8 14.4c.8.6 1.3 1.5 1.3 2.6h7c0-1.1.5-2 1.3-2.6A8 8 0 0 0 16 4Z" />
+      <path d="M13 24h6M14 27h4" />
+    </>,
+    <>
+      <path d="m11 9-6 7 6 7M21 9l6 7-6 7M18 6l-4 20" />
+    </>,
+    <>
+      <path d="M5 26h22M7 22v-6h5v6M15 22V10h5v12M23 22V5h4v17" />
+      <path d="m18 8 6-5 4 2" />
+    </>,
+  ];
+
+  return (
+    <svg
+      className="approach-route-stop-icon"
+      viewBox="0 0 32 32"
+      aria-hidden="true"
+      focusable="false"
+    >
+      {shapes[index]}
+    </svg>
+  );
+}
 
 export default function PlatformFeatures() {
   const [sectionRef, isVisible] = useInView();
@@ -137,7 +110,10 @@ export default function PlatformFeatures() {
   const routeRef = useRef(null);
   const isDraggingRef = useRef(false);
   const currentStep = steps[activeIndex];
-  const progressPath = useMemo(() => createRoutePath(activeIndex), [activeIndex]);
+  const progressPath = useMemo(
+    () => createRoutePath(Math.min(activeIndex + 1, steps.length - 1)),
+    [activeIndex],
+  );
 
   useEffect(() => {
     const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -220,9 +196,10 @@ export default function PlatformFeatures() {
     >
       <div className="container">
         <div className={`platform-header reveal ${isVisible ? 'is-visible' : ''}`}>
-          <h2 id="platform-title" className="platform-title">OUR APPROACH</h2>
+          <p className="platform-eyebrow"><span />OUR APPROACH<span /></p>
+          <h2 id="platform-title" className="platform-title">Our Approach</h2>
           <p className="platform-subtitle">
-            Four stages—from discovery to delivery—with feedback guiding what we improve and discover next.
+            From discovery to delivery, each stage is shaped around your users and goals.
           </p>
         </div>
 
@@ -231,7 +208,7 @@ export default function PlatformFeatures() {
             ref={routeRef}
             className="approach-route"
             role="group"
-            aria-label="Four delivery stages in a continuous loop from launch and evolve back to discover and align. Select or drag through the steps."
+            aria-label="Four delivery stages connected from discovery through launch. Select or drag through the stages."
             onKeyDown={handleRouteKeyDown}
             onPointerDown={handleRoutePointerDown}
             onPointerMove={handleRoutePointerMove}
@@ -245,34 +222,15 @@ export default function PlatformFeatures() {
               aria-hidden="true"
               focusable="false"
             >
-              <defs>
-                <marker
-                  id="approach-route-direction-arrow"
-                  viewBox="0 0 8 8"
-                  refX="7"
-                  refY="4"
-                  markerWidth="1.5"
-                  markerHeight="4.8"
-                  markerUnits="userSpaceOnUse"
-                  orient="auto"
-                  preserveAspectRatio="none"
-                >
-                  <path className="approach-route-arrow" d="M1 1 7 4 1 7" />
-                </marker>
-              </defs>
-              <path className="approach-route-line" d={closedLoopPath} />
-              {directionGuides.map((guide, index) => (
-                <path
-                  key={index}
-                  className="approach-route-direction-guide"
-                  d={guide}
-                  markerEnd="url(#approach-route-direction-arrow)"
-                />
-              ))}
-              <path className="approach-route-progress" d={progressPath} />
+              <path className="approach-route-line" d={routePath} />
               <path
-                className="approach-route-traveler"
-                d={closedLoopPath}
+                key={activeIndex}
+                className={`approach-route-progress${reducedMotion
+                  ? ' is-static'
+                  : isVisible
+                    ? ' is-animating'
+                    : ''}`}
+                d={progressPath}
                 pathLength="1000"
               />
             </svg>
@@ -294,23 +252,17 @@ export default function PlatformFeatures() {
                   aria-controls="approach-current-step"
                   onClick={() => selectStep(index)}
                 >
-                  <span className="approach-route-stop-number">
-                    {isComplete ? (
-                      <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
-                        <path d="m3.5 8.2 2.8 2.7 6.2-6" />
-                      </svg>
-                    ) : (
-                      step.step
-                    )}
+                  <ApproachStepIcon index={index} />
+                  <span className="approach-route-stop-caption">
+                    <span className="approach-route-stop-label">{APPROACH_ROUTE_LABELS[index]}</span>
+                    <span className="approach-route-stop-summary">
+                      {APPROACH_ROUTE_SUMMARIES[index]}
+                    </span>
                   </span>
-                  <span className="approach-route-stop-label">{step.title}</span>
                 </button>
               );
             })}
           </div>
-          <p className="approach-cycle-note">
-            Launch &amp; Evolve flows back into Discover &amp; Align.
-          </p>
 
           <div className="approach-content">
             <article
@@ -334,16 +286,20 @@ export default function PlatformFeatures() {
                 </p>
                 <h3 id="approach-step-title">{currentStep.title}</h3>
                 <p className="approach-step-description">{currentStep.description}</p>
+                <div
+                  className="approach-step-progress"
+                  role="progressbar"
+                  aria-label="Approach stage progress"
+                  aria-valuemin={0}
+                  aria-valuemax={steps.length}
+                  aria-valuenow={activeIndex + 1}
+                >
+                  <span style={{ width: `${((activeIndex + 1) / steps.length) * 100}%` }} />
+                </div>
               </div>
-              <span className="approach-step-watermark" aria-hidden="true">
-                {currentStep.step}
-              </span>
             </article>
 
             <div className="approach-controls">
-              <p className="approach-step-status" aria-live="off">
-                STEP {currentStep.step} OF {steps.length}
-              </p>
               <div className="approach-control-buttons">
                 <button
                   type="button"
@@ -363,7 +319,6 @@ export default function PlatformFeatures() {
                   aria-controls="approach-current-step"
                   onClick={moveToNextStep}
                 >
-                  Next step
                   <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
                     <path d="M5 12h14m-6-6 6 6-6 6" />
                   </svg>

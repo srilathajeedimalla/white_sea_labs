@@ -44,55 +44,14 @@ export const SITE_DATA = {
     {
       label: 'OUR APPROACH',
       href: '#platform-features',
-      columns: [
-        {
-          heading: 'DELIVERY',
-          links: [
-            { label: 'Discovery & Scope', href: '#platform-features' },
-            { label: 'Design & Development', href: '#platform-features' },
-            { label: 'Launch & Improvement', href: '#platform-features' },
-          ],
-        },
-        {
-          heading: 'GET STARTED',
-          links: [
-            { label: 'Frequently Asked Questions', href: '#faq-accordion' },
-            { label: 'Book a Consultation', href: '/book-a-call' },
-          ],
-        },
-      ],
     },
     {
       label: 'TESTIMONIALS',
       href: '#ai-services',
-      columns: [
-        {
-          heading: 'CLIENTS',
-          links: [
-            { label: 'Clients', href: '#ai-services' },
-          ],
-        },
-      ],
     },
     {
       label: 'ABOUT',
       href: '#trusted',
-      columns: [
-        {
-          heading: 'WHITE SEA LABS',
-          links: [
-            { label: 'What We Do', href: '#grow-business' },
-            { label: 'Our Approach', href: '#platform-features' },
-          ],
-        },
-        {
-          heading: 'START HERE',
-          links: [
-            { label: 'FAQs', href: '#faq-accordion' },
-            { label: 'Book a Consultation', href: '/book-a-call' },
-          ],
-        },
-      ],
     },
   ],
 

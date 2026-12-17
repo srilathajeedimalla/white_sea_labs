@@ -1,7 +1,7 @@
 .ai-intro-section {
   background: linear-gradient(180deg, #d5c9bb 0%, #a99b8a 32%, #3b362f 72%, #000000 100%);
   color: #ffffff;
-  scroll-margin-top: 24px;
+  scroll-margin-top: calc(var(--header-height) + 36px);
   padding: clamp(44px, 3.8vw, 54px) 0 clamp(30px, 3vw, 44px);
   overflow: hidden;
   position: relative;

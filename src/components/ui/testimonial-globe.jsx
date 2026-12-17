@@ -5,7 +5,8 @@ import createGlobe from 'cobe';
 import './testimonial-globe.css';
 
 const THETA = 0.3;
-const GLOBE_RADIUS = 0.8;
+const GLOBE_SCALE = 1.2;
+const GLOBE_RADIUS = 0.8 * GLOBE_SCALE;
 
 function toCartesian(lat, lng) {
   const latitude = (lat * Math.PI) / 180;
@@ -114,8 +115,12 @@ export function TestimonialGlobe({
     const column = columnRef.current;
     if (!column) return undefined;
     const updateSize = () => {
-      const mobileLimit = window.innerWidth <= 480 ? window.innerWidth * 0.9 : 460;
-      setGlobeSize(Math.min(460, mobileLimit, Math.floor(column.clientWidth)));
+      const sizeLimit = window.innerWidth <= 480
+        ? window.innerWidth * 0.9
+        : window.innerWidth <= 820
+          ? 640
+          : 820;
+      setGlobeSize(Math.min(sizeLimit, Math.floor(column.clientWidth)));
     };
     updateSize();
     const observer = new ResizeObserver(updateSize);
@@ -140,6 +145,7 @@ export function TestimonialGlobe({
         height: globeSize,
         phi: phiRef.current,
         theta: THETA,
+        scale: GLOBE_SCALE,
         dark: 0,
         diffuse: 1.15,
         shading: 0.3,
@@ -312,6 +318,7 @@ export function TestimonialGlobe({
     >
       <header className="testimonial-globe-header">
         <h2 id="testimonial-globe-title">We create websites for audiences around the world.</h2>
+        <p>Web, mobile, AI, and search experiences shaped around your users.</p>
       </header>
 
       <div className="testimonial-globe-column" ref={columnRef}>
@@ -359,20 +366,17 @@ export function TestimonialGlobe({
                 onClick={() => selectItem(index)}
                 onKeyDown={(event) => handlePinKeyDown(event, index)}
               >
-                {item.markerImage || item.image ? (
-                  <img
-                    src={item.markerImage || item.image}
-                    alt=""
-                    aria-hidden="true"
-                    draggable="false"
-                    loading="lazy"
-                    decoding="async"
-                    style={item.markerImagePosition
-                      ? { objectPosition: item.markerImagePosition }
-                      : undefined}
-                  />
+                {item.avatar ? (
+                  <span className="testimonial-globe-pin-avatar" aria-hidden="true">
+                    <img
+                      src={item.avatar}
+                      alt=""
+                      draggable="false"
+                      style={{ objectPosition: item.avatarPosition || 'center' }}
+                    />
+                  </span>
                 ) : (
-                  <span aria-hidden="true" />
+                  <span className="testimonial-globe-pin-dot" aria-hidden="true" />
                 )}
               </button>
             ))}
@@ -403,7 +407,13 @@ export function TestimonialGlobe({
                 <span aria-hidden="true">‹</span>
               </button>
 
-              <div className="testimonial-globe-card-list">
+              <div
+                className={`testimonial-globe-card-list${carouselCards.length >= 3
+                  ? ' has-neighbors'
+                  : carouselCards.length === 2
+                    ? ' has-two'
+                    : ''}`}
+              >
                 {carouselCards.map(({ item, index, isActive }) => {
                   const name = item.name || item.service;
                   const attribution = isServicePreview
@@ -418,7 +428,6 @@ export function TestimonialGlobe({
                       className={`testimonial-globe-card${isActive ? ' is-active' : ''}`}
                       aria-live={isActive ? 'polite' : 'off'}
                       aria-atomic="true"
-                      aria-hidden={!isActive}
                     >
                       <span className="testimonial-globe-card-label">
                         {isServicePreview
@@ -431,10 +440,10 @@ export function TestimonialGlobe({
                         {isServicePreview ? item.description : item.quote}
                       </p>
                       <div className="testimonial-globe-card-bottom">
-                        {item.image && (
+                        {(item.avatar || item.image) && (
                           <img
                             className="testimonial-globe-card-image"
-                            src={item.image}
+                            src={item.avatar || item.image}
                             alt=""
                             aria-hidden="true"
                             loading="lazy"

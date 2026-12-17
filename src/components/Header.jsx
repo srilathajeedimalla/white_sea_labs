@@ -50,7 +50,9 @@ export default function Header() {
     };
   }, [mobileOpen]);
 
-  const activeNavItem = SITE_DATA.navLinks.find((item) => item.label === activeMenu);
+  const activeNavItem = SITE_DATA.navLinks.find(
+    (item) => item.label === activeMenu && item.columns?.length,
+  );
 
   return (
     <header
@@ -82,6 +84,22 @@ export default function Header() {
         <nav className="desktop-nav" aria-label="Main navigation">
           {SITE_DATA.navLinks.map((item) => {
             const isOpen = activeMenu === item.label;
+
+            if (!item.columns?.length) {
+              return (
+                <a
+                  key={item.label}
+                  className="nav-trigger"
+                  href={item.href}
+                  onMouseEnter={() => setActiveMenu(null)}
+                  onFocus={() => setActiveMenu(null)}
+                  onClick={() => setActiveMenu(null)}
+                >
+                  {item.label}
+                </a>
+              );
+            }
+
             return (
               <button
                 key={item.label}

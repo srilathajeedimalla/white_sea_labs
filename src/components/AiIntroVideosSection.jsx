@@ -5,7 +5,6 @@ import { useInView } from '../hooks/useInView';
 import {
   APPROVED_TESTIMONIALS,
   DEVELOPMENT_SAMPLE_TESTIMONIALS,
-  GLOBE_MARKER_PORTRAITS,
 } from '../config/testimonials';
 import { MEDIA } from '../config/media';
 import { TestimonialGlobe } from './ui/testimonial-globe';
@@ -20,19 +19,29 @@ const servicePreviewPositions = [
   [-28, -112],
   [42, -52],
 ];
+const serviceAvatarPhotos = [
+  { avatar: '/assets/images/trusted/trusted-01.jpg', avatarPosition: 'center 32%' },
+  { avatar: '/assets/images/trusted/trusted-02.jpg', avatarPosition: 'center 30%' },
+  { avatar: '/assets/images/trusted/trusted-03.jpg', avatarPosition: 'center 30%' },
+  { avatar: '/assets/images/trusted/trusted-04.jpg', avatarPosition: 'center 32%' },
+  { avatar: '/assets/images/trusted/trusted-05.jpg', avatarPosition: 'center' },
+];
+const developmentSampleItems = DEVELOPMENT_SAMPLE_TESTIMONIALS.map((item, index) => ({
+  ...item,
+  ...serviceAvatarPhotos[index],
+}));
 const servicePreviewItems = MEDIA.businessCategories.map((service, index) => ({
   id: `service-preview-${service.id}`,
   service: service.title,
   description: service.subtitle,
   image: service.src,
-  markerImage: GLOBE_MARKER_PORTRAITS[index].src,
-  markerImagePosition: GLOBE_MARKER_PORTRAITS[index].position,
+  ...serviceAvatarPhotos[index],
   lat: servicePreviewPositions[index][0],
   lng: servicePreviewPositions[index][1],
 }));
 const isServicePreview = !isDevelopment && APPROVED_TESTIMONIALS.length === 0;
 const testimonials = isDevelopment
-  ? DEVELOPMENT_SAMPLE_TESTIMONIALS
+  ? developmentSampleItems
   : isServicePreview
     ? servicePreviewItems
     : APPROVED_TESTIMONIALS;
