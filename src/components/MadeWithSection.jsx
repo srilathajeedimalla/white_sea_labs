@@ -102,27 +102,24 @@ export default function MadeWithSection() {
   useEffect(() => {
     if (!isVisible) return undefined;
 
-    const mobile = window.matchMedia('(max-width: 600px)');
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     let intervalId;
 
     const updateAutoplay = () => {
       window.clearInterval(intervalId);
-      if (!mobile.matches || reducedMotion.matches) return;
+      if (reducedMotion.matches) return;
 
       intervalId = window.setInterval(() => {
         if (Date.now() - lastInteractionRef.current < 4000) return;
-        targetRef.current.rotation += 0.17;
+        targetRef.current.rotation += 0.31;
         animateRef.current?.();
       }, 34);
     };
 
     updateAutoplay();
-    mobile.addEventListener('change', updateAutoplay);
     reducedMotion.addEventListener('change', updateAutoplay);
     return () => {
       window.clearInterval(intervalId);
-      mobile.removeEventListener('change', updateAutoplay);
       reducedMotion.removeEventListener('change', updateAutoplay);
     };
   }, [isVisible]);

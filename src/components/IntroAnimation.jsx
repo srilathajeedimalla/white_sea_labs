@@ -7,6 +7,16 @@ import './IntroAnimation.css';
 
 const INTRO_DURATION = 4000;
 const EXIT_DURATION = 850;
+const introBalls = [
+  { left: '7%', size: 10, duration: 3.4, delay: '-2.1s', drift: '34px' },
+  { left: '16%', size: 18, duration: 4.2, delay: '-0.8s', drift: '-24px' },
+  { left: '29%', size: 9, duration: 3.1, delay: '-1.4s', drift: '18px' },
+  { left: '41%', size: 14, duration: 4.5, delay: '-3.2s', drift: '-30px' },
+  { left: '58%', size: 11, duration: 3.8, delay: '-1.8s', drift: '26px' },
+  { left: '69%', size: 20, duration: 4.3, delay: '-0.4s', drift: '-20px' },
+  { left: '81%', size: 12, duration: 3.5, delay: '-2.7s', drift: '32px' },
+  { left: '92%', size: 16, duration: 4.6, delay: '-1.1s', drift: '-26px' },
+];
 
 export default function IntroAnimation() {
   const [isLeaving, setIsLeaving] = useState(false);
@@ -78,6 +88,22 @@ export default function IntroAnimation() {
       aria-modal="true"
       aria-labelledby="site-intro-title"
     >
+      <div className="site-intro-balls" aria-hidden="true">
+        {introBalls.map((ball, index) => (
+          <span
+            key={index}
+            className="site-intro-ball"
+            style={{
+              left: ball.left,
+              width: `${ball.size}px`,
+              height: `${ball.size}px`,
+              animationDuration: `${ball.duration}s`,
+              animationDelay: ball.delay,
+              '--ball-drift': ball.drift,
+            }}
+          />
+        ))}
+      </div>
       <div className="site-intro-brand">
         <div className="site-intro-emblem">
           <CursorDrivenParticleTypography

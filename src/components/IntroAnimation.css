@@ -11,6 +11,45 @@
   transition: opacity 850ms ease;
 }
 
+.site-intro-balls {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.site-intro-ball {
+  position: absolute;
+  top: -12vh;
+  display: block;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 28%, rgba(255, 255, 255, 0.9), rgba(232, 222, 210, 0.16) 66%);
+  box-shadow: 0 0 24px rgba(255, 255, 255, 0.18);
+  animation: intro-ball-fall linear infinite;
+}
+
+@keyframes intro-ball-fall {
+  0% {
+    transform: translate3d(0, -8vh, 0) scale(0.7);
+    opacity: 0;
+  }
+  14% {
+    opacity: 0.72;
+  }
+  86% {
+    opacity: 0.5;
+  }
+  100% {
+    transform: translate3d(var(--ball-drift), 112vh, 0) scale(1.1);
+    opacity: 0;
+  }
+}
+
+.site-intro-brand {
+  position: relative;
+  z-index: 1;
+}
+
 .site-intro.is-leaving {
   opacity: 0;
   pointer-events: none;
@@ -70,6 +109,10 @@
 
 @media (prefers-reduced-motion: reduce) {
   .site-intro {
+    display: none;
+  }
+
+  .site-intro-balls {
     display: none;
   }
 }

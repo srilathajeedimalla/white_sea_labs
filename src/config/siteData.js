@@ -65,7 +65,14 @@ export const SITE_DATA = {
     {
       label: 'TESTIMONIALS',
       href: '#ai-services',
-      directLink: true,
+      columns: [
+        {
+          heading: 'CLIENTS',
+          links: [
+            { label: 'Clients', href: '#ai-services' },
+          ],
+        },
+      ],
     },
     {
       label: 'ABOUT',
@@ -160,6 +167,7 @@ export const SITE_DATA = {
         { label: 'About White Sea Labs', href: '#trusted' },
         { label: 'Our Approach', href: '#platform-features' },
         { label: 'Frequently Asked Questions', href: '#faq-accordion' },
+        { label: 'Testimonials', href: '#ai-services' },
       ],
     },
     {

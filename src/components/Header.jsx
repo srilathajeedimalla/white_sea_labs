@@ -52,10 +52,6 @@ export default function Header() {
 
   const activeNavItem = SITE_DATA.navLinks.find((item) => item.label === activeMenu);
 
-  const handleToggleMenu = (label) => {
-    setActiveMenu((prev) => (prev === label ? null : label));
-  };
-
   return (
     <header
       ref={headerRef}
@@ -85,19 +81,6 @@ export default function Header() {
 
         <nav className="desktop-nav" aria-label="Main navigation">
           {SITE_DATA.navLinks.map((item) => {
-            if (item.directLink) {
-              return (
-                <a
-                  key={item.label}
-                  className="nav-trigger nav-direct-link"
-                  href={item.href}
-                  onClick={() => setActiveMenu(null)}
-                >
-                  {item.label}
-                </a>
-              );
-            }
-
             const isOpen = activeMenu === item.label;
             return (
               <button
@@ -108,7 +91,7 @@ export default function Header() {
                 aria-controls="site-mega-menu"
                 onMouseEnter={() => setActiveMenu(item.label)}
                 onFocus={() => setActiveMenu(item.label)}
-                onClick={() => handleToggleMenu(item.label)}
+                onClick={() => setActiveMenu(item.label)}
               >
                 <span>{item.label}</span>
                 <svg className="chevron" width="10" height="6" viewBox="0 0 10 6" fill="none" aria-hidden="true">
