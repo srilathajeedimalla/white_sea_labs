@@ -299,7 +299,9 @@
   top: calc(var(--header-height) + 16px);
   left: 0;
   right: 0;
-  bottom: 12px;
+  bottom: auto;
+  max-height: calc(100vh - var(--header-height) - 40px);
+  max-height: calc(100dvh - var(--header-height) - 40px);
   background-color: rgba(3, 4, 5, 0.98);
   color: var(--color-white);
   z-index: 999;
@@ -486,7 +488,8 @@
     right: 10px;
     left: 10px;
     display: block;
-    max-height: none;
+    max-height: calc(100vh - var(--header-height) - 40px);
+    max-height: calc(100dvh - var(--header-height) - 40px);
     padding-bottom: max(20px, env(safe-area-inset-bottom));
   }
 }

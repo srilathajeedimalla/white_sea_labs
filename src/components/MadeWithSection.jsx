@@ -112,9 +112,9 @@ export default function MadeWithSection() {
 
       intervalId = window.setInterval(() => {
         if (Date.now() - lastInteractionRef.current < 4000) return;
-        targetRef.current.rotation += 14;
+        targetRef.current.rotation += 0.17;
         animateRef.current?.();
-      }, 3200);
+      }, 34);
     };
 
     updateAutoplay();
