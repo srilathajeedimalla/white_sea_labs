@@ -114,8 +114,8 @@ export function TestimonialGlobe({
     const column = columnRef.current;
     if (!column) return undefined;
     const updateSize = () => {
-      const mobileLimit = window.innerWidth <= 480 ? window.innerWidth * 0.72 : 440;
-      setGlobeSize(Math.min(440, mobileLimit, Math.floor(column.clientWidth)));
+      const mobileLimit = window.innerWidth <= 480 ? window.innerWidth * 0.9 : 460;
+      setGlobeSize(Math.min(460, mobileLimit, Math.floor(column.clientWidth)));
     };
     updateSize();
     const observer = new ResizeObserver(updateSize);
@@ -294,12 +294,14 @@ export function TestimonialGlobe({
   };
 
   const review = active >= 0 ? items[active] : null;
-
-  const person = review
-    ? [review.name, review.role, review.company].filter(Boolean).join(', ')
-    : '';
-  const cardTitle = review?.name || review?.service;
-  const cardLocation = isServicePreview ? '' : review?.city || review?.marker;
+  const carouselCards = review
+    ? items.length >= 3
+      ? [-1, 0, 1].map((offset) => {
+          const index = (active + offset + items.length) % items.length;
+          return { item: items[index], index, isActive: offset === 0 };
+        })
+      : items.map((item, index) => ({ item, index, isActive: index === active }))
+    : [];
 
   return (
     <div
@@ -309,20 +311,7 @@ export function TestimonialGlobe({
       aria-labelledby="testimonial-globe-title"
     >
       <header className="testimonial-globe-header">
-        <p className="testimonial-globe-eyebrow">
-          {isServicePreview ? 'Our services' : 'What our clients say'}
-        </p>
-        <h2 id="testimonial-globe-title">Building better digital experiences, together.</h2>
-        <p className="testimonial-globe-caption">
-          Discover how thoughtful technology, intelligent automation, and digital solutions help businesses move forward.
-        </p>
-        {(isDevelopment || isServicePreview) && (
-          <p className="testimonial-globe-notice">
-            {isDevelopment
-              ? 'Development preview — service examples only; these are not client testimonials.'
-              : 'Service examples — these images do not represent client testimonials or locations.'}
-          </p>
-        )}
+        <h2 id="testimonial-globe-title">We create websites for audiences around the world.</h2>
       </header>
 
       <div className="testimonial-globe-column" ref={columnRef}>
@@ -370,14 +359,17 @@ export function TestimonialGlobe({
                 onClick={() => selectItem(index)}
                 onKeyDown={(event) => handlePinKeyDown(event, index)}
               >
-                {item.image ? (
+                {item.markerImage || item.image ? (
                   <img
-                    src={item.image}
+                    src={item.markerImage || item.image}
                     alt=""
                     aria-hidden="true"
                     draggable="false"
                     loading="lazy"
                     decoding="async"
+                    style={item.markerImagePosition
+                      ? { objectPosition: item.markerImagePosition }
+                      : undefined}
                   />
                 ) : (
                   <span aria-hidden="true" />
@@ -400,50 +392,94 @@ export function TestimonialGlobe({
 
       <div className="testimonial-globe-content">
         {review ? (
-          <article className="testimonial-globe-card" aria-live="polite" aria-atomic="true">
-            <div className="testimonial-globe-card-top">
-              {isServicePreview ? (
-                <span className="testimonial-globe-card-label">Service example</span>
-              ) : (
-                <span className="testimonial-globe-quote-mark" aria-hidden="true">“</span>
-              )}
-              <div className="testimonial-globe-controls">
-                <button
-                  type="button"
-                  aria-label={isDevelopment || isServicePreview ? 'Previous service example' : 'Previous testimonial'}
-                  onClick={() => move(-1)}
-                >
-                  <span aria-hidden="true">‹</span>
-                </button>
-                <span aria-hidden="true">{active + 1} / {items.length}</span>
-                <button
-                  type="button"
-                  aria-label={isDevelopment || isServicePreview ? 'Next service example' : 'Next testimonial'}
-                  onClick={() => move(1)}
-                >
-                  <span aria-hidden="true">›</span>
-                </button>
-              </div>
-            </div>
-            {isServicePreview ? (
-              <p className="testimonial-globe-service-description">{review.description}</p>
-            ) : (
-              <blockquote>{review.quote}</blockquote>
-            )}
-            <div className="testimonial-globe-card-bottom">
-              <div>
-                <strong>{cardTitle}</strong>
-                <span>
-                  {isServicePreview
+          <>
+            <div className="testimonial-globe-card-track">
+              <button
+                type="button"
+                className="testimonial-globe-carousel-button"
+                aria-label={isDevelopment || isServicePreview ? 'Previous service example' : 'Previous testimonial'}
+                onClick={() => move(-1)}
+              >
+                <span aria-hidden="true">‹</span>
+              </button>
+
+              <div className="testimonial-globe-card-list">
+                {carouselCards.map(({ item, index, isActive }) => {
+                  const name = item.name || item.service;
+                  const attribution = isServicePreview
                     ? 'White Sea Labs service'
                     : isDevelopment
-                      ? 'Development example — not a client quote'
-                      : person}
-                </span>
+                      ? 'Development sample — not a client review'
+                      : [item.role, item.company].filter(Boolean).join(', ');
+
+                  return (
+                    <article
+                      key={item.id}
+                      className={`testimonial-globe-card${isActive ? ' is-active' : ''}`}
+                      aria-live={isActive ? 'polite' : 'off'}
+                      aria-atomic="true"
+                      aria-hidden={!isActive}
+                    >
+                      <span className="testimonial-globe-card-label">
+                        {isServicePreview
+                          ? 'Service example'
+                          : isDevelopment
+                            ? 'Development sample'
+                            : 'Client feedback'}
+                      </span>
+                      <p className="testimonial-globe-card-description">
+                        {isServicePreview ? item.description : item.quote}
+                      </p>
+                      <div className="testimonial-globe-card-bottom">
+                        {item.image && (
+                          <img
+                            className="testimonial-globe-card-image"
+                            src={item.image}
+                            alt=""
+                            aria-hidden="true"
+                            loading="lazy"
+                            decoding="async"
+                          />
+                        )}
+                        <div>
+                          <strong>{name}</strong>
+                          {attribution && <span>{attribution}</span>}
+                        </div>
+                      </div>
+                    </article>
+                  );
+                })}
               </div>
-              {cardLocation && <span>{cardLocation}</span>}
+
+              <button
+                type="button"
+                className="testimonial-globe-carousel-button"
+                aria-label={isDevelopment || isServicePreview ? 'Next service example' : 'Next testimonial'}
+                onClick={() => move(1)}
+              >
+                <span aria-hidden="true">›</span>
+              </button>
             </div>
-          </article>
+
+            <div
+              className="testimonial-globe-pagination"
+              role="group"
+              aria-label={isDevelopment || isServicePreview ? 'Choose a service example' : 'Choose a testimonial'}
+            >
+              {items.map((item, index) => (
+                <button
+                  key={item.id}
+                  type="button"
+                  className={`testimonial-globe-pagination-dot${index === active ? ' is-active' : ''}`}
+                  aria-label={isDevelopment || isServicePreview
+                    ? `Show ${item.service} service example`
+                    : `Show testimonial ${index + 1}`}
+                  aria-current={index === active ? 'true' : undefined}
+                  onClick={() => selectItem(index)}
+                />
+              ))}
+            </div>
+          </>
         ) : (
           <div className="testimonial-globe-empty" role="status">
             <h3>Client stories are coming soon.</h3>

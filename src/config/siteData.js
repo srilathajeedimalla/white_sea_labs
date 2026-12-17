@@ -108,23 +108,23 @@ export const SITE_DATA = {
   tutorialSteps: [
     {
       step: '01',
-      title: 'Understand the brief',
-      description: 'We align on users, constraints, and the outcome you need.',
+      title: 'Discover',
+      description: 'We learn about your users, business goals, constraints, and what success needs to look like.',
     },
     {
       step: '02',
-      title: 'Shape the solution',
+      title: 'Shape the Solution',
       description: 'We map the experience, technical approach, and delivery plan before build work.',
     },
     {
       step: '03',
-      title: 'Build and connect',
-      description: 'We develop the web or mobile product, AI capability, automation, or search improvements in scope.',
+      title: 'Build & Refine',
+      description: 'We build and test your web or mobile product, AI workflows, integrations, and search improvements, refining the details with feedback.',
     },
     {
       step: '04',
-      title: 'Launch and refine',
-      description: 'We test the work, prepare release, and identify practical next improvements.',
+      title: 'Deliver & Improve',
+      description: 'We prepare the agreed work for launch, review results, and feed what we learn into the next discovery.',
     },
   ],
 

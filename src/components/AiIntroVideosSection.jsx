@@ -5,6 +5,7 @@ import { useInView } from '../hooks/useInView';
 import {
   APPROVED_TESTIMONIALS,
   DEVELOPMENT_SAMPLE_TESTIMONIALS,
+  GLOBE_MARKER_PORTRAITS,
 } from '../config/testimonials';
 import { MEDIA } from '../config/media';
 import { TestimonialGlobe } from './ui/testimonial-globe';
@@ -24,6 +25,8 @@ const servicePreviewItems = MEDIA.businessCategories.map((service, index) => ({
   service: service.title,
   description: service.subtitle,
   image: service.src,
+  markerImage: GLOBE_MARKER_PORTRAITS[index].src,
+  markerImagePosition: GLOBE_MARKER_PORTRAITS[index].position,
   lat: servicePreviewPositions[index][0],
   lng: servicePreviewPositions[index][1],
 }));
