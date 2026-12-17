@@ -34,6 +34,41 @@
   );
 }
 
+.cta-video-balls {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.cta-video-ball {
+  position: absolute;
+  top: -12vh;
+  display: block;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 28%, rgba(255, 255, 255, 0.9), rgba(232, 222, 210, 0.16) 66%);
+  box-shadow: 0 0 24px rgba(255, 255, 255, 0.18);
+  animation: cta-ball-fall linear infinite;
+}
+
+@keyframes cta-ball-fall {
+  0% {
+    transform: translate3d(0, -8vh, 0) scale(0.7);
+    opacity: 0;
+  }
+  14% {
+    opacity: 0.72;
+  }
+  86% {
+    opacity: 0.5;
+  }
+  100% {
+    transform: translate3d(var(--ball-drift), 112vh, 0) scale(1.1);
+    opacity: 0;
+  }
+}
+
 .cta-video-content {
   position: relative;
   z-index: 1;
@@ -125,5 +160,11 @@
 @media (prefers-reduced-motion: reduce) {
   .cta-video-link {
     transition: none;
+  }
+
+  .cta-video-ball {
+    top: var(--ball-top);
+    animation: none;
+    opacity: 0.5;
   }
 }
