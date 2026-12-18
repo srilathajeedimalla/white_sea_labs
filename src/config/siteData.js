@@ -20,17 +20,23 @@ export const SITE_DATA = {
       href: '#grow-business',
       columns: [
         {
-          heading: 'WEB & MOBILE',
+          heading: 'CORE ENGINEERING & AI',
           links: [
             { label: 'Web Applications', href: '#grow-business' },
             { label: 'Mobile Apps', href: '#grow-business' },
+            { label: 'AI Agents', href: '#grow-business' },
+            { label: 'AI Automations', href: '#grow-business' },
+            { label: 'Business Solutions', href: '#grow-business' },
+            { label: 'Digital Products', href: '#grow-business' },
           ],
         },
         {
-          heading: 'AI SYSTEMS',
+          heading: 'PLATFORMS & SYSTEMS',
           links: [
-            { label: 'AI Agents', href: '#grow-business' },
-            { label: 'AI Automations', href: '#grow-business' },
+            { label: 'Cloud Architecture & DevOps', href: '#grow-business' },
+            { label: 'UI/UX & Product Design', href: '#grow-business' },
+            { label: 'API & System Integration', href: '#grow-business' },
+            { label: 'Cyber Security & Hardening', href: '#grow-business' },
           ],
         },
         {
@@ -108,6 +114,21 @@ export const SITE_DATA = {
       answer:
         'For AI agent and automation work, we first map the tasks, tools, and boundaries involved, then define an appropriate solution.',
     },
+    {
+      question: 'How does your 4-stage delivery process work?',
+      answer:
+        'Every engagement moves through Discover, Shape the Solution, Build & Refine, and Deliver & Improve so you have clear visibility from initial goals to post-launch refinement.',
+    },
+    {
+      question: 'Do we get 100% IP ownership and NDA protection?',
+      answer:
+        'Yes. You retain 100% intellectual property ownership of your custom-built software, and we protect client confidentiality under our Privacy Policy and NDA terms.',
+    },
+    {
+      question: 'How do we get started with WhiteSea Labs?',
+      answer:
+        'You can schedule a 30-minute engineering discovery call through our Book a Consultation page or email support@whitesealabs.com to discuss your goals and scope.',
+    },
   ],
 
   footerColumns: [
@@ -116,8 +137,14 @@ export const SITE_DATA = {
       links: [
         { label: 'Web Application Development', href: '#grow-business' },
         { label: 'Mobile App Development', href: '#grow-business' },
-        { label: 'AI & Workflow Automation', href: '#grow-business' },
+        { label: 'AI Agents & Automations', href: '#grow-business' },
+        { label: 'SEO, AEO & GEO', href: '#grow-business' },
+        { label: 'Business Solutions', href: '#grow-business' },
+        { label: 'Digital Products', href: '#grow-business' },
         { label: 'Cloud Architecture & DevOps', href: '#grow-business' },
+        { label: 'UI/UX & Product Design', href: '#grow-business' },
+        { label: 'API & System Integration', href: '#grow-business' },
+        { label: 'Cyber Security & Hardening', href: '#grow-business' },
       ],
     },
     {
@@ -134,7 +161,7 @@ export const SITE_DATA = {
       links: [
         { label: 'Book an Engineering Call', href: '/book-a-call' },
         { label: 'Engineering Services', href: '#grow-business' },
-        { label: 'Client Confidentiality & NDA', href: 'https://whitesealabs.com/why-us' },
+        { label: 'Client Confidentiality & NDA', href: '/privacy-policy' },
       ],
     },
   ],

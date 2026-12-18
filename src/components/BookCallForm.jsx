@@ -18,11 +18,12 @@ const referralSources = [
   'LinkedIn',
   'Google Search',
   'Instagram',
-  'Twitter / X',
+  'YouTube',
   'Other',
 ];
 
 export default function BookCallForm() {
+  const [selectedService, setSelectedService] = useState('');
   const [referralSource, setReferralSource] = useState('LinkedIn');
   const [savedRequest, setSavedRequest] = useState(null);
   const [submitError, setSubmitError] = useState('');
@@ -32,6 +33,10 @@ export default function BookCallForm() {
     event.preventDefault();
     const formData = new FormData(event.currentTarget);
     const values = Object.fromEntries(formData.entries());
+    const service =
+      values.service === 'Other Custom Solution'
+        ? values.customService
+        : values.service;
     const source =
       values.referralSource === 'Other'
         ? values.customReferralSource
@@ -42,6 +47,7 @@ export default function BookCallForm() {
       phone: values.phone,
       businessName: values.businessName,
       service: values.service,
+      service,
       source,
       website: values.website,
     };
@@ -119,111 +125,136 @@ export default function BookCallForm() {
               </button>
             </div>
           ) : (
-          <form className="book-call-form" onSubmit={handleSubmit}>
-            <label>
-              Full name
-              <input
-                type="text"
-                name="fullName"
-                autoComplete="name"
-                placeholder="Alex Morgan"
-                maxLength={120}
-                required
-              />
-            </label>
-
-            <label>
-              Email
-              <input
-                type="email"
-                name="email"
-                autoComplete="email"
-                placeholder="alex@example.com"
-                maxLength={254}
-                required
-              />
-            </label>
-
-            <label>
-              Phone number
-              <input
-                type="tel"
-                name="phone"
-                autoComplete="tel"
-                placeholder="+1 (555) 000-0000"
-                maxLength={40}
-                required
-              />
-            </label>
-
-            <label>
-              Company / Business name (optional)
-              <input
-                type="text"
-                name="businessName"
-                autoComplete="organization"
-                placeholder="Acme Business Corp"
-                maxLength={160}
-              />
-            </label>
-
-            <label>
-              Which service do you want?
-              <select name="service" defaultValue="" required>
-                <option value="" disabled>Select a service...</option>
-                {services.map((service) => (
-                  <option key={service} value={service}>{service}</option>
-                ))}
-              </select>
-            </label>
-
-            <label>
-              Where did you hear about us?
-              <select
-                name="referralSource"
-                value={referralSource}
-                onChange={(event) => setReferralSource(event.target.value)}
-                required
-              >
-                {referralSources.map((source) => (
-                  <option key={source} value={source}>
-                    {source === 'Other' ? 'Other (Specify manually)' : source}
-                  </option>
-                ))}
-              </select>
-            </label>
-
-            {referralSource === 'Other' && (
+            <form className="book-call-form" onSubmit={handleSubmit}>
               <label>
-                Please specify
+                Full name
                 <input
                   type="text"
-                  name="customReferralSource"
+                  name="fullName"
+                  autoComplete="name"
+                  placeholder="Alex Morgan"
                   maxLength={120}
                   required
                 />
               </label>
-            )}
 
-            <p className="book-call-privacy">
-              Your details are sent securely to WhiteSea Labs by email.
-            </p>
+              <label>
+                Email
+                <input
+                  type="email"
+                  name="email"
+                  autoComplete="email"
+                  placeholder="alex@example.com"
+                  maxLength={254}
+                  required
+                />
+              </label>
 
-            {submitError && <p className="book-call-error" role="alert">{submitError}</p>}
+              <label>
+                Phone number
+                <input
+                  type="tel"
+                  name="phone"
+                  autoComplete="tel"
+                  placeholder="+1 (555) 000-0000"
+                  maxLength={40}
+                  required
+                />
+              </label>
 
-            <input
-              type="text"
-              name="website"
-              tabIndex="-1"
-              autoComplete="off"
-              aria-hidden="true"
-              className="book-call-honeypot"
-            />
+              <label>
+                Company / Business name (optional)
+                <input
+                  type="text"
+                  name="businessName"
+                  autoComplete="organization"
+                  placeholder="Acme Business Corp"
+                  maxLength={160}
+                />
+              </label>
 
-            <button type="submit" className="book-call-submit" disabled={isSubmitting}>
-              {isSubmitting ? 'Sending request...' : 'Send request'} <span aria-hidden="true">→</span>
-            </button>
-          </form>
+              <label>
+                Which service do you want?
+                <select
+                  name="service"
+                  value={selectedService}
+                  onChange={(event) => setSelectedService(event.target.value)}
+                  required
+                >
+                  <option value="" disabled>Select a service...</option>
+                  {services.map((service) => (
+                    <option key={service} value={service}>{service}</option>
+                  ))}
+                </select>
+              </label>
+
+              {selectedService === 'Other Custom Solution' && (
+                <label>
+                  Please specify your custom solution
+                  <input
+                    type="text"
+                    name="customService"
+                    maxLength={160}
+                    required
+                  />
+                </label>
+              )}
+
+              <label>
+                Where did you hear about us?
+                <select
+                  name="referralSource"
+                  value={referralSource}
+                  onChange={(event) => setReferralSource(event.target.value)}
+                  required
+                >
+                  {referralSources.map((source) => (
+                    <option key={source} value={source}>
+                      {source === 'Other' ? 'Other (Specify manually)' : source}
+                    </option>
+                  ))}
+                </select>
+              </label>
+
+              {referralSource === 'Other' && (
+                <label>
+                  Please specify
+                  <input
+                    type="text"
+                    name="customReferralSource"
+                    maxLength={120}
+                    required
+                  />
+                </label>
+              )}
+
+              <label className="book-call-consent">
+                <input type="checkbox" name="consent" required />
+                <span>
+                  I agree that WhiteSea Labs may store my details in accordance with the{' '}
+                  <a href="/privacy-policy">Privacy Policy</a>.
+                </span>
+              </label>
+
+              <p className="book-call-privacy">
+                Your details are sent securely to WhiteSea Labs by email.
+              </p>
+
+              {submitError && <p className="book-call-error" role="alert">{submitError}</p>}
+
+              <input
+                type="text"
+                name="website"
+                tabIndex="-1"
+                autoComplete="off"
+                aria-hidden="true"
+                className="book-call-honeypot"
+              />
+
+              <button type="submit" className="book-call-submit" disabled={isSubmitting}>
+                {isSubmitting ? 'Sending request...' : 'Send request'} <span aria-hidden="true">→</span>
+              </button>
+            </form>
           )}
 
           <p className="book-call-email-fallback">

@@ -159,6 +159,31 @@
   outline-offset: 2px;
 }
 
+.book-call-consent {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 0.8125rem;
+  font-weight: 400;
+  color: #333;
+  line-height: 1.5;
+  cursor: pointer;
+}
+
+.book-call-consent input[type='checkbox'] {
+  width: 16px;
+  height: 16px;
+  margin-top: 2px;
+  flex-shrink: 0;
+  accent-color: #111;
+}
+
+.book-call-consent a {
+  color: #111;
+  text-decoration: underline;
+}
+
 .book-call-privacy {
   color: #666;
   font-size: 0.75rem;
