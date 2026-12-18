@@ -359,7 +359,7 @@ export function TestimonialGlobe({
                 type="button"
                 className={`testimonial-globe-pin${index === active ? ' is-active' : ''}`}
                 aria-label={isSampleContent
-                  ? `Show illustrative testimonial from ${item.name}`
+                  ? `Show demo testimonial from ${item.name}`
                   : `Show testimonial from ${item.name}, ${item.city}`}
                 aria-current={index === active ? 'true' : undefined}
                 tabIndex={index === active ? 0 : -1}
@@ -368,10 +368,10 @@ export function TestimonialGlobe({
                 onClick={() => selectItem(index)}
                 onKeyDown={(event) => handlePinKeyDown(event, index)}
               >
-                {item.avatar ? (
+                {(item.profileImage || item.avatar || item.image) ? (
                   <span className="testimonial-globe-pin-avatar" aria-hidden="true">
                     <img
-                      src={item.avatar}
+                      src={item.profileImage || item.avatar || item.image}
                       alt=""
                       draggable="false"
                       style={{ objectPosition: item.avatarPosition || 'center' }}
@@ -389,7 +389,7 @@ export function TestimonialGlobe({
         </div>
         <p className="testimonial-globe-hint">
           {isSampleContent
-            ? 'Select an illustrative example or drag to explore'
+            ? 'Select a demo testimonial or drag to explore'
             : items.length
               ? 'Select a marker or drag to explore'
               : 'Interactive globe preview'}
@@ -403,7 +403,7 @@ export function TestimonialGlobe({
               <button
                 type="button"
                 className="testimonial-globe-carousel-button"
-                aria-label={isSampleContent ? 'Previous illustrative example' : 'Previous testimonial'}
+                aria-label={isSampleContent ? 'Previous demo testimonial' : 'Previous testimonial'}
                 onClick={() => move(-1)}
               >
                 <span aria-hidden="true">‹</span>
@@ -419,8 +419,8 @@ export function TestimonialGlobe({
                 {carouselCards.map(({ item, index, isActive }) => {
                   const name = item.name || item.service;
                   const attribution = isSampleContent
-                    ? item.role
-                    : [item.role, item.company].filter(Boolean).join(', ');
+                    ? [item.designation, item.company].filter(Boolean).join(', ')
+                    : [item.role || item.designation, item.company].filter(Boolean).join(', ');
 
                   return (
                     <article
@@ -430,16 +430,16 @@ export function TestimonialGlobe({
                       aria-atomic="true"
                     >
                       <span className="testimonial-globe-card-label">
-                        {isSampleContent ? 'Illustrative example' : 'Client feedback'}
+                        {isSampleContent ? 'Demo data — not a verified client review' : 'Client feedback'}
                       </span>
                       <p className="testimonial-globe-card-description">
-                        {isServicePreview && !isSample ? item.description : item.quote}
+                        {item.feedback || (isServicePreview && !isSample ? item.description : item.quote)}
                       </p>
                       <div className="testimonial-globe-card-bottom">
-                        {(item.avatar || item.image) && (
+                        {(item.profileImage || item.avatar || item.image) && (
                           <img
                             className="testimonial-globe-card-image"
-                            src={item.avatar || item.image}
+                            src={item.profileImage || item.avatar || item.image}
                             alt=""
                             aria-hidden="true"
                             loading="lazy"
@@ -449,12 +449,10 @@ export function TestimonialGlobe({
                         <div>
                           <strong>{name}</strong>
                           {attribution && <span>{attribution}</span>}
-                          {isSampleContent && (
-                            <span className="testimonial-globe-card-disclaimer">
-                              Fictional example — not a client review
-                            </span>
-                          )}
                         </div>
+                        {(item.serviceOrProject || item.service) && (
+                          <span>{item.serviceOrProject || item.service}</span>
+                        )}
                       </div>
                     </article>
                   );
@@ -464,7 +462,7 @@ export function TestimonialGlobe({
               <button
                 type="button"
                 className="testimonial-globe-carousel-button"
-                aria-label={isSampleContent ? 'Next illustrative example' : 'Next testimonial'}
+                aria-label={isSampleContent ? 'Next demo testimonial' : 'Next testimonial'}
                 onClick={() => move(1)}
               >
                 <span aria-hidden="true">›</span>
@@ -474,7 +472,7 @@ export function TestimonialGlobe({
             <div
               className="testimonial-globe-pagination"
               role="group"
-              aria-label={isSampleContent ? 'Choose an illustrative example' : 'Choose a testimonial'}
+              aria-label={isSampleContent ? 'Choose a demo testimonial' : 'Choose a testimonial'}
             >
               {items.map((item, index) => (
                 <button
@@ -482,7 +480,7 @@ export function TestimonialGlobe({
                   type="button"
                   className={`testimonial-globe-pagination-dot${index === active ? ' is-active' : ''}`}
                   aria-label={isSampleContent
-                    ? `Show illustrative example from ${item.name}`
+                    ? `Show demo testimonial from ${item.name}`
                     : `Show testimonial ${index + 1}`}
                   aria-current={index === active ? 'true' : undefined}
                   onClick={() => selectItem(index)}

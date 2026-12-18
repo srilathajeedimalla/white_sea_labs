@@ -211,6 +211,17 @@
   transform: scale(1.025);
 }
 
+.testimonial-globe-card:hover {
+  border-color: rgba(232, 222, 210, 0.62);
+  box-shadow: 0 22px 48px rgba(17, 15, 13, 0.28);
+  opacity: 1;
+  transform: translateY(-4px);
+}
+
+.testimonial-globe-card.is-active:hover {
+  transform: scale(1.025) translateY(-4px);
+}
+
 .testimonial-globe-card-track {
   display: grid;
   grid-template-columns: 42px minmax(0, 1fr) 42px;
