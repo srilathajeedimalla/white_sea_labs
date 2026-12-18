@@ -1,11 +1,11 @@
 import '../src/styles/global.css';
 
 export const metadata = {
-  title: 'White Sea Labs — Web, Mobile, AI & Growth Services',
+  title: 'WhiteSea Labs | Engineered Software, AI Solutions & Cloud Architecture',
   description:
     'White Sea Labs builds web applications, mobile apps, AI agents, workflow automations, and SEO/AEO improvements around your business goals.',
   icons: {
-    icon: '/assets/images/brand/white-sea-labs-mark.png',
+    icon: '/assets/images/brand/favicon-mark.png',
     apple: '/assets/images/brand/white-sea-labs-mark.png',
   },
 };

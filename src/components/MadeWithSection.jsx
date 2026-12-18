@@ -230,9 +230,10 @@ export default function MadeWithSection() {
 
         <div className="madewith-center-content">
           <h2 id="showcase-title">
-    
-            <span> DIGITAL EXPERIENCES WHAT WE BUILD UNTIL NOW</span>
+
+            <span> DIGITAL EXPERIENCES</span>
           </h2>
+          <p>WHAT WE BUILT UNTIL NOW</p>
           <p className="madewith-description">
             Web, mobile, AI, automation, and search experiences shaped around real user needs.
           </p>
