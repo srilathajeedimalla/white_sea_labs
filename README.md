@@ -3,6 +3,16 @@
 > **"Clear thinking. Precise engineering. Real business outcomes."**  
 > *We engineer custom digital solutions that help modern businesses operate, scale, and compete.*
 
+![Website](https://img.shields.io/badge/Official_Website-whitesealabs.com-0F2747?style=flat&logo=googlechrome&logoColor=white)](https://whitesealabs.com)
+[![Next.js](https://img.shields.io/badge/Framework-Next.js_16_(App_Router)-000000?style=flat&logo=next.js&logoColor=white)](https://nextjs.org)
+[![React](https://img.shields.io/badge/UI_Library-React_19-20232A?style=flat&logo=react&logoColor=61DAFB)](https://react.dev)
+[![TypeScript](https://img.shields.io/badge/Language-TypeScript_5-3178C6?style=flat&logo=typescript&logoColor=white)](https://www.typescriptlang.org)
+[![Tailwind CSS](https://img.shields.io/badge/Styling-Tailwind_CSS_v4-38B2AC?style=flat&logo=tailwind-css&logoColor=white)](https://tailwindcss.com)
+[![Code Ownership](https://img.shields.io/badge/IP_Ownership-100%25_Client_Owned-10B981?style=flat&logo=checkmarx&logoColor=white)](https://whitesealabs.com/why-us)
+[![SLA](https://img.shields.io/badge/High_Availability-99.98%25_Uptime-6366F1?style=flat)](https://whitesealabs.com/services)
+[![License](https://img.shields.io/badge/License-Proprietary_Enterprise-0A1B33?style=flat)](LICENSE)
+
+---
 
 ## Executive Table of Contents
 
