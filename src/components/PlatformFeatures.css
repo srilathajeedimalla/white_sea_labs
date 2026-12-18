@@ -252,6 +252,7 @@
     opacity: 0.5;
     transform: translateY(8px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
@@ -469,6 +470,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+
   .approach-route-stop,
   .approach-control {
     transition: none;

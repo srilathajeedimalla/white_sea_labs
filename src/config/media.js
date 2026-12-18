@@ -58,7 +58,7 @@ export const MEDIA = {
       id: 'gallery-02',
       src: '/assets/images/site/07.webp',
       alt: 'Abstract geometric forms in a digital composition',
-      title: 'Commerce experience',
+      title: 'Ecommerce experience',
       category: 'WEB APPLICATIONS',
       accent: '#D9C8B1',
     },

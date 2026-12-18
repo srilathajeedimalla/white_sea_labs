@@ -108,7 +108,6 @@ export default function FloatingGallery() {
                   />
                 )}
                 <div className="gallery-editorial-overlay">
-                  <span className="gallery-editorial-tag">{item.category}</span>
                   <h3 className="gallery-editorial-title">{item.title}</h3>
                 </div>
               </div>
