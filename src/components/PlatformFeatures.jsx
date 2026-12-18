@@ -77,6 +77,36 @@ function createProgressPath(index) {
   return `M ${formatRoutePoint(curve.start)} ${formatRouteCurve(curve)}`;
 }
 
+function measureCurvePixelLength(curve, width, height) {
+  if (!curve || !width || !height) return 1000;
+  const stepsCount = 32;
+  let total = 0;
+  let prevX = (curve.start.x / 100) * width;
+  let prevY = (curve.start.y / 100) * height;
+
+  for (let i = 1; i <= stepsCount; i += 1) {
+    const t = i / stepsCount;
+    const mt = 1 - t;
+    const x =
+      mt * mt * mt * curve.start.x +
+      3 * mt * mt * t * curve.control1.x +
+      3 * mt * t * t * curve.control2.x +
+      t * t * t * curve.end.x;
+    const y =
+      mt * mt * mt * curve.start.y +
+      3 * mt * mt * t * curve.control1.y +
+      3 * mt * t * t * curve.control2.y +
+      t * t * t * curve.end.y;
+    const px = (x / 100) * width;
+    const py = (y / 100) * height;
+    total += Math.hypot(px - prevX, py - prevY);
+    prevX = px;
+    prevY = py;
+  }
+
+  return Math.ceil(total) + 8;
+}
+
 function ApproachStepIcon({ index }) {
   const shapes = [
     <>
@@ -112,6 +142,7 @@ export default function PlatformFeatures() {
   const [sectionRef, isVisible] = useInView();
   const [activeIndex, setActiveIndex] = useState(0);
   const [reducedMotion, setReducedMotion] = useState(false);
+  const [routeSize, setRouteSize] = useState({ width: 0, height: 0 });
   const routeRef = useRef(null);
   const isDraggingRef = useRef(false);
   const currentStep = steps[activeIndex];
@@ -119,6 +150,25 @@ export default function PlatformFeatures() {
     () => (activeIndex < routeCurves.length ? createProgressPath(activeIndex) : ''),
     [activeIndex],
   );
+  const progressLength = useMemo(
+    () =>
+      activeIndex < routeCurves.length
+        ? measureCurvePixelLength(routeCurves[activeIndex], routeSize.width, routeSize.height)
+        : 1000,
+    [activeIndex, routeSize.width, routeSize.height],
+  );
+
+  useEffect(() => {
+    const route = routeRef.current;
+    if (!route) return undefined;
+    const updateSize = () => {
+      setRouteSize({ width: route.clientWidth, height: route.clientHeight });
+    };
+    updateSize();
+    const observer = new ResizeObserver(updateSize);
+    observer.observe(route);
+    return () => observer.disconnect();
+  }, []);
 
   useEffect(() => {
     const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -237,7 +287,7 @@ export default function PlatformFeatures() {
                       ? ' is-animating'
                       : ''}`}
                   d={progressPath}
-                  pathLength="1000"
+                  style={{ '--progress-length': String(progressLength) }}
                 />
               )}
             </svg>

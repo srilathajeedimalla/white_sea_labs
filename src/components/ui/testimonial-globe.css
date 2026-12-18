@@ -318,11 +318,11 @@
 
 .testimonial-globe-card-bottom {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   align-items: center;
-  gap: 6px 12px;
-  margin-top: 4px;
-  padding-top: 10px;
+  gap: 12px;
+  margin-top: 6px;
+  padding-top: 12px;
   border-top: 1px solid rgba(255, 255, 255, 0.2);
 }
 
@@ -340,37 +340,26 @@
   height: 44px;
 }
 
-.testimonial-globe-card-bottom div {
+.testimonial-globe-card-meta {
   display: flex;
-  flex: 1 1 150px;
+  flex: 1;
   min-width: 0;
   flex-direction: column;
-  gap: 2px;
+  align-items: flex-start;
+  gap: 3px;
+  text-align: left;
 }
 
-.testimonial-globe-card-bottom strong {
-  overflow: hidden;
-  color: #fff;
-  font-size: 0.9rem;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+.testimonial-globe-card-role {
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 0.78rem;
+  font-weight: 500;
+  line-height: 1.3;
 }
 
-.testimonial-globe-card-bottom span {
-  color: rgba(255, 255, 255, 0.68);
-  font-size: 0.76rem;
-}
-
-.testimonial-globe-card-bottom .testimonial-globe-card-disclaimer {
-  margin-top: 3px;
-  color: rgba(255, 255, 255, 0.68);
-  font-size: 0.64rem;
-}
-
-.testimonial-globe-card-bottom>span {
-  flex: 0 1 auto;
-  max-width: 46%;
-  text-align: right;
+.testimonial-globe-card-service {
+  color: rgba(232, 222, 210, 0.72);
+  font-size: 0.72rem;
   line-height: 1.3;
 }
 

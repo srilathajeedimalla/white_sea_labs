@@ -448,12 +448,14 @@ export function TestimonialGlobe({
                             decoding="async"
                           />
                         )}
-                        <div>
-                          {attribution && <span>{attribution}</span>}
+                        <div className="testimonial-globe-card-meta">
+                          {attribution && <span className="testimonial-globe-card-role">{attribution}</span>}
+                          {(item.serviceOrProject || item.service) && (
+                            <span className="testimonial-globe-card-service">
+                              {item.serviceOrProject || item.service}
+                            </span>
+                          )}
                         </div>
-                        {(item.serviceOrProject || item.service) && (
-                          <span>{item.serviceOrProject || item.service}</span>
-                        )}
                       </div>
                     </article>
                   );
