@@ -76,7 +76,7 @@ export default function BookCallForm() {
   return (
     <main className="book-call-page">
       <a className="book-call-back-link" href="/">
-        <span aria-hidden="true">←</span> White Sea Labs
+        <span aria-hidden="true">←</span> WhiteSea Labs
       </a>
 
       <div className="book-call-layout">
@@ -105,7 +105,7 @@ export default function BookCallForm() {
             <div className="book-call-success" role="status">
               <h3>Request sent</h3>
               <p>
-                Thank you, {savedRequest.fullName}. Your consultation request has been sent to White Sea Labs.
+                Thank you, {savedRequest.fullName}. Your consultation request has been sent to WhiteSea Labs.
               </p>
               <button
                 type="button"
@@ -206,7 +206,7 @@ export default function BookCallForm() {
             )}
 
             <p className="book-call-privacy">
-              Your details are sent securely to White Sea Labs by email.
+              Your details are sent securely to WhiteSea Labs by email.
             </p>
 
             {submitError && <p className="book-call-error" role="alert">{submitError}</p>}
@@ -227,7 +227,7 @@ export default function BookCallForm() {
           )}
 
           <p className="book-call-email-fallback">
-            To contact White Sea Labs directly, email{' '}
+            To contact WhiteSea Labs directly, email{' '}
             <a href={`mailto:${SITE_DATA.contact.email}`}>{SITE_DATA.contact.email}</a>.
           </p>
         </section>

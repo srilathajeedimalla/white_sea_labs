@@ -70,7 +70,7 @@ export default function Header() {
         <a
           href="#hero"
           className="brand-logo"
-          aria-label="WHITE SEA LABS Home"
+          aria-label="WHITESEA LABS Home"
           onClick={() => setActiveMenu(null)}
         >
           <img
@@ -221,7 +221,7 @@ export default function Header() {
         inert={!mobileOpen}
       >
         <nav className="mobile-nav" aria-label="Mobile navigation">
-          <p className="mobile-nav-eyebrow">Explore White Sea Labs</p>
+          <p className="mobile-nav-eyebrow">Explore WhiteSea Labs</p>
           {SITE_DATA.navLinks.map((item) => (
             <a
               key={item.label}

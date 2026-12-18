@@ -19,8 +19,8 @@ export default function TrustedBusinesses() {
               </div>
             ))}
           </div>
-          <h2 className="trusted-title">We will build technical layers for your business</h2>
-          <p className="trusted-description">A comprehensive look at our services and capabilities</p>
+          <h2 className="trusted-title">ABOUT US</h2>
+          <p className="trusted-description">We will build technical layers for your business</p>
         </div>
       </div>
     </section>

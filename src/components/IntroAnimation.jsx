@@ -5,8 +5,8 @@ import { SITE_DATA } from '../config/siteData';
 import { CursorDrivenParticleTypography } from './ui/cursor-driven-particle-typography';
 import './IntroAnimation.css';
 
-const INTRO_TOTAL_DURATION = 3000;
-const EXIT_DURATION = 850;
+const INTRO_TOTAL_DURATION = 1600;
+const EXIT_DURATION = 500;
 const introBalls = [
   { left: '7%', size: 10, duration: 3.4, delay: '-2.1s', drift: '34px' },
   { left: '16%', size: 18, duration: 4.2, delay: '-0.8s', drift: '-24px' },
@@ -111,7 +111,7 @@ export default function IntroAnimation() {
         <div className="site-intro-emblem">
           <CursorDrivenParticleTypography
             imageSrc="/assets/images/brand/white-sea-labs-mark.webp"
-            imageAlt="White Sea Labs logo"
+            imageAlt="WhiteSea Labs logo"
             particleSize={1.5}
             particleDensity={4}
             dispersionStrength={18}

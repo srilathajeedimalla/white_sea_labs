@@ -52,7 +52,7 @@ export function TestimonialGlobe({
   const columnRef = useRef(null);
   const canvasHostRef = useRef(null);
   const pinRefs = useRef([]);
-  const phiRef = useRef(2.35);
+  const phiRef = useRef((243 * Math.PI) / 180);
   const targetPhiRef = useRef(null);
   const activeRef = useRef(items.length ? 0 : -1);
   const dragRef = useRef({ active: false, pointerId: -1, x: 0 });
@@ -229,7 +229,9 @@ export function TestimonialGlobe({
         const opacity = pinOpacity(projected.depth, projected.rim);
         pin.style.opacity = String(opacity);
         pin.style.pointerEvents = opacity > 0.35 ? 'auto' : 'none';
-        pin.style.zIndex = String(Math.round((projected.depth + 1) * 40) + (index === activeRef.current ? 100 : 0));
+        pin.style.zIndex = String(
+          Math.round((projected.depth + 1) * 40) + (index === activeRef.current ? 100 : 0),
+        );
         pin.style.transform = `translate3d(${projected.x * currentSize}px, ${projected.y * currentSize}px, 0) translate(-50%, -50%)`;
       });
 
@@ -430,7 +432,7 @@ export function TestimonialGlobe({
                       aria-atomic="true"
                     >
                       <span className="testimonial-globe-card-label">
-                        {isSampleContent ? 'Demo data — not a verified client review' : 'Client feedback'}
+                        {name}
                       </span>
                       <p className="testimonial-globe-card-description">
                         {item.feedback || (isServicePreview && !isSample ? item.description : item.quote)}
@@ -447,7 +449,6 @@ export function TestimonialGlobe({
                           />
                         )}
                         <div>
-                          <strong>{name}</strong>
                           {attribution && <span>{attribution}</span>}
                         </div>
                         {(item.serviceOrProject || item.service) && (
@@ -492,7 +493,7 @@ export function TestimonialGlobe({
           <div className="testimonial-globe-empty" role="status">
             <h3>Client stories are coming soon.</h3>
             <p>
-              White Sea Labs builds web applications, mobile apps, AI agents, automations, and search experiences around your business.
+              WhiteSea Labs builds web applications, mobile apps, AI agents, automations, and search experiences around your business.
             </p>
           </div>
         )}

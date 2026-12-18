@@ -1,5 +1,5 @@
 /**
- * Centralized Media Configuration for WHITE SEA LABS
+ * Centralized Media Configuration for WHITESEA LABS
  *
  * Replace any image or video by updating the file in `public/assets/...`
  * or by changing the path/order in this configuration file.

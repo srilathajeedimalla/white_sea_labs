@@ -36,7 +36,7 @@ export default function PrivacyPolicy() {
           <p className="privacy-policy-eyebrow">YOUR INFORMATION</p>
           <h1>Privacy policy</h1>
           <p className="privacy-policy-lead">
-            This policy explains what information White Sea Labs handles when you visit this
+            This policy explains what information WhiteSea Labs handles when you visit this
             website or send us a consultation request.
           </p>
           <p className="privacy-policy-updated">
@@ -83,7 +83,7 @@ export default function PrivacyPolicy() {
             </ul>
             <p>
               The website application does not store consultation requests in its own
-              database. Form submissions are sent by email to the configured White Sea Labs
+              database. Form submissions are sent by email to the configured WhiteSea Labs
               consultation inbox.
             </p>
             <p>
@@ -181,14 +181,14 @@ export default function PrivacyPolicy() {
               version and its update date will appear on this page.
             </p>
             <p>
-              For privacy questions or requests, contact White Sea Labs at{' '}
+              For privacy questions or requests, contact WhiteSea Labs at{' '}
               <a href={`mailto:${SITE_DATA.contact.email}`}>{SITE_DATA.contact.email}</a>.
             </p>
           </section>
         </div>
 
         <a className="privacy-policy-return" href="/">
-          Return to White Sea Labs <span aria-hidden="true">→</span>
+          Return to WhiteSea Labs <span aria-hidden="true">→</span>
         </a>
       </article>
     </main>

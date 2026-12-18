@@ -1,8 +1,8 @@
 export const SITE_DATA = {
   brand: {
-    name: 'WHITE SEA LABS',
+    name: 'WHITESEA LABS',
     tagline: 'Digital work, built around your goals.',
-    copyright: '© 2026 White Sea Labs. All rights reserved.',
+    copyright: '© 2026 WhiteSea Labs. All rights reserved.',
   },
 
   contact: {
@@ -89,12 +89,12 @@ export const SITE_DATA = {
 
   faqs: [
     {
-      question: 'What is White Sea Labs?',
+      question: 'What is WhiteSea Labs?',
       answer:
-        'White Sea Labs helps businesses build effective digital experiences with custom web and mobile applications, AI agents, and workflow automation. We also improve online visibility through SEO, AEO (Answer Engine Optimization), and GEO (Generative Engine Optimization), tailoring each engagement to your goals, users, and operations.',
+        'WhiteSea Labs helps businesses build effective digital experiences with custom web and mobile applications, AI agents, and workflow automation. We also improve online visibility through SEO, AEO (Answer Engine Optimization), and GEO (Generative Engine Optimization), tailoring each engagement to your goals, users, and operations.',
     },
     {
-      question: 'What services does White Sea Labs offer?',
+      question: 'What services does WhiteSea Labs offer?',
       answer:
         'Our services include web application development, mobile app development, AI agents, AI automations, and SEO, AEO, and GEO optimization.',
     },
@@ -123,7 +123,7 @@ export const SITE_DATA = {
     {
       title: 'Company',
       links: [
-        { label: 'About White Sea Labs', href: '#trusted' },
+        { label: 'About WhiteSea Labs', href: '#trusted' },
         { label: 'Our Approach', href: '#platform-features' },
         { label: 'Frequently Asked Questions', href: '#faq-accordion' },
         { label: 'Testimonials', href: '#ai-services' },
