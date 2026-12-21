@@ -11,6 +11,7 @@ export const SITE_DATA = {
     social: {
       instagram: 'https://www.instagram.com/whitesealabs/',
       linkedin: 'https://www.linkedin.com/company/whitesealabs/',
+      facebook: 'https://www.facebook.com/profile.php?id=61595934605749',
     },
   },
 

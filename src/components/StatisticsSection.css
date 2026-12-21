@@ -44,7 +44,16 @@
 
 @media (max-width: 600px) {
   .statistics-grid {
-    grid-template-columns: 1fr;
-    gap: 40px;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+  }
+
+  .stat-number {
+    font-size: clamp(1.75rem, 6vw, 2.5rem);
+  }
+
+  .stat-label {
+    font-size: 0.75rem;
+    line-height: 1.3;
   }
 }

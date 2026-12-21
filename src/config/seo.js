@@ -22,6 +22,7 @@ export function buildOrganizationSchema() {
     sameAs: [
       SITE_DATA.contact.social.linkedin,
       SITE_DATA.contact.social.instagram,
+      SITE_DATA.contact.social.facebook,
     ],
   };
 }
