@@ -197,8 +197,22 @@
     padding: 4px 0;
   }
 
-  .grow-tab:not(.is-active) {
+  .grow-tab:not(.is-active):not(.is-prev):not(.is-next) {
     display: none;
+  }
+
+  .grow-tab.is-prev {
+    order: 1;
+    opacity: 0.6;
+  }
+
+  .grow-tab.is-active {
+    order: 2;
+  }
+
+  .grow-tab.is-next {
+    order: 3;
+    opacity: 0.6;
   }
 
   .grow-tab {

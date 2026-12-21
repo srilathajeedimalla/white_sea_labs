@@ -63,18 +63,23 @@ export default function GrowBusinessSection() {
 
         {/* Minimal Category Navigation */}
         <div className="grow-tabs" role="tablist" aria-label="Business categories">
-          {categories.map((cat, idx) => (
-            <button
-              key={cat.id}
-              type="button"
-              role="tab"
-              aria-selected={idx === activeIndex}
-              className={`grow-tab ${idx === activeIndex ? 'is-active' : ''}`}
-              onClick={() => setActiveIndex(idx)}
-            >
-              {cat.label}
-            </button>
-          ))}
+          {categories.map((cat, idx) => {
+            const isActive = idx === activeIndex;
+            const isPrev = idx === (activeIndex - 1 + total) % total;
+            const isNext = idx === (activeIndex + 1) % total;
+            return (
+              <button
+                key={cat.id}
+                type="button"
+                role="tab"
+                aria-selected={isActive}
+                className={`grow-tab${isActive ? ' is-active' : ''}${isPrev ? ' is-prev' : ''}${isNext ? ' is-next' : ''}`}
+                onClick={() => setActiveIndex(idx)}
+              >
+                {cat.label}
+              </button>
+            );
+          })}
         </div>
       </div>
 
