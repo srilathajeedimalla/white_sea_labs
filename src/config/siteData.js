@@ -129,6 +129,21 @@ export const SITE_DATA = {
       answer:
         'You can schedule a 30-minute engineering discovery call through our Book a Consultation page or email support@whitesealabs.com to discuss your goals and scope.',
     },
+    {
+      question: 'What is the difference between AI agents and AI automation?',
+      answer:
+        'AI automation connects existing tools and triggers to execute predictable, rule-based workflows, while AI agents reason over context, use tools dynamically, and handle multi-step tasks with defined guardrails.',
+    },
+    {
+      question: 'What is the difference between SEO, AEO, and GEO?',
+      answer:
+        'SEO (Search Engine Optimization) improves rankings in traditional search engines, AEO (Answer Engine Optimization) structures content for direct answers and featured snippets, and GEO (Generative Engine Optimization) helps AI platforms like ChatGPT, Gemini, and Perplexity understand and cite your brand accurately.',
+    },
+    {
+      question: 'Can you maintain and improve an existing application?',
+      answer:
+        'Yes. We can audit an existing web or mobile application, improve performance and security, add new features, or integrate AI workflows without rebuilding from scratch.',
+    },
   ],
 
   footerColumns: [

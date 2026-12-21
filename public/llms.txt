@@ -1,0 +1,26 @@
+# WhiteSea Labs
+
+> Engineered digital products, AI automation systems, and scalable cloud architectures built for businesses.
+
+- Website: https://whitesealabs.com
+- Contact: support@whitesealabs.com
+- Book a Consultation: https://whitesealabs.com/book-a-call
+- Privacy Policy: https://whitesealabs.com/privacy-policy
+
+## Services
+- Web Application Development
+- Mobile App Development (iOS & Android)
+- AI Agents & AI Automations
+- SEO, AEO & GEO Optimization
+- Business Solutions (Custom ERP/CRM & Internal Tools)
+- Digital Products & MVPs
+- Cloud Architecture & DevOps
+- UI/UX & Product Design
+- API & System Integration
+- Cyber Security & Hardening
+
+## Delivery Approach
+1. Discover: Understand users, business goals, constraints, and success criteria.
+2. Shape the Solution: Map experience, technical architecture, and delivery plan.
+3. Build & Refine: Engineer, test, and refine web, mobile, AI, and search work.
+4. Deliver & Improve: Launch, measure results, and iterate.
