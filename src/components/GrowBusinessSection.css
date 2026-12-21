@@ -189,12 +189,16 @@
 
 @media (max-width: 640px) {
   .grow-tabs {
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
     justify-content: center;
     gap: 6px;
     margin-bottom: 28px;
     overflow: visible;
     padding: 4px 0;
+  }
+
+  .grow-tab:not(.is-active) {
+    display: none;
   }
 
   .grow-tab {
