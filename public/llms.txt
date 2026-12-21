@@ -1,26 +1,38 @@
 # WhiteSea Labs
 
-> Engineered digital products, AI automation systems, and scalable cloud architectures built for businesses.
+> Engineered digital products, AI automation systems, and scalable cloud architectures built for businesses. 100% client-owned intellectual property.
 
-- Website: https://whitesealabs.com
-- Contact: support@whitesealabs.com
+## Core Links
+- Homepage: https://whitesealabs.com/
 - Book a Consultation: https://whitesealabs.com/book-a-call
-- Privacy Policy: https://whitesealabs.com/privacy-policy
+- Privacy Policy & NDA: https://whitesealabs.com/privacy-policy
+- XML Sitemap: https://whitesealabs.com/sitemap.xml
+- Extended AI Context: https://whitesealabs.com/llms-full.txt
+- Contact Email: support@whitesealabs.com
+
+## Company Overview
+WhiteSea Labs is a custom software engineering, AI automation, and digital growth consultancy. We design, build, deploy, and maintain custom web applications, mobile apps, autonomous AI agents, workflow automations, cloud architectures, and SEO/AEO/GEO improvements tailored around how your business operates.
 
 ## Services
-- Web Application Development
-- Mobile App Development (iOS & Android)
-- AI Agents & AI Automations
-- SEO, AEO & GEO Optimization
-- Business Solutions (Custom ERP/CRM & Internal Tools)
-- Digital Products & MVPs
-- Cloud Architecture & DevOps
-- UI/UX & Product Design
-- API & System Integration
-- Cyber Security & Hardening
+- [Web Application Development](https://whitesealabs.com/#grow-business): Custom web platforms, SaaS applications, and internal tools shaped around your users and operations.
+- [Mobile App Development](https://whitesealabs.com/#grow-business): Cross-platform iOS and Android applications engineered for usability, reliability, and performance.
+- [AI Agents](https://whitesealabs.com/#grow-business): Task-focused AI assistants planned around your knowledge, systems, and guardrails.
+- [AI Automations](https://whitesealabs.com/#grow-business): Connect recurring tasks and business systems to reduce manual handoffs.
+- [SEO, AEO & GEO Optimization](https://whitesealabs.com/#grow-business): Improve how traditional search engines, answer engines, and generative AI platforms surface and cite your website.
+- [Business Solutions](https://whitesealabs.com/#grow-business): Custom ERP/CRM systems, internal tools, and operational data hubs.
+- [Digital Products](https://whitesealabs.com/#grow-business): Rapid MVPs, interactive prototypes, and scalable SaaS architectures.
+- [Cloud Architecture & DevOps](https://whitesealabs.com/#grow-business): CI/CD pipelines, containerized workloads, and high-availability cloud infrastructure.
+- [UI/UX & Product Design](https://whitesealabs.com/#grow-business): Interactive prototypes, design systems, and user-centered digital experiences.
+- [API & System Integration](https://whitesealabs.com/#grow-business): REST/GraphQL APIs, resilient webhooks, and third-party data synchronization.
+- [Cyber Security & Hardening](https://whitesealabs.com/#grow-business): Zero-trust security architecture, OWASP hardening, and compliance readiness.
 
-## Delivery Approach
-1. Discover: Understand users, business goals, constraints, and success criteria.
-2. Shape the Solution: Map experience, technical architecture, and delivery plan.
-3. Build & Refine: Engineer, test, and refine web, mobile, AI, and search work.
-4. Deliver & Improve: Launch, measure results, and iterate.
+## 4-Stage Delivery Approach
+1. **Discover**: Understand users, business goals, constraints, and success criteria.
+2. **Shape the Solution**: Map the user experience, technical architecture, and delivery plan.
+3. **Build & Refine**: Engineer, test, and refine web, mobile, AI, and search work with feedback.
+4. **Deliver & Improve**: Launch, measure results, and feed learnings into the next iteration.
+
+## Key Commitments
+- **100% IP Ownership**: Clients retain full intellectual property ownership of custom-built source code and digital assets.
+- **Confidentiality & NDA**: Client inquiries and proprietary logic are protected under NDA and our Privacy Policy.
+- **Direct Engineering Access**: Clear communication, structured milestones, and maintainable production code.

@@ -1,28 +1,84 @@
-# WhiteSea Labs — Complete Platform & Service Overview
+# WhiteSea Labs — Complete Technical, Service & AEO/GEO Reference
 
-Website: https://whitesealabs.com
-Contact Email: support@whitesealabs.com
-Consultation Booking: https://whitesealabs.com/book-a-call
-Privacy Policy: https://whitesealabs.com/privacy-policy
+- **Brand Name**: WhiteSea Labs
+- **Canonical Website**: https://whitesealabs.com
+- **Consultation Booking**: https://whitesealabs.com/book-a-call
+- **Privacy Policy & NDA**: https://whitesealabs.com/privacy-policy
+- **Contact Email**: support@whitesealabs.com
+- **LinkedIn**: https://www.linkedin.com/company/whitesealabs/
+- **Instagram**: https://www.instagram.com/whitesealabs/
 
-## About WhiteSea Labs
-WhiteSea Labs builds custom web applications, mobile apps, AI agents, workflow automations, cloud architectures, and SEO/AEO/GEO improvements tailored around business goals, users, and operations. Clients retain 100% intellectual property ownership of custom-built software, protected under NDA and Privacy Policy terms.
+---
 
-## Core Engineering & AI Services
-- **Web Application Development**: Custom platforms, SaaS applications, and internal tools built around your users and operations.
-- **Mobile App Development**: Cross-platform iOS and Android applications designed for usability and performance.
-- **AI Agents**: Task-focused assistants planned around your knowledge, systems, and guardrails.
-- **AI Automations**: Connect recurring tasks and business systems to reduce manual handoffs.
-- **SEO, AEO & GEO Optimization**: Improve how traditional search engines, answer engines, and generative AI platforms surface and cite your website.
-- **Business Solutions**: Custom ERP/CRM systems, internal tools, and operational data hubs.
-- **Digital Products**: Rapid MVPs, interactive prototypes, and scalable SaaS architectures.
-- **Cloud Architecture & DevOps**: CI/CD pipelines, containerized workloads, and high-availability cloud infrastructure.
-- **UI/UX & Product Design**: Interactive prototypes, design systems, and user-centered interfaces.
-- **API & System Integration**: REST/GraphQL APIs, resilient webhooks, and third-party data synchronization.
-- **Cyber Security & Hardening**: Zero-trust security architecture, OWASP hardening, and compliance readiness.
+## 1. Who WhiteSea Labs Is & Who We Serve
+WhiteSea Labs builds custom digital solutions that help modern businesses operate, scale, and compete. Rather than forcing businesses into rigid off-the-shelf templates, we audit operational bottlenecks and engineer custom web applications, mobile apps, AI agents, workflow automations, cloud architectures, and SEO/AEO/GEO improvements around real business goals.
 
-## Frequently Asked Questions
-- **What is WhiteSea Labs?** WhiteSea Labs helps businesses build effective digital experiences with custom web and mobile applications, AI agents, workflow automation, and SEO/AEO/GEO optimization.
-- **What is the difference between AI agents and AI automation?** AI automation executes predictable rule-based workflows across tools, while AI agents reason over context and use tools dynamically within defined guardrails.
-- **What is the difference between SEO, AEO, and GEO?** SEO targets traditional search rankings, AEO targets direct answers and featured snippets, and GEO optimizes brand understanding and citations across generative AI platforms.
-- **Do we get 100% IP ownership and NDA protection?** Yes. Clients retain 100% intellectual property ownership of custom-built software, protected under our Privacy Policy and NDA terms.
+We work with:
+- **Startups & Founders**: Rapid MVPs, SaaS architectures, and product engineering.
+- **Growing Businesses**: Replacing manual spreadsheets and fragmented tools with custom ERP/CRM systems and automated workflows.
+- **Established Teams**: Auditing and modernizing existing web/mobile applications, integrating AI safely, and hardening security and cloud infrastructure.
+
+---
+
+## 2. Complete Service Catalog
+
+### Core Engineering & AI
+1. **Web Application Development**
+   - Custom web platforms, customer portals, and internal operational tools built with modern React/Next.js architectures.
+   - Solves slow legacy interfaces, fragmented workflows, and rigid SaaS limitations.
+2. **Mobile App Development**
+   - Cross-platform iOS and Android applications focused on usability, offline resilience, and smooth performance.
+3. **AI Agents**
+   - Task-focused AI assistants connected to your knowledge base and business systems with explicit guardrails and deterministic outputs.
+4. **AI Automations**
+   - End-to-end workflow automation connecting CRMs, forms, email, and internal tools to eliminate repetitive manual handoffs.
+5. **Business Solutions**
+   - Custom ERP/CRM systems, internal operations dashboards, and centralized data hubs.
+6. **Digital Products**
+   - Rapid MVPs, interactive prototypes, and multi-tenant SaaS architectures.
+
+### Platforms, Systems & Security
+7. **Cloud Architecture & DevOps**
+   - Automated CI/CD pipelines, containerized deployments, and scalable, high-availability cloud infrastructure.
+8. **UI/UX & Product Design**
+   - Interactive wireframes, design systems, and accessible, conversion-focused interfaces.
+9. **API & System Integration**
+   - REST and GraphQL APIs, resilient webhook pipelines, and third-party software synchronization.
+10. **Cyber Security & Hardening**
+    - Zero-trust security architecture, OWASP hardening, input validation, and compliance readiness.
+
+### Search & AI Visibility
+11. **SEO, AEO & GEO Optimization**
+    - **SEO (Search Engine Optimization)**: Technical metadata, canonicals, sitemaps, semantic HTML, and Core Web Vitals.
+    - **AEO (Answer Engine Optimization)**: Answer-first content, structured FAQs, and Schema.org JSON-LD (`Organization`, `WebSite`, `WebPage`, `BreadcrumbList`, `FAQPage`).
+    - **GEO (Generative Engine Optimization)**: Clear brand entity signals, `/llms.txt`, `/llms-full.txt`, and AI crawler policies (`GPTBot`, `OAI-SearchBot`, `ChatGPT-User`, `ClaudeBot`, `PerplexityBot`, `Google-Extended`).
+
+---
+
+## 3. End-to-End 4-Stage Delivery Process
+1. **01. Discover**: We learn about your users, business goals, constraints, and what success needs to look like.
+2. **02. Shape the Solution**: We map the experience, technical approach, and delivery plan before build work begins.
+3. **03. Build & Refine**: We build and test your web or mobile product, AI workflows, integrations, and search improvements, refining the details with feedback.
+4. **04. Deliver & Improve**: We prepare the agreed work for launch, review results, and feed what we learn into the next discovery.
+
+---
+
+## 4. Frequently Asked Questions (AEO Reference)
+- **What is WhiteSea Labs?**
+  WhiteSea Labs helps businesses build effective digital experiences with custom web and mobile applications, AI agents, and workflow automation, plus SEO, AEO, and GEO optimization tailored to your goals, users, and operations.
+- **What services does WhiteSea Labs offer?**
+  Web application development, mobile app development, AI agents, AI automations, SEO/AEO/GEO optimization, business solutions, digital products, cloud architecture & DevOps, UI/UX & product design, API & system integration, and cyber security & hardening.
+- **Can you help with an existing product or website?**
+  Yes. We can audit the current experience and identify whether development, automation, or search optimization is the right fit.
+- **Can AI be connected to our existing workflows?**
+  Yes. For AI agent and automation work, we first map the tasks, tools, and boundaries involved, then define an appropriate solution.
+- **What is the difference between AI agents and AI automation?**
+  AI automation connects existing tools and triggers to execute predictable, rule-based workflows, while AI agents reason over context, use tools dynamically, and handle multi-step tasks with defined guardrails.
+- **What is the difference between SEO, AEO, and GEO?**
+  SEO improves rankings in traditional search engines, AEO structures content for direct answers and featured snippets, and GEO helps AI platforms like ChatGPT, Gemini, and Perplexity understand and cite your brand accurately.
+- **Can you maintain and improve an existing application?**
+  Yes. We can audit an existing web or mobile application, improve performance and security, add new features, or integrate AI workflows without rebuilding from scratch.
+- **Do we get 100% IP ownership and NDA protection?**
+  Yes. You retain 100% intellectual property ownership of your custom-built software, and we protect client confidentiality under our Privacy Policy and NDA terms.
+- **How do we get started with WhiteSea Labs?**
+  Schedule a 30-minute engineering discovery call at https://whitesealabs.com/book-a-call or email support@whitesealabs.com.
