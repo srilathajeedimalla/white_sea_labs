@@ -170,7 +170,7 @@
 
 @media (max-width: 960px) {
   .grow-tabs {
-    justify-content: flex-start;
+    justify-content: center;
     padding: 4px 12px;
   }
 
@@ -204,6 +204,22 @@
 
   .grow-slide {
     width: 86vw;
+  }
+
+  .grow-slide-caption {
+    padding: 20px;
+    justify-content: flex-end;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.78) 0%, rgba(0, 0, 0, 0.25) 55%, transparent 100%);
+  }
+
+  .grow-slide-caption h3 {
+    font-size: 1.25rem;
+    margin-bottom: 6px;
+  }
+
+  .grow-slide-caption p {
+    font-size: 0.84rem;
+    line-height: 1.45;
   }
 
   .grow-slide.is-left {
