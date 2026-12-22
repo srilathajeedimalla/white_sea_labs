@@ -77,6 +77,12 @@ function createProgressPath(index) {
   return `M ${formatRoutePoint(curve.start)} ${formatRouteCurve(curve)}`;
 }
 
+function createPixelProgressPath(curve, width, height) {
+  if (!curve || !width || !height) return '';
+  const px = (pt) => `${((pt.x / 100) * width).toFixed(1)} ${((pt.y / 100) * height).toFixed(1)}`;
+  return `M ${px(curve.start)} C ${px(curve.control1)} ${px(curve.control2)} ${px(curve.end)}`;
+}
+
 function measureCurvePixelLength(curve, width, height) {
   if (!curve || !width || !height) return 1000;
   const stepsCount = 32;
@@ -138,6 +144,46 @@ function ApproachStepIcon({ index }) {
   );
 }
 
+function ApproachTravelerIcon({ index }) {
+  if (index === 0) {
+    return (
+      <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+        <circle cx="13" cy="13" r="7.5" />
+        <path d="m18.5 18.5 7 7" />
+      </svg>
+    );
+  }
+  if (index === 1) {
+    return (
+      <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+        <path d="M4 7.5 11.5 4l9 3.5L28 4v18.5L20.5 26l-9-3.5L4 26V7.5Z" />
+        <path d="M11.5 4v18.5M20.5 7.5V26" />
+      </svg>
+    );
+  }
+  return (
+    <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+      <path d="M6 25 18 13" />
+      <path d="m15 10 3-3 5 5-3 3z" />
+      <path d="M19 25 9 15" />
+      <path d="M23 19a4 4 0 0 1-5.5 5.5" />
+    </svg>
+  );
+}
+
+function ApproachMansionIcon() {
+  return (
+    <svg className="approach-mansion-svg" viewBox="0 0 36 36" aria-hidden="true" focusable="false">
+      <path d="M3 18 18 6l15 12" />
+      <path d="M6 16v14h24V16" />
+      <path d="M14 30v-8h8v8" />
+      <rect x="9" y="19" width="3" height="3.5" />
+      <rect x="24" y="19" width="3" height="3.5" />
+      <path d="M25 11V7h3v6" />
+    </svg>
+  );
+}
+
 export default function PlatformFeatures() {
   const [sectionRef, isVisible] = useInView();
   const [activeIndex, setActiveIndex] = useState(0);
@@ -155,6 +201,13 @@ export default function PlatformFeatures() {
       activeIndex < routeCurves.length
         ? measureCurvePixelLength(routeCurves[activeIndex], routeSize.width, routeSize.height)
         : 1000,
+    [activeIndex, routeSize.width, routeSize.height],
+  );
+  const pixelProgressPath = useMemo(
+    () =>
+      activeIndex < routeCurves.length
+        ? createPixelProgressPath(routeCurves[activeIndex], routeSize.width, routeSize.height)
+        : '',
     [activeIndex, routeSize.width, routeSize.height],
   );
 
@@ -292,6 +345,17 @@ export default function PlatformFeatures() {
               )}
             </svg>
 
+            {pixelProgressPath && !reducedMotion && isVisible && (
+              <div
+                key={`traveler-${activeIndex}`}
+                className="approach-route-traveler"
+                style={{ offsetPath: `path('${pixelProgressPath}')` }}
+                aria-hidden="true"
+              >
+                <ApproachTravelerIcon index={activeIndex} />
+              </div>
+            )}
+
             {steps.map((step, index) => {
               const point = getRoutePoint(index);
               const isComplete = index < activeIndex;
@@ -309,7 +373,15 @@ export default function PlatformFeatures() {
                   aria-controls="approach-current-step"
                   onClick={() => selectStep(index)}
                 >
-                  <ApproachStepIcon index={index} />
+                  <span className="approach-route-stop-core">
+                    {index === 3 && isActive ? (
+                      <span className="approach-mansion-reveal">
+                        <ApproachMansionIcon />
+                      </span>
+                    ) : (
+                      <ApproachStepIcon index={index} />
+                    )}
+                  </span>
                   <span className="approach-route-stop-caption">
                     <span className="approach-route-stop-label">{APPROACH_ROUTE_LABELS[index]}</span>
                     <span className="approach-route-stop-summary">
